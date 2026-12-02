@@ -12,7 +12,7 @@
   var V = root.TebyanView, h = V.h, page = V.page;
   var el = h.el, txt = h.txt, clear = h.clear, segs = h.segs, btn = h.btn, label = h.label, card = h.card, cardHead = h.cardHead;
   var pageHead = h.pageHead, guard = h.guard, fanLegend = h.fanLegend, meta = h.meta, setMeta = h.setMeta, flash = h.flash;
-  var F = root.TebyanFloor;
+  var F = root.TebyanFloor, V8 = root.TebyanV8;
   var reduce = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function H() { return h.H(); }
   function icon(name, cls) { return F.icon(name, cls); }
@@ -85,14 +85,19 @@
     }
     var hr = el('tr');
     hr.append(el('td', 'st-corner'));
-    m.cols.forEach(function (c) {
-      var th = el('th', 'st-col' + (c.today ? ' is-today' : '') + (c.sel ? ' is-sel' : '') + (c.tonight ? ' is-tonight' : ''));
+    // v8: the sky ribbon. Each shift's column is tinted by its hour (morning, afternoon, night); tonight stands out.
+    var sky = opts.sky ? m.cols.map(function (c) { return V8 ? V8.sky(parseInt(c.start, 10)) : ''; }) : null;
+    function skyOf(i, c) { return sky ? ' ' + sky[i] + (c.tonight ? ' is-tonight' : '') : ''; }
+    m.cols.forEach(function (c, i) {
+      var th = el('th', 'st-col' + (c.today ? ' is-today' : '') + (c.sel ? ' is-sel' : '') + (c.tonight ? ' is-tonight' : '') + (sky ? ' ' + sky[i] : ''));
       th.scope = 'col';
       var b = el('button', 'st-pick');
       b.type = 'button';
+      if (sky) b.append(icon(sky[i] === 'sky-night' ? 'moon' : 'sun', 'st-sky-ic'));
       // the time alone stays one LTR run; a weekday with its time may wrap in a narrow column
       var w = el('span', opts.days ? 'v' : 'st-when', opts.days ? c.start : c.when); if (opts.days) w.dir = 'ltr';
       b.append(w);
+      if (sky && c.tonight && opts.now) b.append(el('span', 'st-now', opts.now));
       if (!opts.days) { var d = el('span', 'st-date v', c.date); d.dir = 'ltr'; b.append(d); }
       if (opts.title) b.title = opts.title;
       if (c.sel) b.setAttribute('aria-pressed', 'true');
@@ -102,14 +107,16 @@
     });
     thead.append(hr);
     var tb = el('tbody');
-    m.rows.forEach(function (r) {
-      var tr = el('tr');
+    // the ribbon reads the risk first, then the two balances (the same rows, only their order on screen)
+    var rows = sky ? m.rows.filter(function (r) { return r.id === 'risk'; }).concat(m.rows.filter(function (r) { return r.id !== 'risk'; })) : m.rows;
+    rows.forEach(function (r) {
+      var tr = el('tr', r.id ? 'st-r-' + r.id : null);
       var th = el('th', 'st-row', r.k);
       th.scope = 'row';
       if (r.sub) th.append(el('span', 'st-sub', r.sub));
       tr.append(th);
       r.cells.forEach(function (c, i) {
-        var td = el('td', 'st-cell' + (c.level ? ' lv-cell' : '') + (m.cols[i].sel ? ' is-sel' : '') + (m.cols[i].today ? ' is-today' : ''));
+        var td = el('td', 'st-cell' + (c.level ? ' lv-cell' : '') + (m.cols[i].sel ? ' is-sel' : '') + (m.cols[i].today ? ' is-today' : '') + skyOf(i, m.cols[i]));
         if (c.level) td.setAttribute('data-level', c.level);
         var v = el('span', 'v', c.v); v.dir = 'ltr';
         td.append(v);
@@ -120,94 +127,72 @@
     t.append(thead, tb);
   }
 
-  /* ---------- «لوحة الليلة» (screen 1) ---------- */
+  /* ---------- «لوحة الليلة» (screen 1), v8 (3/12): one answer first, then the numbers behind it ----------
+     Top to bottom: the photo hero (the question small, the answer large in its level colour, the shift line, the risk
+     and the nurses as two chips; the two tabs at its top corner), the four key numbers on one calm row, the coming
+     shifts as a sky ribbon (the heatmap: one tinted column per shift, tonight dark), the decision («ليش تغيّر الرقم؟»,
+     its effect, the one primary button and the alerts of the next 24 hours) beside the 2,000 futures, then the 72
+     hours beside the demand sources. Every number is the adapter's. The hero has no number of its own, so nothing counts up. */
+  function chip(cls) {
+    var c = el('span', 'v8-chip tn8-chip' + (cls ? ' ' + cls : ''));
+    var dot = el('i', 'tn8-dot'); dot.setAttribute('aria-hidden', 'true');
+    var k = el('span', 'tn8-chip-k'), v = el('b', 'tn8-chip-v num'); v.dir = 'ltr';
+    c.append(dot, k, v);
+    return { root: c, k: k, v: v };
+  }
   function buildDash(x) {
-    var dash = el('div', 'tnd');
-    var main = el('div', 'tnd-main'), side = el('div', 'tnd-side');
-    // the question, its answer, the shift and the data's freshness
-    var hd = el('header', 'tn-head');
-    x.title = el('h1', 'tn-title');
-    x.answer = film(el('p', 'tn-answer'), 'tn-answer');
-    x.sub = film(el('p', 'tn-sub'), 'tn-context');
+    var dash = el('div', 'tnd tn8');
+    // the hero: the page's one answer on the photo's dark side
+    x.hero = V8.hero(null, { photo: 'tonight', caption: H().t('v8.tonight.caption') });
+    x.hero.root.classList.add('tn8-hero');
+    x.title = x.hero.kicker; x.title.classList.add('tn-title');
+    x.answer = film(x.hero.title, 'tn-answer'); x.answer.classList.add('tn-answer');
+    x.answerT = el('span'); x.answer.append(x.answerT);
+    x.sub = film(x.hero.sub, 'tn-context'); x.sub.classList.add('tn-sub');
     x.fresh = el('span', 'tn-fresh');
-    x.tabSlot = el('div', 'tn-tabslot');
-    // row 1: the question and the tabs; row 2: the answer as a pill and the shift line
-    var r1 = el('div', 'tn-hrow'), r2 = el('div', 'tn-hrow2');
-    r1.append(x.title, x.tabSlot);
-    r2.append(x.answer, x.sub);
-    hd.append(r1, r2);
-    // the KPI row
-    x.kpis = film(el('div', 'tn-kpis'), 'tn-kpis');
+    x.cRisk = chip('tn8-chip-risk'); x.cNurse = chip('tn8-chip-nurse');
+    x.hero.chips.append(x.cRisk.root, x.cNurse.root);
+    x.tabSlot = el('div', 'tn-tabslot tn8-tabslot');
+    x.hero.root.append(x.tabSlot);
+
+    // the four key numbers on one row, hairlines between them
+    x.kpis = film(el('div', 'tn-kpis tn8-kpis'), 'tn-kpis');
     x.kpi = {};
     ['occ', 'free', 'nurses', 'risk'].forEach(function (id) {
-      var k = { root: el('section', 'tn-kpi tn-kpi-' + id) };
+      var k = { root: el('section', 'tn-kpi tn8-kpi tn-kpi-' + id) };
       k.ic = el('span', 'tn-kpi-ic');
       k.k = el('h2', 'tn-kpi-k');
       var top = el('div', 'tn-kpi-top'); top.append(k.ic, k.k);
       var body = el('div', 'tn-kpi-body');
       k.v = el('b', 'tn-kpi-v num'); k.v.dir = 'ltr';
       if (id === 'risk') film(k.v, 'tn-risk');
-      if (id === 'occ') { k.ringBox = el('span', 'tn-kpi-ring'); k.ring = F.Ring(k.ringBox); body.append(k.ringBox); }
       body.append(k.v);
+      if (id === 'occ') { k.ringBox = el('span', 'tn-kpi-ring'); k.ring = F.Ring(k.ringBox); body.append(k.ringBox); }
       k.sub = el('p', 'tn-kpi-sub');
       k.root.append(top, body, k.sub);
       x.kpi[id] = k;
       x.kpis.append(k.root);
     });
-    // the 72 hours (the fan; a column opens the 72 hours at that shift)
-    // the 72 hours as the target image draws them: band, median, the beds with a nurse, the capacity, one shift's tip
-    var fanCard = film(card('tn-fan-card'), 'tn-fan');
-    x.fh = head2('', 'info');
-    x.fanBox = el('div', 'tn-fan');
-    x.fleg = el('div', 'legend l72-lg');
-    fanCard.append(x.fh.root, x.fanBox, x.fleg);
-    x.fan = F.Line72(x.fanBox, { height: 236, onSelect: open72 });
-    // the demand sources and the shift heatmap, side by side
-    var low = el('div', 'tnd-low');
-    x.heat = film(card('tn-heat-card'), 'strip');
-    x.hh = head2('', 'calendar');
-    x.heatT = film(el('table', 'st tn-heat'), 'tn-heat');
+
+    // the coming shifts as a sky ribbon (the heatmap's own table; a column opens the 72 hours at that shift)
+    x.heat = film(el('section', 'tn-heat-card tn8-sky'), 'strip');
+    x.hh = head2('tn8-h', 'calendar');
+    x.heatT = film(el('table', 'st tn-heat tn8-ribbon'), 'tn-heat');
     var heatWrap = el('div', 'st-wrap'); heatWrap.append(x.heatT);
+    var heatFoot = el('div', 'tn8-sky-foot');
     x.heatLeg = el('div', 'legend tn-heat-lg');
     x.heatNote = el('p', 'tn-csub');
-    x.heat.append(x.hh.root, heatWrap, x.heatLeg, x.heatNote);
-    x.sk = film(card('tn-sk-card'), 'tn-sankey');
-    x.skh = head2('', 'info');
-    x.skBox = el('div', 'tn-sk');
-    x.skChart = F.Sankey(x.skBox);
-    x.skEmpty = el('p', 'tn-csub');
-    x.skFoot = el('p', 'tn-pill tn-sk-foot');
-    x.sk.append(x.skh.root, x.skBox, x.skEmpty, x.skFoot);
-    low.append(x.heat, x.sk);
+    heatFoot.append(x.heatLeg, x.heatNote);
+    x.heat.append(x.hh.root, heatWrap, heatFoot);
 
-    // the 2,000 futures, the plain-word P80 and the sources link
-    x.hist = film(card('tn-hist-card'), 'dist');
-    x.histH = head2('', null);
-    x.histBox = film(el('div', 'tn-hist'), 'tn-hist');
-    x.histChart = F.Hist(x.histBox);
-    x.histFoot = el('p', 'tn-pill tn-hist-foot');
-    var det = film(el('div', 'tn-hist-det'), 'tn-details');
-    x.p80 = el('p', 'tn-p80');
-    det.append(x.p80);
-    // «مصادر الأرقام» moves to the card's head (the target image has no text under the chart)
-    var src = h.sourcesLink();
-    if (src) { src.classList.add('tn-src'); x.histH.root.append(src); }
-    x.hmeta = meta();
-    x.hist.append(x.histH.root, x.histBox, x.histFoot, det, x.hmeta);
-    // the alerts
-    x.al = film(card('tn-al-card'), 'tn-banner');
-    x.alh = head2('', 'bell');
-    x.alList = el('ul', 'tn-al-list');
-    x.alEmpty = el('p', 'tn-csub');
-    x.alMore = el('a', 'tn-al-more');
-    x.al.append(x.alh.root, x.alList, x.alEmpty, x.alMore);
-    // «ليش تغيّر الرقم؟» with the one primary button
-    x.why = film(card('tn-why-card'), 'why-panel');
-    x.wh = head2('', 'sparkles');
+    // «ليش تغيّر الرقم؟» with its effect and the one primary button
+    x.why = film(el('section', 'tn-why-card tn8-why'), 'why-panel');
+    x.wh = head2('tn8-h', 'sparkles');
     x.wave = el('span', 'wave'); x.wave.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < 5; i++) x.wave.append(el('i'));
     x.wText = film(el('p', 'tn-why-t'), 'tn-why');
     x.wSig = el('a', 'tn-sig');
+    var wl = el('div', 'tn8-why-text'); wl.append(x.wh.root, x.wave, x.wText, x.wSig);
     x.eff = film(el('div', 'tn-eff'), 'tn-effect');
     x.effK = el('span', 'tn-eff-k'); x.effV = el('b', 'tn-eff-v num'); x.effV.dir = 'ltr';
     x.eff.append(x.effK, x.effV);
@@ -215,28 +200,75 @@
     x.act.append(icon('arrow-right', 'tn-go-ic'));
     x.status = el('p', 'tn-status'); x.status.setAttribute('role', 'status');
     x.note = el('p', 'tn-note');
-    x.why.append(x.wh.root, x.wave, x.wText, x.wSig, x.eff, x.act, x.status, x.note);
-    // the decision first (header → why + the one button → KPIs → 72 hours → low row); the side holds the alerts and the futures
-    main.append(hd, x.why, x.kpis, fanCard, low);
-    side.append(x.al, x.hist);
-    dash.append(main, side);
+    var go = el('div', 'tn8-why-go'); go.append(x.act, x.status, x.note);
+    var wr = el('div', 'tn8-why-act'); wr.append(x.eff, go);
+    // the alerts of the next 24 hours sit under the reason, the decision's own context
+    x.al = film(el('div', 'tn-al-card tn8-al'), 'tn-banner');
+    x.alh = head2('tn8-h tn8-h-sm', 'bell');
+    x.alList = el('ul', 'tn-al-list');
+    x.alEmpty = el('p', 'tn-csub');
+    x.alMore = el('a', 'tn-al-more');
+    x.al.append(x.alh.root, x.alList, x.alEmpty, x.alMore);
+    x.why.append(wl, wr, x.al);
+
+    // the 2,000 futures and the plain-word P80
+    x.hist = film(el('section', 'tn-hist-card tn8-panel'), 'dist');
+    x.histH = head2('tn8-h', null);
+    x.histBox = film(el('div', 'tn-hist'), 'tn-hist');
+    x.histChart = F.Hist(x.histBox);
+    x.histFoot = el('p', 'tn-pill tn-hist-foot');
+    var det = film(el('div', 'tn-hist-det'), 'tn-details');
+    x.p80 = el('p', 'tn-p80');
+    det.append(x.p80);
+    var src = h.sourcesLink();
+    if (src) { src.classList.add('tn-src'); x.histH.root.append(src); }
+    x.hmeta = meta();
+    x.hist.append(x.histH.root, x.histBox, x.histFoot, det, x.hmeta);
+
+    // the 72 hours (a column opens the 72 hours at that shift)
+    var fanCard = film(el('section', 'tn-fan-card tn8-panel'), 'tn-fan');
+    x.fh = head2('tn8-h', null);
+    x.fanBox = el('div', 'tn-fan');
+    x.fleg = el('div', 'legend l72-lg');
+    fanCard.append(x.fh.root, x.fanBox, x.fleg);
+    x.fan = F.Line72(x.fanBox, { height: 236, onSelect: open72 });
+
+    // the demand sources beside the 72 hours
+    x.sk = film(el('section', 'tn-sk-card tn8-panel'), 'tn-sankey');
+    x.skh = head2('tn8-h', null);
+    x.skBox = el('div', 'tn-sk');
+    x.skChart = F.Sankey(x.skBox);
+    x.skEmpty = el('p', 'tn-csub');
+    x.skFoot = el('p', 'tn-pill tn-sk-foot');
+    x.sk.append(x.skh.root, x.skBox, x.skEmpty, x.skFoot);
+
+    var rowA = el('div', 'tn8-row tn8-row-a'); rowA.append(x.why, x.hist);
+    var rowB = el('div', 'tn8-row tn8-row-b'); rowB.append(fanCard, x.sk);
+    dash.append(x.hero.root, x.kpis, x.heat, rowA, rowB);
+    V8.stagger(dash);
     return dash;
   }
 
   function renderDash(x, vm) {
     var hd = vm.head;
+    txt(x.hero.cap, H().t('v8.tonight.caption'));
+    // the answer in its level colour: red above the threshold, amber when a nurse is missing, teal when it is enough
+    var tone = hd.level === 'critical' ? 'bad' : hd.need ? 'warn' : 'ok';
     txt(x.title, hd.title);
-    x.answer.className = 'tn-answer ' + (hd.need ? 'is-need' : 'is-ok');
     x.answer.setAttribute('data-level', hd.level);
-    txt(x.answer, hd.answer);
-    // the data's freshness lives in the top bar now (the target images); a stale feed still says so here
+    x.answerT.className = tone;
+    x.answer.className = 'v8-hero-t tn-answer ' + (hd.need ? 'is-need' : 'is-ok');
+    txt(x.answerT, hd.answer);
+    // the data's freshness lives in the top bar; a stale feed still says so here
     txt(x.sub, hd.sub);
     if (hd.stale) {
       x.fresh.className = 'tn-fresh is-stale';
       txt(x.fresh, hd.fresh);
       x.sub.append(' · ', x.fresh);
     }
+    var kr = null, kn = null;
     vm.kpis.forEach(function (m) {
+      if (m.id === 'risk') kr = m; if (m.id === 'nurses') kn = m;
       var k = x.kpi[m.id];
       if (!k.ic.firstChild) k.ic.append(icon(m.icon));
       txt(k.k, m.k);
@@ -245,6 +277,9 @@
       if (k.ring) k.ring.update(m.ring);
       k.sub.hidden = !m.sub; txt(k.sub, m.sub);
     });
+    // the hero's two chips: tonight's risk and its nurses, the same values as the row under it
+    if (kr) { x.cRisk.root.setAttribute('data-level', kr.level); txt(x.cRisk.k, kr.k); txt(x.cRisk.v, kr.v); }
+    if (kn) { x.cNurse.root.setAttribute('data-level', kn.level); txt(x.cNurse.k, kn.k); txt(x.cNurse.v, kn.v); x.cNurse.root.title = kn.sub || ''; }
     // the 72 hours
     txt(x.fh.title, vm.fanHead.title);
     var lsig = vm.line.legend.map(function (l) { return l.text; }).join('|');
@@ -254,10 +289,10 @@
       vm.line.legend.forEach(function (l) { var s = el('span', 'l72-lg-i'); s.append(el('i', 'l72-key l72-key-' + l.id), el('span', null, l.text)); x.fleg.append(s); });
     }
     x.fan.update(vm.line);
-    // the heatmap
+    // the sky ribbon (the heatmap)
     var ht = vm.heat;
     txt(x.hh.title, ht.title);
-    shiftTable(x.heatT, ht, { days: true, title: ht.open, onPick: open72 });
+    shiftTable(x.heatT, ht, { days: true, sky: true, now: H().t('v8.tonight.now'), title: ht.open, onPick: open72 });
     clear(x.heatLeg);
     ht.legend.forEach(function (l) { var s = el('span'); var i = el('i', 'lg lg-lv'); i.setAttribute('data-level', l.level); s.append(i, el('span', null, l.text)); x.heatLeg.append(s); });
     x.heatNote.hidden = !ht.riskNote; txt(x.heatNote, ht.riskNote);
@@ -283,6 +318,7 @@
       var li = el('li', 'tn-al-row');
       var a = el(r.href ? 'a' : 'div', 'tn-al-a');
       if (r.href) a.href = r.href;
+      a.setAttribute('data-level', r.level);
       var t = el('span', 'tn-al-t');
       t.append(el('strong', null, r.title), el('span', 'tn-al-l', r.line));
       var p = el('span', 'tn-al-pill', r.pill); p.setAttribute('data-level', r.level);
@@ -309,6 +345,8 @@
     if (a2.show && !x.act.classList.contains('is-busy')) { label(x.act, a2.label); h.disable(x.act, a2.why); }
     x.status.hidden = !a2.status; txt(x.status, a2.status);
     x.note.hidden = !a2.note || !a2.show; txt(x.note, a2.note);
+    // with nothing to decide, the decision column is only the quiet status line
+    x.why.classList.toggle('is-quiet', !e && !a2.show);
   }
 
   /* ---------- «توزيع الأسرّة» (screen 2): the decision panel, the plan, the key ---------- */

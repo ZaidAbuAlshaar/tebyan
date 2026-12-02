@@ -1,0 +1,140 @@
+/* v8 (3/12): the calm redesign, a layer over style.css. Fewer lines, more air, one answer per page first.
+   - Easy on the eyes: a softer canvas, hairlines instead of boxes, shadows only as a 1px lift, bigger line spacing.
+   - Four screens open on a photo hero (Tonight, What-if, New call) or a real map (Network); the photos are generated
+     and say so («صورة توضيحية»). The hero overlay is the one gradient, for legibility only.
+   - Colour still means data: teal = fine, amber = on the edge, red = above the threshold. Brand teal never decorates data.
+   - Motion: 240 ms fade-up on entry, 600 ms count-ups, springs on the balance and the tags; reduced motion = none. */
+:root {
+  --v8-canvas: #F5F6F4;
+  --v8-surface: #FFFFFF;
+  --v8-line: #E4E8E6;
+  --v8-line-2: #EEF1EF;
+  --v8-ink: #10201E;
+  --v8-ink-2: #3D504C;
+  --v8-muted: #5E706B;
+  --v8-side: #0F2E2B;
+  --v8-side-2: #17403B;
+  --v8-side-rule: #2A524C;
+  --v8-on-side: #C9DCD7;
+  --v8-teal: #0A7C74;
+  --v8-teal-deep: #08655F;
+  --v8-teal-soft: #E3F1EE;
+  --v8-amber: #B7801A;
+  --v8-amber-soft: #F7EBCF;
+  --v8-red: #B83A34;
+  --v8-red-soft: #F6DEDB;
+  --v8-green: #1E7F55;
+  --v8-green-soft: #DDF0E6;
+  --v8-navy: #102A43;
+  --v8-sky-morning: #E4F0F8;
+  --v8-sky-noon: #FCEBDD;
+  --v8-sky-night: #D5D7EF;
+  --v8-paper: #FBFAF6;
+  --v8-shade: #08181E;
+  --v8-ease: cubic-bezier(.2, .8, .2, 1);
+  --v8-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- the frame ---------- */
+body { background: var(--v8-canvas); color: var(--v8-ink); }
+.side { background: var(--v8-side); width: 272px; }
+.side-wave { display: none; }
+.side .acct, .side .hosp-pill { border-color: var(--v8-side-rule); background: transparent; }
+.side-item { border-radius: 12px; color: var(--v8-on-side); min-height: 46px; font-size: 16px; }
+.side-item:hover { background: var(--v8-side-2); color: var(--white); }
+.side-item[aria-current="page"] { background: var(--v8-teal); color: var(--white); }
+.side-grp { color: var(--v8-on-side); opacity: .75; }
+.top { background: var(--v8-surface); border-bottom: 1px solid var(--v8-line); }
+.main { max-width: 1480px; padding: 28px 32px 40px; gap: 24px; }
+.page-head { border-inline-start: 0; padding-inline-start: 0; }
+.page-head h1 { font-size: 28px; font-weight: 700; color: var(--v8-ink); }
+.page-head p { color: var(--v8-muted); font-size: 16px; }
+.card { border: 1px solid var(--v8-line); border-radius: 16px; box-shadow: 0 1px 0 var(--v8-line-2); padding: 24px; }
+.card-h h2, .card-t { font-size: 18px; font-weight: 700; color: var(--v8-ink); }
+.card-h p { color: var(--v8-muted); }
+.grid12 { gap: 20px; }
+.btn { border-radius: 10px; }
+.btn-go { background: var(--v8-teal); border-color: var(--v8-teal); }
+.btn-go:hover { background: var(--v8-teal-deep); }
+.pill { border-radius: 999px; padding-inline: 10px; }
+table th { color: var(--v8-muted); font-weight: 600; }
+
+/* ---------- entrance ---------- */
+.v8-in { animation: v8up 240ms var(--v8-ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes v8up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- the photo hero ---------- */
+.v8-hero { position: relative; overflow: hidden; border-radius: 20px; min-height: 280px; background: var(--v8-shade); color: var(--white); isolation: isolate; }
+.v8-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; z-index: -2; }
+html[dir="ltr"] .v8-hero-img { transform: scaleX(-1); }
+.v8-hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgba(8, 24, 30, .92) 0%, rgba(8, 24, 30, .72) 38%, rgba(8, 24, 30, .15) 72%, rgba(8, 24, 30, 0) 100%); }
+html[dir="ltr"] .v8-hero-shade { background: linear-gradient(to right, rgba(8, 24, 30, .92) 0%, rgba(8, 24, 30, .72) 38%, rgba(8, 24, 30, .15) 72%, rgba(8, 24, 30, 0) 100%); }
+.v8-hero-body { position: relative; max-width: 62%; padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 8px; }
+.v8-hero-k { font-size: 14px; color: var(--v8-on-side); font-weight: 600; letter-spacing: .02em; }
+.v8-hero-t { font-size: 40px; line-height: 1.2; font-weight: 700; }
+.v8-hero-t .ok { color: #8FE0C8; }
+.v8-hero-t .warn { color: #F4C46A; }
+.v8-hero-t .bad { color: #FF9C93; }
+.v8-hero-s { font-size: 18px; color: #E3ECEA; line-height: 1.6; }
+.v8-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.v8-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: var(--white); font-size: 14px; }
+.v8-hero-side { position: absolute; inset-inline-end: 40px; bottom: 32px; }
+.v8-hero-cap { position: absolute; inset-inline-end: 16px; bottom: 10px; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.v8-hero.tone-bad .v8-hero-shade { background: linear-gradient(to left, rgba(40, 12, 12, .92) 0%, rgba(40, 12, 12, .7) 38%, rgba(40, 12, 12, .12) 72%, rgba(40, 12, 12, 0) 100%); }
+
+/* ---------- shared small parts ---------- */
+.v8-sec-t { font-size: 18px; font-weight: 700; color: var(--v8-ink); }
+.v8-sec-s { font-size: 14px; color: var(--v8-muted); margin-top: 2px; }
+.v8-big { font-size: 40px; font-weight: 700; line-height: 1; }
+.v8-ok { color: var(--v8-teal); } .v8-warn { color: var(--v8-amber); } .v8-bad { color: var(--v8-red); }
+.v8-chipset { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.v8-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--v8-line-2); color: var(--v8-ink-2); }
+.v8-tag.ok { background: var(--v8-teal-soft); color: var(--v8-teal-deep); }
+.v8-tag.warn { background: var(--v8-amber-soft); color: #7A5410; }
+.v8-tag.bad { background: var(--v8-red-soft); color: #8E2A25; }
+.sky-morning { background: var(--v8-sky-morning); }
+.sky-noon { background: var(--v8-sky-noon); }
+.sky-night { background: var(--v8-sky-night); }
+
+@media (max-width: 1100px) {
+  .v8-hero-body { max-width: 100%; padding: 28px; }
+  .v8-hero-t { font-size: 28px; }
+  .v8-hero-shade { background: rgba(8, 24, 30, .72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v8-in { animation: none; }
+}
+
+/* ---------- sign-in: the 2,000 futures sit on the ward photo ---------- */
+.gate-top { background: var(--v8-side); }
+.gate-top .lang { background: transparent; color: var(--white); border: 1px solid var(--v8-side-rule); }
+.gate-top .lang:hover { background: var(--v8-side-2); }
+.gate-band .gb-orange { display: none; }
+.gate-signin .statement { position: relative; isolation: isolate; overflow: hidden; background: var(--v8-shade) url("media/hero-tonight.jpg") center / cover no-repeat; }
+.gate-signin .statement::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgba(8, 24, 30, .9) 0%, rgba(8, 24, 30, .78) 45%, rgba(8, 24, 30, .45) 100%); }
+html[dir="ltr"] .gate-signin .statement::before { background: linear-gradient(to right, rgba(8, 24, 30, .9) 0%, rgba(8, 24, 30, .78) 45%, rgba(8, 24, 30, .45) 100%); }
+.gate-signin .statement .unit { color: #8FE0C8; }
+.gate-signin .statement .sub { color: #E3ECEA; }
+.signin .word { color: var(--v8-ink); }
+.signin .line { color: var(--v8-ink-2); }
+
+/* ---------- role picker: each story step carries the photo of where it happens ---------- */
+.roles { gap: 20px; }
+.role-path { gap: 20px; }
+.role-step { padding-top: 0; overflow: hidden; }
+.role-step::before { content: ""; display: block; align-self: stretch; height: 132px; margin: 0 -24px 8px; background: var(--v8-side) center / cover no-repeat; }
+.role-step[data-role="ems"]::before { background-image: url("media/hero-ems.jpg"); }
+.role-step[data-role="icu"]::before { background-image: url("media/hero-tonight.jpg"); }
+.role-step[data-role="nursing"]::before { background-image: url("media/hero-whatif.jpg"); }
+.role-step[data-role="beds"]::before { background-image: url("media/amman.webp"); background-position: 70% 70%; background-size: 220%; }
+.role-step .role-num { inset-block-start: 12px; inset-inline-start: 12px; width: auto; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--white); color: var(--v8-ink); box-shadow: 0 1px 2px rgba(8, 24, 30, .25); }
+.role-step .role-ic { margin-inline-start: 0; }
+.role-card:hover, .role-card:focus-visible { border-color: var(--v8-teal); }
+.role-card .why { color: var(--v8-teal-deep); font-weight: 600; }
+.role-arrow { inset-block-start: 66px; }
+.role-step[data-role="icu"]::before { background-position: 18% center; }
+.role-step[data-role="nursing"]::before { background-position: 25% center; }
+/* the photo is generated: say so, in the page's language */
+.gate-signin .statement::after { position: absolute; inset-inline-end: 16px; bottom: 10px; font-size: 12px; color: rgba(255, 255, 255, .72); }
+html[lang="ar"] .gate-signin .statement::after { content: "صورة توضيحية"; }
+html[lang="en"] .gate-signin .statement::after { content: "Illustrative image"; }

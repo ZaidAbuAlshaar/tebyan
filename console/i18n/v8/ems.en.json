@@ -1,0 +1,14 @@
+{
+  "v8.ems.kicker": "Ambulance · New call",
+  "v8.ems.photo": "Illustrative image",
+  "v8.ems.idle": "Play the call to get the counts",
+  "v8.ems.idle.sub": "you check them and send them to the hospital",
+  "v8.ems.ready": "Ready: press Send the counts.",
+  "v8.ems.to": "To {hospital}",
+  "v8.ems.c1.sub": "The call as said on the radio, the understood words marked",
+  "v8.ems.band": "{injured}: {red} critical · {yellow} moderate · {green} minor",
+  "v8.ems.tag.red": "Critical",
+  "v8.ems.tag.yellow": "Moderate",
+  "v8.ems.tag.green": "Minor",
+  "v8.ems.tag.none": "None"
+}

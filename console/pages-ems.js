@@ -1,11 +1,14 @@
 'use strict';
-/* الإسعاف · نداء جديد (fix plan §6, work contract §4 D and §7, target screen 5 in docs/ui-ux/target-screens): the Civil
-   Defence side as three columns in the reading direction, and the call library under them.
+/* الإسعاف · نداء جديد (fix plan §6, work contract §4 D and §7, target screen 5; v8 calm redesign 3/12, target
+   ui_v7/final/4): a photo hero (the ambulance) whose title is the call's one-line state, then the call as a paper
+   receipt beside the counts as triage tags, what reaches the hospital under them, and the call library at the foot.
    1 «عند الدفاع المدني»: the active call and its start time; play, pause, replay; the transcript, each word lit as it
-     is said; the privacy line «للمستشفى بتوصل الأعداد بس» (never a claim that the audio stays on the device).
-   2 «يطلع: أعداد فقط»: the counts as chips (cause, total, red, yellow, green, arrival time), editable before sending,
-     the total checked against the colours; a field the parser was not sure of says «تحقق من هذا»; the checkbox
-     «تأكد من الأعداد قبل الإرسال», then «أرسل الأعداد», the one primary button; after sending, update or cancel.
+     is said, the recognised words marked by their field's colour and an underline (never colour alone).
+   2 «يطلع: أعداد فقط»: one tag per injured person in its triage colour and word, a stepper under each colour, the
+     cause, the total said on the radio and the arrival time, editable before sending, the total checked against the
+     colours; a field the parser was not sure of says «تحقق من هذا»; the privacy line «للمستشفى بتوصل الأعداد بس»
+     (never a claim that the audio stays on the device); the checkbox «تأكد من الأعداد قبل الإرسال», then
+     «أرسل الأعداد», the one primary button; after sending, update or cancel.
    3 «يصل إلى تبيان»: one HL7 message per injured person with the hospital's AA, then «استلم المستشفى النداء · {time}».
    The library: the 4 calls in two languages (synthetic voices: Gemini in Arabic, Piper in English, simulated calls).
    The parser runs on this side (POST /ems/parse, the EMS simulator): it returns counts and word positions, never words.
@@ -87,15 +90,15 @@
   /* ---------- the page ---------- */
   var V = root.TebyanView, h = V.h, el = h.el, txt = h.txt, clear = h.clear, btn = h.btn;
   var FIELD_OF = { cause: 'f-cause', total: 'f-total', red: 'f-red', yellow: 'f-yellow', green: 'f-green', eta_min: 'f-eta' };
-  // Lucide shapes the icon set lacks (ISC, as icons.js): pause, rotate-ccw, layers, arrow-left.
+  // Lucide shapes the icon set lacks (ISC, as icons.js): pause, rotate-ccw, layers.
   var IC = root.TebyanIcons || {};
   if (!IC.pause) IC.pause = [['rect', { x: '14', y: '4', width: '4', height: '16', rx: '1' }], ['rect', { x: '6', y: '4', width: '4', height: '16', rx: '1' }]];
   if (!IC['rotate-ccw']) IC['rotate-ccw'] = [['path', { d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8' }], ['path', { d: 'M3 3v5h5' }]];
   if (!IC.layers) IC.layers = [['path', { d: 'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z' }], ['path', { d: 'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12' }], ['path', { d: 'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17' }]];
-  if (!IC['arrow-left']) IC['arrow-left'] = [['path', { d: 'm12 19-7-7 7-7' }], ['path', { d: 'M19 12H5' }]];
 
   function H() { return h.H(); }
   function ctx() { return A.ctx(H().dict()); }
+  function V8() { return root.TebyanV8; }
   function filming() { return document.documentElement.classList.contains('film'); }
   // What this page remembers while the person moves between the two EMS pages (this tab only).
   var MEM = { sel: null, form: null, parsed: null, unsure: [], checked: {}, ticked: false, parseErr: null, started: null,
@@ -119,18 +122,24 @@
     return new Date(Date.now() + offsetMin(iso) * 60000).toISOString().slice(11, 16);
   }
   function hhmm(iso) { return String(iso || '').slice(11, 16); }
+  // «حريق · 6 مصابين · خلال 30 دقيقة»: a call's one line, from its own fields (a form or a sent signal).
+  function callLine(c, o) {
+    return c.T('em.sent.title', {
+      cause: o.cause ? c.T('cause.' + o.cause) : '—',
+      injured: isCount(o.total) ? c.T('n.injured', { n: o.total }, o.total) : '—',
+      eta: ETAS.indexOf(o.eta_min) >= 0 ? c.T('n.min', { n: o.eta_min }, o.eta_min) : '—'
+    });
+  }
 
   /* ---------- building blocks ---------- */
-  function colHead(n) {
-    var r = { root: el('div', 'em-ch') };
-    var num = el('span', 'em-num', n); num.setAttribute('aria-hidden', 'true');
+  // A section head: the title and one line under it (no step numbers: the order reads from the layout).
+  function colHead(cls) {
+    var r = { root: el('div', 'em-ch' + (cls ? ' ' + cls : '')) };
     r.t = el('h2', 'em-ct'); r.sub = el('p', 'em-cs');
-    var tx = el('div', 'em-chx'); tx.append(r.t, r.sub);
-    r.root.append(num, tx);
+    r.root.append(r.t, r.sub);
     return r;
   }
-  function arrow() { var a = el('div', 'em-arrow'); a.setAttribute('aria-hidden', 'true'); a.append(h.icon('arrow-left')); return a; }
-  // A count chip, «2 أحمر»: − and + at its two ends (44px each, named «قلّل/زِد عدد الأحمر») while it can change.
+  // A count stepper: − and + at its two ends (44px each, named «أنقص/زِد عدد الأحمر») while it can change.
   function countChip(x, k) {
     var r = { root: el('div', 'em-cc em-cc-' + k), k: k };
     r.root.setAttribute('data-f', k);
@@ -138,13 +147,12 @@
     r.dec = btn('em-sb', '−', function () { bump(x, k, -1); });
     r.inc = btn('em-sb', '+', function () { bump(x, k, 1); });
     r.mid = el('span', 'em-cv');
-    if (k !== 'total') r.mid.append(el('i', 'em-dot em-dot-' + k));
     r.val = el('span'); r.val.setAttribute('aria-live', 'polite');
     r.mid.append(r.val);
     r.root.append(r.dec, r.mid, r.inc);
     return r;
   }
-  // A choice chip (the cause, the arrival time): a native select drawn like the other chips.
+  // A choice (the cause, the arrival time): a native select drawn like the steppers.
   function selectChip(x, k) {
     var r = { root: el('div', 'em-cc em-cc-' + (k === 'eta_min' ? 'eta' : k)), k: k };
     r.root.setAttribute('data-f', k);
@@ -159,45 +167,92 @@
     r.root.append(r.sel);
     return r;
   }
+  // A labelled field of the meta row: the small label over its chip.
+  function metaField(chip, forId) {
+    var f = el('div', 'em-mf');
+    var l = el(forId ? 'label' : 'span', 'em-ml');
+    if (forId) l.htmlFor = forId;
+    f.append(l, chip.root);
+    return { root: f, l: l };
+  }
+  /* A triage group: its colour and word, one tag per injured person (the counts as they are, nothing computed), and
+     the stepper under them. A zero shows one empty tag that says so, so «ولا حالة حرجة» is seen, not missed. */
+  function triGroup(x, k) {
+    var g = { root: el('div', 'em-tg em-tg-' + k), k: k, list: [] };
+    var hd = el('p', 'em-tgh');
+    hd.append(el('i', 'em-dot em-dot-' + k));
+    g.name = el('span'); hd.append(g.name);
+    g.box = el('div', 'em-tags'); g.box.setAttribute('aria-hidden', 'true');
+    g.ghost = el('span', 'em-tag em-tag-none');
+    g.box.append(g.ghost);
+    g.chip = countChip(x, k);
+    g.root.append(hd, g.box, g.chip.root);
+    return g;
+  }
+  function rack(g, n, word, none, show) {
+    g.box.hidden = !show;
+    if (!show) return;
+    var want = isCount(n) ? n : 0;
+    g.ghost.hidden = want > 0;
+    txt(g.ghost, none);
+    while (g.list.length > want) g.box.removeChild(g.list.pop());
+    var added = 0;
+    while (g.list.length < want) {
+      var t = el('span', 'em-tag em-tag-' + g.k);
+      t.style.setProperty('--i', String(added++));
+      g.box.append(t); g.list.push(t);
+    }
+    g.list.forEach(function (t) { txt(t, word); });
+    g.box.classList.toggle('is-many', want > 8);
+  }
 
   V.page('ems-new', {
     build: function (main) {
-      h.pageHead(main, 'ems-new');
       var x = { m: MEM, callBtns: [], langBtns: [], playing: false, pos: 0, ended: false, clock: 'page', raf: null, busy: false };
+      // ---- the hero: the ambulance photo and the call's one-line state ----
+      x.hero = V8().hero(main, { photo: 'ems' });
+      x.hero.root.classList.add('em-hero');
+      x.hero.root.setAttribute('data-film', 'ems-hero');
       var page = el('div', 'em-page');
-      // ---- 1 «عند الدفاع المدني»: the call, heard and read ----
-      var c1 = el('section', 'card em-col em-col1'); c1.setAttribute('data-film', 'ems-col1');
-      x.h1 = colHead('1');
-      x.h1.sub.classList.add('em-privacy');
-      x.privT = el('span');
-      x.h1.sub.append(h.icon('shield-check', 'ic-sm'), x.privT);
+      // ---- 1 «عند الدفاع المدني»: the call, heard and read, as a paper receipt ----
+      var c1 = el('section', 'em-col em-col1 em-receipt'); c1.setAttribute('data-film', 'ems-col1');
+      x.h1 = colHead('em-rh');
       x.active = el('div', 'em-active'); x.active.setAttribute('data-film', 'ems-active');
       x.title = el('p', 'em-title'); x.start = el('p', 'em-start');
       x.active.append(x.title, x.start);
       x.player = el('div', 'em-player'); x.player.setAttribute('data-film', 'ems-player');
+      x.play = btn('em-play', '', function () { if (x.playing) pause(x); else play(x); }, 'play');
+      x.play.setAttribute('data-film', 'ems-play');
       x.wave = el('div', 'em-wave');
       x.waveSvg = TebyanCharts.S('svg', { preserveAspectRatio: 'none', viewBox: '0 0 300 48', 'aria-hidden': 'true', focusable: 'false' });
       x.wave.append(x.waveSvg);
-      x.play = btn('em-play', '', function () { if (x.playing) pause(x); else play(x); }, 'play');
-      x.play.setAttribute('data-film', 'ems-play');
       x.replay = btn('em-replay', '', function () { replay(x); }, 'rotate-ccw');
-      x.player.append(x.wave, x.play, x.replay);
+      x.player.append(x.play, x.wave, x.replay);
       x.voiceChip = el('p', 'em-voice');
       x.quote = el('div', 'em-quote');
       x.words = el('p', 'em-words'); x.words.setAttribute('data-film', 'ems-words');
       x.desk = el('p', 'em-desk'); x.desk.hidden = true;
       x.quote.append(x.words, x.desk);
       c1.append(x.h1.root, x.active, x.player, x.voiceChip, x.quote);
-      // ---- 2 «يطلع: أعداد فقط»: the counts, checked by a person, then sent ----
-      var c2 = el('section', 'card em-col em-col2'); c2.setAttribute('data-film', 'ems-col2');
-      x.h2 = colHead('2');
-      x.legend = el('p', 'em-legend');
+      // ---- 2 «يطلع: أعداد فقط»: the counts as triage tags, checked by a person, then sent ----
+      var c2 = el('section', 'em-col em-col2 em-panel'); c2.setAttribute('data-film', 'ems-col2');
+      x.h2 = colHead();
       x.note = el('p', 'em-note'); x.note.setAttribute('role', 'status');
-      x.fields = el('div', 'em-ccs'); x.fields.setAttribute('data-film', 'ems-fields');
-      x.f = { cause: selectChip(x, 'cause'), total: countChip(x, 'total'), red: countChip(x, 'red'), yellow: countChip(x, 'yellow'), green: countChip(x, 'green'), eta_min: selectChip(x, 'eta_min') };
-      x.fields.append(x.f.cause.root, x.f.total.root, x.f.red.root, x.f.yellow.root, x.f.green.root, x.f.eta_min.root);
+      x.band = el('p', 'em-band'); x.band.setAttribute('data-film', 'ems-band');
+      x.fields = el('div', 'em-fields'); x.fields.setAttribute('data-film', 'ems-fields');
+      x.f = { cause: selectChip(x, 'cause'), total: countChip(x, 'total'), eta_min: selectChip(x, 'eta_min') };
+      x.tri = {}; COUNTS.forEach(function (k) { x.tri[k] = triGroup(x, k); x.f[k] = x.tri[k].chip; });
+      x.meta = el('div', 'em-meta');
+      x.mf = { cause: metaField(x.f.cause, 'em-cause'), total: metaField(x.f.total), eta_min: metaField(x.f.eta_min, 'em-eta_min') };
+      x.meta.append(x.mf.cause.root, x.mf.total.root, x.mf.eta_min.root);
+      x.triBox = el('div', 'em-tri'); x.triBox.setAttribute('data-film', 'ems-tags');
+      x.triBox.append(x.tri.red.root, x.tri.yellow.root, x.tri.green.root);
+      x.fields.append(x.triBox, x.meta);
       x.sum = el('p', 'em-sum'); x.sum.setAttribute('role', 'status');
       x.unsure = el('p', 'em-unsure-line'); x.unsure.setAttribute('role', 'status');
+      x.priv = el('p', 'em-privacy');
+      x.privT = el('span');
+      x.priv.append(h.icon('shield-check', 'ic-sm'), x.privT);
       x.gate = el('div', 'em-gate');
       x.checkRow = el('label', 'em-check');
       x.check = el('input'); x.check.type = 'checkbox'; x.check.setAttribute('data-film', 'ems-check');
@@ -209,7 +264,7 @@
       x.send.setAttribute('data-film', 'ems-send');
       x.updBack = btn('btn-quiet', '', function () { x.m.mode = 'sent'; x.m.error = null; x.m.ticked = false; V.render.again(); });
       x.sendRow.append(x.send, x.updBack);
-      x.gate.append(x.checkRow, x.sendRow);
+      x.gate.append(x.priv, x.checkRow, x.sendRow);
       x.err = el('p', 'err em-err'); x.err.setAttribute('role', 'alert'); x.err.hidden = true;
       x.after = el('div', 'em-after');
       x.sentLine = el('p', 'em-sl');
@@ -227,10 +282,10 @@
       var askActs = el('div', 'em-acts'); askActs.append(x.askYes, x.askNo);
       x.ask.append(x.askQ, askActs);
       x.after.append(x.sentLine, x.acts, x.ask);
-      c2.append(x.h2.root, x.legend, x.note, x.fields, x.sum, x.unsure, x.gate, x.err, x.after);
+      c2.append(x.h2.root, x.note, x.band, x.fields, x.sum, x.unsure, x.gate, x.err, x.after);
       // ---- 3 «يصل إلى تبيان»: the HL7 messages and the hospital's ACK ----
-      var c3 = el('section', 'card em-col em-col3'); c3.setAttribute('data-film', 'ems-col3');
-      x.h3 = colHead('3');
+      var c3 = el('section', 'em-col em-col3 em-panel'); c3.setAttribute('data-film', 'ems-col3');
+      x.h3 = colHead();
       x.rows = el('ol', 'em-hl7'); x.rows.setAttribute('data-film', 'ems-hl7');
       x.ack = el('div', 'em-ack'); x.ack.setAttribute('data-film', 'ems-ack'); x.ack.setAttribute('role', 'status'); x.ack.tabIndex = -1;
       x.ackT = el('p', 'em-ack-t'); x.ackS = el('p', 'em-ack-s');
@@ -240,7 +295,7 @@
       x.gone = el('p', 'em-gone'); x.gone.setAttribute('role', 'status'); x.gone.tabIndex = -1;
       c3.append(x.h3.root, x.rows, x.ack, x.wait, x.gone);
       // ---- the call library: 4 calls, 2 languages ----
-      var lb = el('section', 'card em-lib'); lb.setAttribute('data-film', 'ems-library');
+      var lb = el('section', 'em-lib'); lb.setAttribute('data-film', 'ems-library');
       var lh = el('div', 'em-libh');
       x.libT = el('h2', 'em-libt'); x.libN = el('span', 'em-libn');
       lh.append(h.icon('layers'), x.libT, x.libN);
@@ -250,9 +305,7 @@
       x.pick.append(x.pickCalls, x.pickLang);
       x.libNote = el('p', 'em-libnote');
       lb.append(lh, x.pick, x.libNote);
-      var a1 = arrow(), a2 = arrow();
-      x.arrows = [a1, a2];
-      page.append(c1, a1, c2, a2, c3, lb);
+      page.append(c1, c2, c3, lb);
       main.append(page);
       x.root = page;
       x.audio = new Audio();
@@ -273,15 +326,15 @@
       var sig = findSig(st, m.sentId);
       picker(x, L, c);
       if (x.wordsKey !== m.sel.n + m.sel.lang) buildCall(x, v);
-      x.arrows.forEach(function (a) { a.classList.toggle('ltr', ul === 'en'); });
       // 1 the call: the active call and its start time, play, pause, replay, the transcript
       txt(x.h1.t, c.T('em.c1'));
-      txt(x.privT, c.T('em.privacy'));
+      txt(x.h1.sub, c.T('v8.ems.c1.sub'));
       txt(x.title, c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) }) + (sig ? ' · ' + c.ltr(sig.id) : ''));
       h.segs(x.start, m.started ? c.R('em.start.at', { time: m.started }) : [[c.T('em.start.ready'), 0]]);
       h.label(x.play, x.playing ? c.T('em.pause') : (x.pos > 0 && !x.ended ? c.T('em.resume') : c.T('ems.play')));
       if (x.playIc !== x.playing) { setIcon(x.play, x.playing ? 'pause' : 'play'); x.playIc = x.playing; }
       x.play.setAttribute('aria-pressed', String(x.playing));
+      x.player.classList.toggle('is-on', x.playing);
       x.replay.setAttribute('aria-label', c.T('em.replay'));
       x.replay.title = c.T('em.replay');
       txt(x.voiceChip, v['voice_label_' + ul] || v.voice_label_ar || '');
@@ -293,18 +346,69 @@
       // 2 the counts that go out
       txt(x.h2.t, c.T(m.mode === 'update' && m.sentId ? 'em.update.title' : 'em.c2'));
       txt(x.h2.sub, c.T('em.c2.sub'));
-      txt(x.legend, c.T('em.legend'));
+      txt(x.privT, c.T('em.privacy'));
       var chk = fields(x, c, st);
       gate(x, c, st, chk);
       after(x, c, sig);
       // 3 what arrives
       out(x, c, st, sig);
+      // the hero: the call's state in one line
+      heroState(x, c, st, sig, chk);
       // the library
       txt(x.libT, c.T('em.lib'));
-      txt(x.libN, '· ' + c.T('em.lib.n', { n: L.calls.length }, L.calls.length));
+      txt(x.libN, c.T('em.lib.n', { n: L.calls.length }, L.calls.length));
       txt(x.libNote, c.T('ems.voices'));
     }
   });
+
+  /* The hero says where the call is, in one line: ready, on air, being read, the counts to check, sent, received.
+     Its colour follows the meaning: amber while something needs a person's check, teal once the hospital has it. */
+  function heroState(x, c, st, sig, chk) {
+    var m = x.m, k = current(m), f = m.form, sent = sig && m.mode !== 'update' ? sig : null;
+    var call = c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) });
+    var s = { tone: '', t: '', s: '' };
+    if (sent) {
+      var status = statusOf(sent), ack = ackAt(sent);
+      s.s = callLine(c, sent);
+      if (status === 'cancelled') s.t = c.T('em.cancelled.line', { id: c.ltr(sent.id) });
+      else if (status === 'replaced') s.t = c.T('em.status.replaced', { id: c.ltr(sent.replaced_by || '') });
+      else if (ack) { s.tone = 'ok'; s.t = c.T('em.ack', { time: hhmm(ack) }); }
+      else s.t = c.T('em.ack.wait');
+    } else if (st && !st.accepting) {
+      s.tone = 'bad'; s.t = c.T('em.why.receiver'); s.s = call;
+    } else if (f) {
+      s.tone = chk.ok ? '' : 'warn';
+      s.t = callLine(c, f);
+      s.s = chk.why || (m.ticked ? c.T('v8.ems.ready') : c.T('em.why.check'));
+      if (m.mode === 'update' && m.sentId) s.s = c.T('em.update.note', { id: c.ltr(m.sentId) }) + ' ' + s.s;
+    } else if (m.parseErr) {
+      s.tone = 'bad'; s.t = c.T('ems.refused', { reason: m.parseErr }); s.s = call;
+    } else if (x.parsing) {
+      s.t = c.T('em.review.reading'); s.s = call;
+    } else if (x.playing) {
+      s.t = c.T('ems.playing'); s.s = call;
+    } else {
+      s.t = c.T('v8.ems.idle'); s.s = call + ' · ' + c.T('v8.ems.idle.sub');
+    }
+    var hr = x.hero;
+    txt(hr.kicker, c.T('v8.ems.kicker'));
+    var key = s.tone + '|' + s.t;
+    if (x.heroKey !== key) {
+      x.heroKey = key;
+      clear(hr.title);
+      hr.title.append(s.tone ? el('span', s.tone, s.t) : document.createTextNode(s.t));
+    }
+    txt(hr.sub, s.s);
+    hr.root.classList.toggle('tone-bad', s.tone === 'bad');
+    var hosp = st && st.hospital ? c.L(st.hospital, 'name') : c.T('em.hospital.demo');
+    var chips = [c.T(m.sel.lang === 'ar' ? 'ems.langAr' : 'ems.langEn'), c.T('v8.ems.to', { hospital: hosp })];
+    if (chips.join('|') !== x.chipsKey) {
+      x.chipsKey = chips.join('|');
+      clear(hr.chips);
+      chips.forEach(function (t) { hr.chips.append(el('span', 'v8-chip', t)); });
+    }
+    txt(hr.cap, c.T('v8.ems.photo'));
+  }
 
   // The library: the 4 calls (data-call = the index in TebyanApp.calls().calls) and the call's language.
   function picker(x, L, c) {
@@ -486,7 +590,7 @@
     });
   }
 
-  /* ---------- 2. the counts: chips, the total check, «تحقق من هذا», the checkbox, the one primary button ---------- */
+  /* ---------- 2. the counts: tags, steppers, the total check, «تحقق من هذا», the checkbox, the one primary button ---------- */
   function bump(x, k, d) {
     var m = x.m;
     if (!editable(m)) return;
@@ -505,6 +609,10 @@
     x.note.hidden = !note; txt(x.note, note);
     x.note.classList.toggle('em-note-err', !!(m.parseErr && !f));
     x.fields.classList.toggle('is-locked', !can);
+    x.fields.classList.toggle('is-empty', !f);
+    // the band: «6 مصابين: 2 حرج · 3 متوسط · 1 بسيط», the counts as they stand
+    x.band.hidden = !f;
+    txt(x.band, f ? c.T('v8.ems.band', { injured: isCount(f.total) ? c.T('n.injured', { n: f.total }, f.total) : '—', red: f.red, yellow: f.yellow, green: f.green }) : '');
     // the cause
     var cr = x.f.cause, causes = st ? st.causes : CAUSES;
     if (cr.key !== causes.join() + c.lang) {
@@ -518,11 +626,14 @@
     cr.sel.title = can ? '' : notYet;
     cr.sel.setAttribute('aria-label', c.T('em.f.cause'));
     cr.root.classList.toggle('is-unsure', can && open.indexOf('cause') >= 0);
-    // the counts: «6 مصابين», «2 أحمر», «3 أصفر», «1 أخضر»
+    txt(x.mf.cause.l, c.T('em.f.cause'));
+    txt(x.mf.total.l, c.T('em.f.total'));
+    txt(x.mf.eta_min.l, c.T('em.f.eta_min'));
+    // the counts: the total said on the radio, then each colour's stepper under its tags (the labels name them)
     COUNTS.concat(['total']).forEach(function (k) {
       var r = x.f[k];
       r.root.setAttribute('aria-label', c.T('em.f.' + k));
-      txt(r.val, f ? (k === 'total' ? c.T('n.injured', { n: f.total }, f.total) : f[k] + ' ' + c.T('tri.' + k)) : (k === 'total' ? c.T('em.cc.total0') : '— ' + c.T('tri.' + k)));
+      txt(r.val, f ? String(f[k]) : '—');
       r.dec.setAttribute('aria-label', c.T('em.dec.' + k));
       r.inc.setAttribute('aria-label', c.T('em.inc.' + k));
       h.disable(r.dec, can ? (f[k] <= 0 ? c.T('em.why.min') : null) : notYet);
@@ -530,6 +641,12 @@
       if (!r.dec.hasAttribute('aria-disabled')) r.dec.title = c.T('em.dec.' + k);
       if (!r.inc.hasAttribute('aria-disabled')) r.inc.title = c.T('em.inc.' + k);
       r.root.classList.toggle('is-unsure', can && open.indexOf(k) >= 0);
+    });
+    COUNTS.forEach(function (k) {
+      var g = x.tri[k];
+      txt(g.name, c.T('em.f.' + k));
+      g.root.classList.toggle('is-unsure', can && open.indexOf(k) >= 0);
+      rack(g, f ? f[k] : 0, c.T('v8.ems.tag.' + k), c.T('v8.ems.tag.none'), !!f);
     });
     var chk = formCheck(f, open, c);
     x.sum.hidden = !f || chk.sum;
@@ -683,7 +800,7 @@
       list.forEach(function (r, i) {
         var li = el('li', 'em-msg');
         if (r.id) li.title = r.id;
-        li.append(el('span', 'em-msg-n', c.T('ems.row', { i: i + 1, total: total })), el('i', 'em-dot em-dot-' + (r.colour || 'none')),
+        li.append(el('i', 'em-dot em-dot-' + (r.colour || 'none')), el('span', 'em-msg-n', c.T('ems.row', { i: i + 1, total: total })),
           el('span', 'em-code' + (r.code === 'AA' ? ' is-aa' : r.code ? ' is-ar' : ''), r.code || c.T('em.code.wait')));
         x.rows.append(li);
       });

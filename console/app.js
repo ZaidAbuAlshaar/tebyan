@@ -254,8 +254,14 @@
   // simulation badge stays on every frame.
   if (film) document.documentElement.classList.add('film');
   V.mount(app, H);
-  Promise.all([getJson('i18n/ar.json'), getJson('i18n/en.json'), getJson('/session'), getJson('audio/calls.json')]).then(function (r) {
-    dicts.ar = r[0].json; dicts.en = r[1].json; ses = r[2].json; calls = r[3].json;
+  // v8 (the calm redesign, 3/12): each redesigned area keeps its words in console/i18n/v8/<area>.<lang>.json,
+  // merged over the base dictionaries (a missing file is skipped).
+  var V8_AREAS = ['shell', 'tonight', 'whatif', 'network', 'ems'];
+  function v8Words(lng) {
+    return Promise.all(V8_AREAS.map(function (a) { return getJson('i18n/v8/' + a + '.' + lng + '.json').then(function (x) { return x.status === 200 && x.json ? x.json : {}; }, function () { return {}; }); }));
+  }
+  Promise.all([getJson('i18n/ar.json'), getJson('i18n/en.json'), getJson('/session'), getJson('audio/calls.json'), v8Words('ar'), v8Words('en')]).then(function (r) {
+    dicts.ar = Object.assign.apply(null, [{}, r[0].json].concat(r[4])); dicts.en = Object.assign.apply(null, [{}, r[1].json].concat(r[5])); ses = r[2].json; calls = r[3].json;
     route();
     fetchState();
     var es = new EventSource('/events');

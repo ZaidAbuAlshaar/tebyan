@@ -1,0 +1,14 @@
+{
+  "v8.ems.kicker": "الإسعاف · نداء جديد",
+  "v8.ems.photo": "صورة توضيحية",
+  "v8.ems.idle": "شغّل النداء، فتطلع منه الأعداد",
+  "v8.ems.idle.sub": "تراجعها وترسلها للمستشفى",
+  "v8.ems.ready": "جاهز: اضغط «أرسل الأعداد».",
+  "v8.ems.to": "إلى {hospital}",
+  "v8.ems.c1.sub": "النداء كما قيل على اللاسلكي، والكلمات المفهومة معلّمة",
+  "v8.ems.band": "{injured}: {red} حرج · {yellow} متوسط · {green} بسيط",
+  "v8.ems.tag.red": "حرج",
+  "v8.ems.tag.yellow": "متوسط",
+  "v8.ems.tag.green": "بسيط",
+  "v8.ems.tag.none": "لا أحد"
+}
