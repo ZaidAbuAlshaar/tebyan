@@ -115,12 +115,20 @@
   }
 
   function hashPage() { return (location.hash || '').replace(/^#\/?/, ''); }
+  // v9 (3/12): features first. #/start (and any address before signing in) is the front door; a page of another
+  // role opens by signing in as that role first (become), so the visitor never has to pick a role.
+  var crossing = null;
   function route() {
     if (!ses) return;
     var h = hashPage();
+    var V9 = window.TebyanV9;
     if (h === 'roles') mode = 'roles';
-    else if (!ses.signed_in) mode = 'signin';
-    else {
+    else if (!ses.signed_in || h === 'start') mode = 'signin';
+    else if (V9 && !(ses.pages && ses.pages[h]) && V9.known(h) && V9.roleOf(h, ses) !== ses.role && crossing !== h) {
+      crossing = h;
+      H.become(V9.roleOf(h, ses), h).then(function () { crossing = null; }, function () { crossing = null; });
+      return;
+    } else {
       mode = 'app';
       var p = ses.pages && ses.pages[h] ? h : homeOf();
       if (p !== ui.page) ui.shift = null;
@@ -176,6 +184,14 @@
     pagesOf: function (sec) { var s = (ses.sections || []).filter(function (x) { return x.id === sec; })[0]; return s ? s.pages : []; },
     nav: function (p) { if (location.hash !== '#/' + p) location.hash = '#/' + p; else route(); },
     home: function () { H.nav(ses.signed_in ? homeOf() : ''); },
+    // v9: the front door, and opening any feature from anywhere (its role is chosen here, not by the visitor)
+    door: function () { H.nav('start'); },
+    open: function (p) {
+      var V9 = window.TebyanV9, r = V9 && V9.roleOf(p, ses);
+      if (ses.signed_in && ses.pages && ses.pages[p]) return H.nav(p);
+      if (r) return H.become(r, p);
+      return H.nav(p);
+    },
     lang: function () {
       return post('/session/lang', { lang: lang() === 'ar' ? 'en' : 'ar' }).then(function (r) { refreshSession(r); render(); });
     },

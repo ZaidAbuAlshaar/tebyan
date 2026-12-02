@@ -188,12 +188,16 @@
     var lang = langButton('lang tb-btn', s);
     var search = buildSearch();
     row.append(feed, times, offline, stale, search.root, lang);
+    // v9 (3/12): the top bar leads with the brand and the four features; everything else sits under «المزيد».
+    var v9 = buildV9();
+    var bar = el('div', 'v9-bar');
+    bar.append(v9.brand, v9.nav, row);
     var where = el('div', 'tb-where');
     var org = el('p', 'org'), orgH = el('span', 'org-h'), orgU = el('span', 'org-u');
     org.append(orgH, orgU);
     var shift = el('p', 'ctx-shift');
     where.append(org, shift);
-    top.append(row, where);
+    top.append(bar, where);
     var main = el('main', 'main'); main.id = 'main'; main.tabIndex = -1; main.setAttribute('data-film', 'main');
     var ft = el('footer', 'ft');
     var badge = el('span', 'sim-badge foot-pill');
@@ -219,7 +223,78 @@
     R = { app: app, lang: s.lang, shell: shell, demo: demo, top: top, word: word, sub: sub, search: search, orgH: orgH, orgU: orgU, feed: feed, feedTxt: feedTxt,
       badge: badge, langBtn: lang, acct: acct, acctIc: acctIc, acctTxt: acctTxt, acctRole: null, pop: pop, acctOpen: false, pill: pill,
       shift: shift, times: times, side: side, nav: nav, list: list, main: main, note: note, transport: transport, compute: compute,
-      phone: phone, phoneTxt: phoneTxt, sheet: sh, toasts: toasts, panel: null, stale: stale, offline: offline, menuSig: null, timesSig: null };
+      phone: phone, phoneTxt: phoneTxt, sheet: sh, toasts: toasts, panel: null, stale: stale, offline: offline, menuSig: null, timesSig: null,
+      v9: v9, v9Sig: null, moreOpen: false };
+  }
+
+  /* ---------- v9: the four features and «المزيد» ---------- */
+  function buildV9() {
+    var brand = el('a', 'v9-brand');
+    brand.href = '#/start';
+    brand.append(logo('v9-logo'), el('span', 'v9-word'));
+    brand.addEventListener('click', function (e) { e.preventDefault(); closeMenus(); H.door(); });
+    var nav = el('nav', 'v9-nav');
+    nav.setAttribute('data-film', 'menu');
+    var list = el('ul', 'v9-list');
+    var more = el('button', 'v9-more'); more.type = 'button';
+    more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false');
+    more.append(el('span', 'v9-more-t'), icon('chevron-down', 'ic-sm'));
+    more.addEventListener('click', function (e) { e.stopPropagation(); moreMenu(!R.moreOpen); });
+    var pop = el('div', 'menu-pop v9-pop'); pop.hidden = true; pop.setAttribute('role', 'menu');
+    pop.addEventListener('click', function (e) { e.stopPropagation(); });
+    var li = el('li', 'v9-li-more'); li.append(more, pop);
+    nav.append(list);
+    return { brand: brand, nav: nav, list: list, more: more, pop: pop, moreLi: li };
+  }
+  function moreMenu(open) {
+    var X = R.v9;
+    if (!X) return;
+    R.moreOpen = !!open;
+    X.pop.hidden = !open;
+    X.more.setAttribute('aria-expanded', String(!!open));
+    if (!open) return;
+    var V9 = root.TebyanV9, first = null;
+    clear(X.pop);
+    V9.MORE.forEach(function (g) {
+      var sec = el('div', 'v9-grp');
+      sec.append(el('h3', null, H.t('v9.more.' + g.key)));
+      g.pages.forEach(function (p) {
+        var b = btn('menu-item', H.t('page.' + p[0] + '.name'), function () { moreMenu(false); H.nav(p[0]); }, PAGE_ICON[p[0]] || 'info');
+        b.setAttribute('role', 'menuitem');
+        b.setAttribute('data-page', p[0]);
+        if (R.v9Cur === p[0]) b.setAttribute('aria-current', 'page');
+        sec.append(b);
+        if (!first) first = b;
+      });
+      X.pop.append(sec);
+    });
+    if (first) first.focus();
+  }
+  function renderV9(s, id, counts) {
+    var X = R.v9, V9 = root.TebyanV9;
+    if (!X || !V9) return;
+    R.v9Cur = id;
+    txt(X.brand.lastChild, s.app);
+    X.brand.setAttribute('aria-label', H.t('v9.door.back'));
+    var inMore = !V9.mainOf(id);
+    var sig = s.lang + '|' + id + '|' + (counts || '');
+    if (R.v9Sig === sig) return;
+    R.v9Sig = sig;
+    X.nav.setAttribute('aria-label', H.t('v9.nav'));
+    clear(X.list);
+    V9.MAIN.forEach(function (f) {
+      var a = el('a', 'v9-item');
+      a.href = '#/' + f.id;
+      a.setAttribute('data-page', f.id);
+      if (f.id === id) a.setAttribute('aria-current', 'page');
+      a.append(icon(f.icon), el('span', null, H.t('v9.f.' + f.key)));
+      a.addEventListener('click', function (e) { e.preventDefault(); closeMenus(); H.nav(f.id); });
+      var li = el('li'); li.append(a);
+      X.list.append(li);
+    });
+    txt(X.more.firstChild, inMore ? H.t('page.' + id + '.name') : H.t('v9.more'));
+    X.more.classList.toggle('is-here', inMore);
+    X.list.append(X.moreLi);
   }
 
   // The sidebar's wave (the target images): flat teal layers, no gradient; decoration only, under the demo dock.
@@ -411,12 +486,13 @@
     R.pop.append(out);
     lg.focus();
   }
-  function closeMenus() { if (R.acctOpen) account(false); if (R.roleOpen) roleMenu(false); }
+  function closeMenus() { if (R.acctOpen) account(false); if (R.roleOpen) roleMenu(false); if (R.moreOpen) moreMenu(false); }
   doc.addEventListener('click', closeMenus);
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (R.acctOpen) { account(false); R.acct.focus(); }
     if (R.roleOpen) { roleMenu(false); R.demo.role.focus(); }
+    if (R.moreOpen) { moreMenu(false); R.v9.more.focus(); }
   });
 
   // The bottom sheet (phone): the role's pages, one per row.
@@ -673,18 +749,45 @@
     app.append(toasts);
     R.toasts = toasts;
   }
+  /* v9 (3/12): the front door. One screen, no scroll: what Tebyan answers, the main feature large, the three that
+     feed or follow it beside it, and the two ways in (start with tonight, or watch the two-minute story). The visitor
+     picks a feature, never a role: TebyanApp.open() signs in as the role that owns it. */
   function signin(app, s) {
     var focus = focusKey();
-    var left = el('section', 'signin');
-    left.append(logo(), el('div', 'word', H.t('app.name')), el('p', 'line', H.t('signin.line')));
-    var acts = el('div', 'acts');
-    acts.append(btn('btn-go btn-lg', H.t('signin.enter'), function () { H.chooseRole(); }, 'shield-check'),
-      btn('btn-lg', H.t('signin.story'), function () { H.story(); }, 'play'));
-    left.append(acts, el('p', 'small', H.t('sim.voices')));
-    var right = el('section', 'statement');
-    var big = el('div', 'big', H.t('signin.big'));
-    right.append(big, el('div', 'unit', H.t('signin.unit')), el('p', 'sub', H.t('signin.sub')));
-    gate(app, s, [left, right], true);
+    var V9 = root.TebyanV9;
+    var door = el('section', 'v9-door');
+    var head = el('div', 'v9-door-head');
+    var id = el('div', 'v9-door-id');
+    id.append(logo('v9-door-logo'), el('h1', 'v9-door-name', H.t('app.name')));
+    var q = el('p', 'v9-door-q', H.t('v9.door.q'));
+    var line = el('p', 'v9-door-line', H.t('v9.door.line'));
+    var acts = el('div', 'v9-door-acts');
+    var go = btn('btn-go btn-lg', H.t('v9.door.start'), function () { H.open('tonight'); }, 'bed-double');
+    go.setAttribute('data-film', 'door-start');
+    var story = btn('btn-lg v9-door-story', H.t('signin.story'), function () { H.story(); }, 'play');
+    story.setAttribute('data-film', 'door-story');
+    acts.append(go, story);
+    head.append(id, q, line, acts);
+    var list = el('ol', 'v9-doors');
+    V9.MAIN.forEach(function (f, i) {
+      var li = el('li', 'v9-d v9-d-' + f.key + (i === 0 ? ' v9-d-main' : ''));
+      var b = el('button', 'v9-d-btn'); b.type = 'button';
+      b.setAttribute('data-page', f.id);
+      b.addEventListener('click', function () { H.open(f.id); });
+      var ph = el('span', 'v9-d-photo'); ph.setAttribute('aria-hidden', 'true');
+      var body = el('span', 'v9-d-body');
+      var tag = el('span', 'v9-d-tag', H.t(i === 0 ? 'v9.door.main' : 'v9.door.tag.' + f.key));
+      var t = el('span', 'v9-d-t');
+      t.append(icon(f.icon, 'v9-d-ic'), el('span', null, H.t('v9.f.' + f.key)));
+      body.append(tag, t, el('span', 'v9-d-s', H.t('v9.d.' + f.key)), el('span', 'v9-d-go', H.t('v9.door.open')));
+      b.append(ph, body);
+      li.append(b);
+      list.append(li);
+    });
+    var foot = el('p', 'v9-door-foot');
+    foot.append(icon('flask-conical', 'ic-sm'), el('span', null, H.t('v9.door.honest')));
+    door.append(head, list, foot);
+    gate(app, s, [door], true);
     restoreFocus(focus);
   }
   // Role picker: the first four roles are the demo story in order (numbered steps); the rest are setup/platform roles.
@@ -810,6 +913,7 @@
     var s = model.shell, focus = focusKey();
     if (R.gate || !R.main || R.lang !== s.lang) { buildFrame(root.TebyanView.app, s); P = null; }
     renderFrame(s);
+    renderV9(s, model.id);
     renderDemo(model.demo || {}, s);
     // the floor plan stands alone, as the target image draws it: no sidebar, no top bar (desktop only)
     R.shell.classList.toggle('fp-full', model.id === 'tonight' && !model.hold && !!(model.page && model.page.view === 'floor'));
