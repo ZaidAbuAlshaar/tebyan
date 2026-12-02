@@ -1,0 +1,599 @@
+{
+  "about": "Fix plan §2 (Wed 2/12) over night build §3.4. A = act, V = view, - = no access. Each role has a workspace (its menu, home first); the matrix holds exactly those pages plus «الافتراضات ومصادرها» (assumptions) as V for icu, nursing and beds (opened from «مصادر الأرقام»). Labels and reasons live in console/i18n/{ar,en}.json; the server enforces this file on every endpoint and scopes GET /state by the lists under \"state\" (src/server/scope.js).",
+  "roles": [
+    "ems",
+    "icu",
+    "nursing",
+    "beds",
+    "admin",
+    "super"
+  ],
+  "homes": {
+    "ems": "ems-new",
+    "icu": "tonight",
+    "nursing": "risk",
+    "beds": "network",
+    "admin": "units",
+    "super": "health"
+  },
+  "workspaces": {
+    "ems": [
+      "ems-new",
+      "ems-sent"
+    ],
+    "icu": [
+      "tonight",
+      "hours72",
+      "incoming",
+      "myrequests",
+      "briefing"
+    ],
+    "nursing": [
+      "risk",
+      "requests",
+      "whatif",
+      "hours72",
+      "ledger"
+    ],
+    "beds": [
+      "network",
+      "transfers",
+      "capacity"
+    ],
+    "admin": [
+      "units",
+      "planning",
+      "users",
+      "audit"
+    ],
+    "super": [
+      "health",
+      "hakeem",
+      "hospitals",
+      "assumptions",
+      "audit"
+    ]
+  },
+  "sections": [
+    {
+      "id": "forecast",
+      "pages": [
+        "risk",
+        "tonight",
+        "hours72",
+        "whatif"
+      ]
+    },
+    {
+      "id": "signals",
+      "pages": [
+        "ems-new",
+        "ems-sent",
+        "incoming"
+      ]
+    },
+    {
+      "id": "decisions",
+      "pages": [
+        "requests",
+        "myrequests",
+        "network",
+        "transfers",
+        "capacity"
+      ]
+    },
+    {
+      "id": "reports",
+      "pages": [
+        "briefing",
+        "ledger"
+      ]
+    },
+    {
+      "id": "admin",
+      "pages": [
+        "units",
+        "planning",
+        "users"
+      ]
+    },
+    {
+      "id": "platform",
+      "pages": [
+        "health",
+        "hakeem",
+        "hospitals",
+        "assumptions",
+        "audit"
+      ]
+    }
+  ],
+  "pages": {
+    "risk": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "A",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "tonight": {
+      "ems": "-",
+      "icu": "A",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "hours72": {
+      "ems": "-",
+      "icu": "A",
+      "nursing": "V",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "whatif": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "A",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "ems-new": {
+      "ems": "A",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "ems-sent": {
+      "ems": "A",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "incoming": {
+      "ems": "-",
+      "icu": "A",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "requests": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "A",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "myrequests": {
+      "ems": "-",
+      "icu": "A",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "network": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "A",
+      "admin": "-",
+      "super": "-"
+    },
+    "transfers": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "A",
+      "admin": "-",
+      "super": "-"
+    },
+    "capacity": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "V",
+      "admin": "-",
+      "super": "-"
+    },
+    "briefing": {
+      "ems": "-",
+      "icu": "V",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "ledger": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "V",
+      "beds": "-",
+      "admin": "-",
+      "super": "-"
+    },
+    "units": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "A",
+      "super": "-"
+    },
+    "planning": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "A",
+      "super": "-"
+    },
+    "users": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "A",
+      "super": "-"
+    },
+    "health": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "V"
+    },
+    "hakeem": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "A"
+    },
+    "hospitals": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "-",
+      "super": "V"
+    },
+    "assumptions": {
+      "ems": "-",
+      "icu": "V",
+      "nursing": "V",
+      "beds": "V",
+      "admin": "-",
+      "super": "V"
+    },
+    "audit": {
+      "ems": "-",
+      "icu": "-",
+      "nursing": "-",
+      "beds": "-",
+      "admin": "V",
+      "super": "V"
+    }
+  },
+  "acts": {
+    "tonight": [
+      "icu"
+    ],
+    "whatif": [
+      "nursing"
+    ],
+    "ems-new": [
+      "ems"
+    ],
+    "ems-sent": [
+      "ems"
+    ],
+    "incoming": [
+      "icu"
+    ],
+    "requests:create": [
+      "icu"
+    ],
+    "requests:decide": [
+      "nursing"
+    ],
+    "requests:assign": [
+      "nursing"
+    ],
+    "requests:confirm": [
+      "nursing"
+    ],
+    "requests:start": [
+      "icu"
+    ],
+    "requests:cancel": [
+      "icu"
+    ],
+    "alerts": [
+      "nursing"
+    ],
+    "network": [
+      "beds"
+    ],
+    "transfers": [
+      "beds"
+    ],
+    "units": [
+      "admin"
+    ],
+    "users": [
+      "admin"
+    ],
+    "planning": [
+      "admin"
+    ],
+    "hakeem": [
+      "super"
+    ]
+  },
+  "endpoints": {
+    "GET /log": {
+      "page": "audit",
+      "need": "V"
+    },
+    "POST /prealert": {
+      "page": "ems-new",
+      "need": "A"
+    },
+    "POST /prealert/cancel": {
+      "page": "ems-sent",
+      "need": "A",
+      "act": "ems-sent"
+    },
+    "POST /prealert/update": {
+      "page": "ems-sent",
+      "need": "A",
+      "act": "ems-sent"
+    },
+    "POST /ems/parse": {
+      "page": "ems-new",
+      "need": "A"
+    },
+    "POST /reconcile": {
+      "page": "incoming",
+      "need": "A"
+    },
+    "POST /orlist/reconcile": {
+      "page": "incoming",
+      "need": "A"
+    },
+    "POST /orlist/correct": {
+      "page": "incoming",
+      "need": "A"
+    },
+    "POST /requests": {
+      "page": "tonight",
+      "need": "A",
+      "act": "requests:create"
+    },
+    "POST /requests/decide": {
+      "page": "requests",
+      "need": "A",
+      "act": "requests:decide"
+    },
+    "POST /requests/assign": {
+      "page": "requests",
+      "need": "A",
+      "act": "requests:assign"
+    },
+    "POST /requests/confirm": {
+      "page": "requests",
+      "need": "A",
+      "act": "requests:confirm"
+    },
+    "POST /requests/start": {
+      "page": "myrequests",
+      "need": "A",
+      "act": "requests:start"
+    },
+    "POST /requests/cancel": {
+      "page": "myrequests",
+      "need": "A",
+      "act": "requests:cancel"
+    },
+    "POST /orlist": {
+      "page": "hakeem",
+      "need": "A",
+      "act": "hakeem"
+    },
+    "POST /census": {
+      "page": "hakeem",
+      "need": "A",
+      "act": "hakeem"
+    },
+    "POST /transfers/decide": {
+      "page": "network",
+      "need": "A",
+      "act": "network"
+    },
+    "POST /transfers/advance": {
+      "page": "transfers",
+      "need": "A",
+      "act": "transfers"
+    },
+    "POST /alerts/ack": {
+      "page": "risk",
+      "need": "A",
+      "act": "alerts"
+    },
+    "POST /whatif": {
+      "page": "whatif",
+      "need": "A"
+    },
+    "POST /settings/units": {
+      "page": "units",
+      "need": "A"
+    },
+    "POST /settings/units/preview": {
+      "page": "units",
+      "need": "A"
+    },
+    "POST /settings/planning": {
+      "page": "planning",
+      "need": "A"
+    },
+    "POST /users/role": {
+      "page": "users",
+      "need": "A",
+      "act": "users"
+    },
+    "POST /users/active": {
+      "page": "users",
+      "need": "A",
+      "act": "users"
+    }
+  },
+  "state": {
+    "frame": [
+      "version",
+      "mode",
+      "role",
+      "clock",
+      "clock_label_ar",
+      "clock_label_en",
+      "times",
+      "hospital"
+    ],
+    "ems": [
+      "receiver",
+      "calls",
+      "signals",
+      "choices"
+    ],
+    "icu": [
+      "unit",
+      "feed",
+      "stop_message_ar",
+      "stop_message_en",
+      "forecast",
+      "contrib",
+      "decisions",
+      "alerts",
+      "alert_policy",
+      "signals",
+      "or_lists",
+      "census",
+      "requests",
+      "ledger",
+      "params",
+      "choices"
+    ],
+    "nursing": [
+      "unit",
+      "feed",
+      "stop_message_ar",
+      "stop_message_en",
+      "forecast",
+      "contrib",
+      "decisions",
+      "alerts",
+      "alert_policy",
+      "requests",
+      "nurse_pool",
+      "ledger",
+      "ledger_priors",
+      "or_ledger",
+      "settings",
+      "params",
+      "signals",
+      "census",
+      "choices"
+    ],
+    "beds": [
+      "unit",
+      "feed",
+      "stop_message_ar",
+      "stop_message_en",
+      "network",
+      "transfers",
+      "census",
+      "census_updates",
+      "decisions",
+      "params"
+    ],
+    "admin": [
+      "unit",
+      "feed",
+      "settings",
+      "planning_preview",
+      "users",
+      "audit"
+    ],
+    "super": [
+      "feed",
+      "health",
+      "hl7_recent",
+      "hospitals",
+      "params",
+      "audit",
+      "log_recent",
+      "or_script",
+      "or_lists",
+      "census_updates",
+      "choices"
+    ],
+    "ems_signal_fields": [
+      "id",
+      "received_at",
+      "counts",
+      "total",
+      "cause",
+      "eta_min",
+      "acks_aa",
+      "status",
+      "ack_at",
+      "replaces",
+      "replaced_by",
+      "cancelled_at"
+    ]
+  },
+  "accounts": [
+    { "id": "U-101", "role": "icu", "hospital": "A", "status": "active" },
+    { "id": "U-102", "role": "icu", "hospital": "A", "status": "active" },
+    { "id": "U-103", "role": "icu", "hospital": "A", "status": "inactive" },
+    { "id": "U-201", "role": "nursing", "hospital": "A", "status": "active" },
+    { "id": "U-202", "role": "nursing", "hospital": "A", "status": "active" },
+    { "id": "U-301", "role": "beds", "hospital": "A", "status": "active" },
+    { "id": "U-302", "role": "beds", "hospital": "A", "status": "active" },
+    { "id": "U-401", "role": "admin", "hospital": "A", "status": "active" }
+  ],
+  "open": [
+    "GET /state",
+    "GET /events",
+    "GET /session",
+    "POST /session/signin",
+    "POST /session/signout",
+    "POST /session/lang",
+    "POST /session/role",
+    "POST /feed/disconnect",
+    "POST /feed/reconnect",
+    "POST /reset"
+  ],
+  "notes": [
+    "Fix plan §2.1: each role has one flat menu (\"workspaces\", home first) and the matrix holds those pages only, plus «الافتراضات ومصادرها» as V for icu, nursing and beds, opened from «مصادر الأرقام». No «للاطّلاع» stamps.",
+    "The pages why, alerts, orlist and census left the matrix: «ليش تغيّر الرقم» is a panel inside Tonight and 72h, alerts live inside «نظرة الخطر» (acknowledged there by nursing management) and as a banner on Tonight; the super admin sends the simulated OR list and census update from «التكامل مع حكيم»; the ICU records OR cancellations in «الإشارات الواردة».",
+    "The super admin has no clinical page and receives no forecast, decisions, requests, alerts or network in GET /state: hospital data stays with the hospital.",
+    "GET /state is open to every session but scoped by role (config/rbac.json → state, src/server/scope.js); a session with no role receives the frame only. Civil Defence receives its calls, their acknowledgements and the scenario time, never hospital data; its signals carry no arrivals.",
+    "Asking for a nurse (POST /requests) is checked against Tonight, where the ICU asks; the 72-hour page asks through the same endpoint. Starting the shift and cancelling a request sit with «طلباتي».",
+    "POST /decisions (a decision card's approve or decline) is checked per card against the endpoint that card's action uses: Tonight → POST /requests, nursing → POST /requests/decide, network → POST /transfers/decide.",
+    "An endpoint listed here that is not built yet already answers 403 to every role the matrix refuses, so nothing new is ever open.",
+    "Users & roles: fictional accounts (IDs only) of this hospital; a role change or a deactivation changes this session's copy only, and at least one active admin always remains.",
+    "Drawer actions (reset, feed cut and restore, switch role) and session endpoints are open to every session: §5.8 says the demo bar is not part of the product."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "busy.send": ["جارٍ الإرسال…", "Sending…"],
+  "busy.save": ["جارٍ الحفظ…", "Saving…"],
+  "src.link": ["مصادر الأرقام", "Where the numbers come from"],
+  "pct.over": ["أكثر من 99.5% ضمن المحاكاة", "more than 99.5% in the simulation"],
+  "chg.pair": ["{before} ← {now}", "{before} → {now}"],
+  "chg.tiny": ["تغيّر أقل من نقطة مئوية", "changed by less than one point"],
+  "chg.none": ["لم يتغيّر", "no change"],
+  "state.retry": ["أعد المحاولة", "Try again"],
+  "state.failed": ["تعذّر تحميل هذه الصفحة.", "This page could not load."]
+}

@@ -1,0 +1,6 @@
+Extract this ZIP into your Tebyan repository (for example, docs/ui-ux/tebyan-claude-brief/). Keep the assets folder beside the Markdown document.
+
+Paste into Claude Code:
+Read docs/ui-ux/tebyan-claude-brief/TEBYAN_UI_UX_MASTER_BRIEF.md in full and inspect all six PNG images in its assets directory. Treat it as the product UI/UX implementation brief. First audit the actual codebase and map the requirements to existing routes, components and real data. Then implement the redesign in phases without breaking functionality, inventing engine output, or replacing the approved logo. Prioritize the shared app shell, EMS, forecasts and numeric bed-capacity heatmap. Follow all visualization placement, progressive disclosure, RTL, role and verification rules in the brief. Report actual changed files, before/after screenshots, tests and blockers. Do not blindly copy the reference screenshots or mockups.
+
+If using Claude chat rather than Claude Code, upload the MD and the six PNGs individually if ZIP/image handling is unavailable. Supply the project repository or code separately; a deployed URL alone does not guarantee code access.

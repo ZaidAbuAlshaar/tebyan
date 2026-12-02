@@ -1,0 +1,877 @@
+{
+ "lang": "en",
+ "fps": 30,
+ "total": 1817,
+ "version": 2,
+ "numbers": {
+  "futures": 2000,
+  "from": 12,
+  "to": 31,
+  "withNinth": 9
+ },
+ "call": {
+  "red": 2,
+  "yellow": 3,
+  "green": 1,
+  "eta": 30
+ },
+ "shots": [
+  {
+   "id": "cold",
+   "from": 0,
+   "dur": 278
+  },
+  {
+   "id": "title",
+   "from": 278,
+   "dur": 49
+  },
+  {
+   "id": "tonight",
+   "from": 327,
+   "dur": 107,
+   "take": "s03",
+   "tau0": 0,
+   "len": 150
+  },
+  {
+   "id": "roster",
+   "from": 434,
+   "dur": 73,
+   "take": "s03",
+   "tau0": 107,
+   "len": 150
+  },
+  {
+   "id": "futures",
+   "from": 507,
+   "dur": 147,
+   "take": "s04",
+   "tau0": 8,
+   "len": 228
+  },
+  {
+   "id": "twelve",
+   "from": 654,
+   "dur": 98,
+   "take": "s03",
+   "tau0": 327,
+   "len": 150
+  },
+  {
+   "id": "emsA",
+   "from": 752,
+   "dur": 66,
+   "take": "s05",
+   "tau0": 152,
+   "len": 556
+  },
+  {
+   "id": "emsB",
+   "from": 818,
+   "dur": 49,
+   "take": "s05",
+   "tau0": 383,
+   "len": 556
+  },
+  {
+   "id": "emsC",
+   "from": 867,
+   "dur": 49,
+   "take": "s05",
+   "tau0": 434,
+   "len": 556
+  },
+  {
+   "id": "jump",
+   "from": 916,
+   "dur": 114,
+   "take": "s06",
+   "tau0": 4,
+   "len": 240
+  },
+  {
+   "id": "why",
+   "from": 1030,
+   "dur": 49,
+   "take": "s07",
+   "tau0": 9,
+   "len": 135
+  },
+  {
+   "id": "ask",
+   "from": 1079,
+   "dur": 89,
+   "take": "s08a",
+   "tau0": -16,
+   "len": 120
+  },
+  {
+   "id": "approve",
+   "from": 1168,
+   "dur": 51,
+   "take": "s08b",
+   "tau0": 18,
+   "len": 165
+  },
+  {
+   "id": "nine",
+   "from": 1219,
+   "dur": 73,
+   "take": "s08c",
+   "tau0": 6,
+   "len": 165
+  },
+  {
+   "id": "network",
+   "from": 1292,
+   "dur": 180,
+   "take": "s09",
+   "tau0": -113,
+   "len": 144
+  },
+  {
+   "id": "cut",
+   "from": 1472,
+   "dur": 131,
+   "take": "s10",
+   "tau0": 22,
+   "len": 198
+  },
+  {
+   "id": "end",
+   "from": 1603,
+   "dur": 214
+  }
+ ],
+ "ev": {
+  "radio": 5,
+  "title": 278,
+  "drop": 957,
+  "end": 1603,
+  "stop": 1522,
+  "n2000": 577,
+  "n12": 689,
+  "n31": 989,
+  "ninth": 1134,
+  "approve": 1186,
+  "n9": 1252,
+  "bed": 1303,
+  "transfer": 1331,
+  "yes": 1453,
+  "l2": 437,
+  "l6": 919,
+  "names": 864,
+  "voice": 892,
+  "assign": 1222
+ },
+ "cold": [
+  {
+   "at": 37,
+   "kind": "station",
+   "text": "Civil Defence ambulance",
+   "sub": "Hospital A · ICU"
+  },
+  {
+   "at": 108,
+   "kind": "fire",
+   "text": "FIRE"
+  },
+  {
+   "at": 120,
+   "kind": "count",
+   "text": "6 injured"
+  },
+  {
+   "at": 144,
+   "kind": "red",
+   "text": "2 critical"
+  },
+  {
+   "at": 165,
+   "kind": "yellow",
+   "text": "3 moderate"
+  },
+  {
+   "at": 186,
+   "kind": "green",
+   "text": "1 minor"
+  },
+  {
+   "at": 236,
+   "kind": "eta",
+   "text": "30 min"
+  }
+ ],
+ "kin": [
+  {
+   "id": "n2000",
+   "at": 577,
+   "value": 2000,
+   "text": "2,000",
+   "sub": "possible nights",
+   "tone": "teal"
+  },
+  {
+   "id": "n12",
+   "at": 689,
+   "text": "12%",
+   "sub": "shortfall risk · this morning",
+   "tone": "stable"
+  },
+  {
+   "id": "n31",
+   "at": 989,
+   "text": "31%",
+   "sub": "after the ambulance call",
+   "tone": "critical"
+  },
+  {
+   "id": "n9",
+   "at": 1252,
+   "text": "9%",
+   "sub": "with a ninth nurse",
+   "tone": "stable"
+  },
+  {
+   "id": "yes",
+   "at": 1453,
+   "text": "✓",
+   "sub": "approved",
+   "tone": "teal"
+  }
+ ],
+ "voice": [
+  {
+   "n": "01",
+   "file": "assets/vo2/en/01.wav",
+   "from": 333,
+   "dur": 96,
+   "speech": [
+    333,
+    426
+   ]
+  },
+  {
+   "n": "02",
+   "file": "assets/vo2/en/02.wav",
+   "from": 435,
+   "dur": 62,
+   "speech": [
+    437,
+    494
+   ]
+  },
+  {
+   "n": "03",
+   "file": "assets/vo2/en/03.wav",
+   "from": 503,
+   "dur": 140,
+   "speech": [
+    504,
+    639
+   ]
+  },
+  {
+   "n": "04",
+   "file": "assets/vo2/en/04.wav",
+   "from": 648,
+   "dur": 94,
+   "speech": [
+    650,
+    739
+   ]
+  },
+  {
+   "n": "05",
+   "file": "assets/vo2/en/05.wav",
+   "from": 749,
+   "dur": 163,
+   "speech": [
+    750,
+    908
+   ]
+  },
+  {
+   "n": "06",
+   "file": "assets/vo2/en/06.wav",
+   "from": 918,
+   "dur": 111,
+   "speech": [
+    919,
+    1025
+   ]
+  },
+  {
+   "n": "07",
+   "file": "assets/vo2/en/07.wav",
+   "from": 1036,
+   "dur": 43,
+   "speech": [
+    1037,
+    1075
+   ]
+  },
+  {
+   "n": "08",
+   "file": "assets/vo2/en/08.wav",
+   "from": 1083,
+   "dur": 133,
+   "speech": [
+    1084,
+    1212
+   ]
+  },
+  {
+   "n": "09",
+   "file": "assets/vo2/en/09.wav",
+   "from": 1220,
+   "dur": 66,
+   "speech": [
+    1221,
+    1283
+   ]
+  },
+  {
+   "n": "10",
+   "file": "assets/vo2/en/10.wav",
+   "from": 1294,
+   "dur": 175,
+   "speech": [
+    1295,
+    1466
+   ]
+  },
+  {
+   "n": "11",
+   "file": "assets/vo2/en/11.wav",
+   "from": 1473,
+   "dur": 108,
+   "speech": [
+    1475,
+    1578
+   ]
+  },
+  {
+   "n": "12",
+   "file": "assets/vo2/en/12.wav",
+   "from": 1603,
+   "dur": 136,
+   "speech": [
+    1605,
+    1736
+   ]
+  }
+ ],
+ "caps": [
+  {
+   "line": "01",
+   "from": 333,
+   "to": 361,
+   "text": "Every night,"
+  },
+  {
+   "line": "01",
+   "from": 361,
+   "to": 386,
+   "text": "the ICU asks"
+  },
+  {
+   "line": "01",
+   "from": 386,
+   "to": 434,
+   "text": "the same question:"
+  },
+  {
+   "line": "02",
+   "from": 437,
+   "to": 501,
+   "text": "Is the roster enough?"
+  },
+  {
+   "line": "03",
+   "from": 504,
+   "to": 541,
+   "text": "Tebyan doesn't give"
+  },
+  {
+   "line": "03",
+   "from": 541,
+   "to": 570,
+   "text": "you one number."
+  },
+  {
+   "line": "03",
+   "from": 570,
+   "to": 607,
+   "text": "It runs two thousand"
+  },
+  {
+   "line": "03",
+   "from": 607,
+   "to": 647,
+   "text": "possible nights."
+  },
+  {
+   "line": "04",
+   "from": 650,
+   "to": 688,
+   "text": "This morning:"
+  },
+  {
+   "line": "04",
+   "from": 688,
+   "to": 716,
+   "text": "a twelve percent risk"
+  },
+  {
+   "line": "04",
+   "from": 716,
+   "to": 747,
+   "text": "of running short."
+  },
+  {
+   "line": "05",
+   "from": 750,
+   "to": 816,
+   "text": "Then an ambulance calls in…"
+  },
+  {
+   "line": "05",
+   "from": 816,
+   "to": 864,
+   "text": "and only counts come through."
+  },
+  {
+   "line": "05",
+   "from": 864,
+   "to": 886,
+   "text": "No names."
+  },
+  {
+   "line": "05",
+   "from": 886,
+   "to": 916,
+   "text": "No voice."
+  },
+  {
+   "line": "06",
+   "from": 919,
+   "to": 944,
+   "text": "In seconds…"
+  },
+  {
+   "line": "06",
+   "from": 944,
+   "to": 974,
+   "text": "the risk jumps"
+  },
+  {
+   "line": "06",
+   "from": 974,
+   "to": 1032,
+   "text": "to thirty-one percent!"
+  },
+  {
+   "line": "07",
+   "from": 1037,
+   "to": 1083,
+   "text": "And Tebyan shows you why."
+  },
+  {
+   "line": "08",
+   "from": 1084,
+   "to": 1115,
+   "text": "The ICU asks"
+  },
+  {
+   "line": "08",
+   "from": 1115,
+   "to": 1171,
+   "text": "for a ninth nurse…"
+  },
+  {
+   "line": "08",
+   "from": 1171,
+   "to": 1220,
+   "text": "nursing management approves."
+  },
+  {
+   "line": "09",
+   "from": 1221,
+   "to": 1253,
+   "text": "And the risk drops"
+  },
+  {
+   "line": "09",
+   "from": 1253,
+   "to": 1290,
+   "text": "to nine percent."
+  },
+  {
+   "line": "10",
+   "from": 1295,
+   "to": 1332,
+   "text": "No free bed?"
+  },
+  {
+   "line": "10",
+   "from": 1332,
+   "to": 1367,
+   "text": "It proposes a transfer"
+  },
+  {
+   "line": "10",
+   "from": 1367,
+   "to": 1416,
+   "text": "to a hospital with room…"
+  },
+  {
+   "line": "10",
+   "from": 1416,
+   "to": 1444,
+   "text": "and nothing moves"
+  },
+  {
+   "line": "10",
+   "from": 1444,
+   "to": 1473,
+   "text": "without a yes."
+  },
+  {
+   "line": "11",
+   "from": 1475,
+   "to": 1494,
+   "text": "And if the feed"
+  },
+  {
+   "line": "11",
+   "from": 1494,
+   "to": 1522,
+   "text": "goes down?"
+  },
+  {
+   "line": "11",
+   "from": 1522,
+   "to": 1548,
+   "text": "It"
+  },
+  {
+   "line": "11",
+   "from": 1548,
+   "to": 1586,
+   "text": "stops. It never guesses."
+  }
+ ],
+ "endWords": [
+  {
+   "at": 1605,
+   "text": "Tebyan."
+  },
+  {
+   "at": 1630,
+   "text": "Counts only."
+  },
+  {
+   "at": 1660,
+   "text": "Two thousand futures."
+  },
+  {
+   "at": 1712,
+   "text": "Every signal."
+  }
+ ],
+ "music": {
+  "file": "audio/music-v2-mix.wav",
+  "segs": [
+   {
+    "from": 278,
+    "to": 1603,
+    "track": 33.36590909090909
+   },
+   {
+    "from": 1603,
+    "track": 56.03
+   }
+  ],
+  "drop": 957,
+  "stop": [
+   1522,
+   1603
+  ],
+  "fade": [
+   1745,
+   1817
+  ],
+  "bpm": 110,
+  "beat": 0.5454545454545454
+ },
+ "sfx": [
+  [
+   36,
+   "sfx/tick-2.wav",
+   0.3
+  ],
+  [
+   107,
+   "sfx/impact.wav",
+   0.32
+  ],
+  [
+   119,
+   "sfx/pop-3.wav",
+   0.3
+  ],
+  [
+   143,
+   "sfx/pop-1.wav",
+   0.3
+  ],
+  [
+   164,
+   "sfx/pop-2.wav",
+   0.3
+  ],
+  [
+   185,
+   "sfx/pop-3.wav",
+   0.3
+  ],
+  [
+   235,
+   "sfx/pop-1.wav",
+   0.3
+  ],
+  [
+   218,
+   "sfx/riser.wav",
+   0.28
+  ],
+  [
+   276,
+   "sfx/hit.wav",
+   0.55
+  ],
+  [
+   323,
+   "sfx/whoosh-hard-1.wav",
+   0.2
+  ],
+  [
+   431,
+   "sfx/swish-2.wav",
+   0.26
+  ],
+  [
+   503,
+   "sfx/whoosh-hard-3.wav",
+   0.2
+  ],
+  [
+   650,
+   "sfx/whoosh-hard-1.wav",
+   0.2
+  ],
+  [
+   748,
+   "sfx/whoosh-hard-2.wav",
+   0.2
+  ],
+  [
+   815,
+   "sfx/swish-3.wav",
+   0.26
+  ],
+  [
+   864,
+   "sfx/swish-1.wav",
+   0.26
+  ],
+  [
+   1026,
+   "sfx/whoosh-hard-3.wav",
+   0.2
+  ],
+  [
+   1075,
+   "sfx/whoosh-hard-1.wav",
+   0.2
+  ],
+  [
+   1165,
+   "sfx/swish-2.wav",
+   0.26
+  ],
+  [
+   1215,
+   "sfx/whoosh-hard-3.wav",
+   0.2
+  ],
+  [
+   1288,
+   "sfx/whoosh-hard-1.wav",
+   0.2
+  ],
+  [
+   1468,
+   "sfx/whoosh-hard-2.wav",
+   0.2
+  ],
+  [
+   577,
+   "sfx/tick-1.wav",
+   0.3
+  ],
+  [
+   579,
+   "sfx/tick-2.wav",
+   0.3
+  ],
+  [
+   581,
+   "sfx/tick-3.wav",
+   0.3
+  ],
+  [
+   583,
+   "sfx/tick-1.wav",
+   0.3
+  ],
+  [
+   585,
+   "sfx/tick-2.wav",
+   0.3
+  ],
+  [
+   587,
+   "sfx/tick-3.wav",
+   0.3
+  ],
+  [
+   589,
+   "sfx/tick-1.wav",
+   0.3
+  ],
+  [
+   591,
+   "sfx/tick-2.wav",
+   0.3
+  ],
+  [
+   593,
+   "sfx/tick-3.wav",
+   0.3
+  ],
+  [
+   595,
+   "sfx/pop-2.wav",
+   0.3
+  ],
+  [
+   688,
+   "sfx/pop-1.wav",
+   0.3
+  ],
+  [
+   897,
+   "sfx/riser.wav",
+   0.22
+  ],
+  [
+   956,
+   "sfx/impact.wav",
+   0.6
+  ],
+  [
+   987,
+   "sfx/hit.wav",
+   0.34
+  ],
+  [
+   1133,
+   "sfx/press.wav",
+   0.5
+  ],
+  [
+   1185,
+   "sfx/press.wav",
+   0.5
+  ],
+  [
+   1221,
+   "sfx/press.wav",
+   0.4
+  ],
+  [
+   1251,
+   "sfx/chime.wav",
+   0.42
+  ],
+  [
+   1452,
+   "sfx/press.wav",
+   0.5
+  ],
+  [
+   1456,
+   "sfx/toast.wav",
+   0.35
+  ],
+  [
+   863,
+   "sfx/pop-3.wav",
+   0.25
+  ],
+  [
+   891,
+   "sfx/pop-1.wav",
+   0.25
+  ],
+  [
+   1521,
+   "sfx/glitch.wav",
+   0.5
+  ],
+  [
+   1599,
+   "sfx/whoosh-hard-3.wav",
+   0.3
+  ],
+  [
+   1602,
+   "sfx/hit.wav",
+   0.6
+  ],
+  [
+   1629,
+   "sfx/pop-2.wav",
+   0.28
+  ],
+  [
+   1659,
+   "sfx/pop-3.wav",
+   0.28
+  ],
+  [
+   1711,
+   "sfx/pop-1.wav",
+   0.28
+  ]
+ ],
+ "radio": {
+  "file": "audio/radio-en.wav",
+  "from": 5,
+  "dur": 292
+ },
+ "end": {
+  "name": "Tebyan",
+  "line": "Counts only · 2,000 futures · every signal",
+  "note": "Simulation: fictional data and patients · AI-generated voices (Gemini TTS)",
+  "credit": "Music \"Epic Trailer\" by The_Mountain (Pixabay)"
+ },
+ "badge": "Simulation · fictional patients",
+ "labels": {
+  "names": "no names",
+  "voice": "no voice"
+ }
+}

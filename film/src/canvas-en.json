@@ -1,0 +1,659 @@
+{
+ "lang": "en",
+ "fps": 30,
+ "total": 1582,
+ "music": {
+  "file": "audio/canvas-music.wav",
+  "stop": 1507,
+  "drop": 1375,
+  "bpm": 110.0,
+  "downbeats": [
+   0,
+   65,
+   131,
+   196,
+   262,
+   327,
+   393,
+   458,
+   524,
+   589,
+   655,
+   720,
+   785,
+   851,
+   916,
+   982,
+   1047,
+   1113,
+   1178,
+   1244,
+   1309,
+   1375,
+   1440,
+   1505
+  ]
+ },
+ "open": {
+  "end": 131,
+  "draw": 65,
+  "lines": [
+   {
+    "at": 16,
+    "text": "Nine questions every business must answer."
+   },
+   {
+    "at": 48,
+    "text": "Here are ours."
+   }
+  ],
+  "spikes": [
+   16,
+   48
+  ]
+ },
+ "header": {
+  "label": "BUSINESS MODEL CANVAS",
+  "sub": ""
+ },
+ "cells": [
+  {
+   "n": 1,
+   "icon": "target",
+   "block": "Customer segments",
+   "q": "Who pays? Who uses it?",
+   "open": 131,
+   "close": 262,
+   "st": [
+    {
+     "at": 147,
+     "big": "The Ministry of Health pays.",
+     "line": "Through EHS first, then private hospitals."
+    },
+    {
+     "at": 196,
+     "big": "Charge nurses use it.",
+     "line": "With bed managers · first: the 4 MoH hospitals above 90% occupancy (2024)."
+    }
+   ],
+   "card": {
+    "head": "MoH pays · nurses use it",
+    "sub": "First: 4 MoH hospitals above 90% occupancy"
+   },
+   "clip": {
+    "file": "video/canvas-station.mp4",
+    "loop": 150,
+    "rate": 1.0,
+    "focus": [
+     0.66,
+     0.4
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "icon": "gem",
+   "block": "Value proposition",
+   "q": "Why would they choose you?",
+   "open": 262,
+   "close": 524,
+   "st": [
+    {
+     "at": 278,
+     "big": "Beds and nurses needed, every shift.",
+     "line": "ICU and wards today; other units after the pilot."
+    },
+    {
+     "at": 360,
+     "big": "Gaps found while they can still be filled.",
+     "line": "Built on Jordanian Nursing Council ratios."
+    },
+    {
+     "at": 425,
+     "big": "33% fewer extra shifts",
+     "line": "About the same transfers avoided.",
+     "tag": "simulation, P50"
+    }
+   ],
+   "card": {
+    "head": "Beds and nurses needed per shift",
+    "sub": "33% fewer extra shifts (simulation, P50)"
+   },
+   "clip": {
+    "file": "video/canvas-icu.mp4",
+    "loop": 271,
+    "rate": 1.0,
+    "focus": [
+     0.6,
+     0.5
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "icon": "share",
+   "block": "Channels",
+   "q": "How do you reach hospitals?",
+   "open": 524,
+   "close": 589,
+   "st": [
+    {
+     "at": 540,
+     "big": "Through EHS: pilot → contract.",
+     "line": "Later: direct sales to private hospitals and their association; next, the GCC."
+    }
+   ],
+   "card": {
+    "head": "EHS: pilot → contract",
+    "sub": "Then private hospitals direct, then the GCC"
+   },
+   "clip": {
+    "file": "video/canvas-hospital.mp4",
+    "loop": 188,
+    "rate": 0.8,
+    "focus": [
+     0.5,
+     0.45
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "icon": "people",
+   "block": "Customer relationships",
+   "q": "How do you earn their trust?",
+   "open": 589,
+   "close": 720,
+   "st": [
+    {
+     "at": 605,
+     "big": "A 90-day pilot, free to the hospital.",
+     "line": "Grant-funded · training for charge nurses and bed managers."
+    },
+    {
+     "at": 655,
+     "big": "Sealed targets, set up front.",
+     "line": "Met at go/no-go (5/2027): annual contract. If not, we stop and publish."
+    }
+   ],
+   "card": {
+    "head": "90-day pilot, free (grant)",
+    "sub": "Sealed targets: contract, or we stop and publish"
+   },
+   "clip": {
+    "file": "video/canvas-training.mp4",
+    "loop": 138,
+    "rate": 1.0,
+    "focus": [
+     0.5,
+     0.45
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "icon": "chart",
+   "block": "Revenue streams",
+   "q": "How much?",
+   "open": 720,
+   "close": 916,
+   "st": [
+    {
+     "at": 736,
+     "big": "JOD 3 per bed per month.",
+     "line": "Every bed in the hospital · one-time setup: JOD 1,500."
+    },
+    {
+     "at": 785,
+     "big": "A 200-bed hospital: JOD 7,200 a year.",
+     "line": "JOD 3 × 200 beds × 12 months"
+    },
+    {
+     "at": 851,
+     "big": "Break-even: about 7 hospitals.",
+     "line": "About 1,230 beds · all MoH + private beds (6,059 + 5,648): about JOD 421,000 a year."
+    }
+   ],
+   "tag": "proposed prices",
+   "card": {
+    "head": "JOD 3 per bed per month",
+    "sub": "Break-even: about 7 hospitals (proposed prices)"
+   },
+   "clip": {
+    "file": "video/canvas-beds.mp4",
+    "loop": 242,
+    "rate": 0.62,
+    "focus": [
+     0.45,
+     0.6
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "icon": "layers",
+   "block": "Key resources",
+   "q": "What do you build on?",
+   "open": 916,
+   "close": 1047,
+   "st": [
+    {
+     "at": 932,
+     "big": "A forecasting engine, wired over HL7.",
+     "line": "ICU and wards today, any unit next · Hakeem or any HL7 hospital system."
+    },
+    {
+     "at": 982,
+     "big": "A validation protocol, already tested.",
+     "line": "On 88–92 NHS England trusts · team: AI, Hakeem integration, systems."
+    }
+   ],
+   "card": {
+    "head": "Forecasting engine + HL7 (Hakeem)",
+    "sub": "Validation tested on 88–92 NHS England trusts"
+   },
+   "clip": {
+    "file": "video/canvas-servers.mp4",
+    "loop": 167,
+    "rate": 0.9,
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "flip": true
+   }
+  },
+  {
+   "n": 7,
+   "icon": "gear",
+   "block": "Key activities",
+   "q": "What do you do every day?",
+   "open": 1047,
+   "close": 1113,
+   "st": [
+    {
+     "at": 1063,
+     "big": "Forecast daily. Measure our accuracy.",
+     "line": "Integrate and set up each hospital · tune the model per unit · sell to MoH and private hospitals."
+    }
+   ],
+   "card": {
+    "head": "Daily forecasts, accuracy measured",
+    "sub": "Integration · tuning per unit · sales"
+   },
+   "clip": {
+    "file": "video/canvas-setup.mp4",
+    "loop": 150,
+    "rate": 1.0,
+    "focus": [
+     0.62,
+     0.55
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "icon": "link",
+   "block": "Key partners",
+   "q": "Who's with you?",
+   "open": 1113,
+   "close": 1178,
+   "st": [
+    {
+     "at": 1129,
+     "big": "EHS · MoH Digital Health Centre · Private Hospitals Association",
+     "line": "Standards: Jordanian Nursing Council · also Hakeem Academy and ZINC",
+     "size": 78
+    }
+   ],
+   "tag": "targets",
+   "card": {
+    "head": "EHS · MoH Digital Health · private hospitals",
+    "sub": "Targets · standards: Jordanian Nursing Council"
+   },
+   "clip": {
+    "file": "video/canvas-partners.mp4",
+    "loop": 150,
+    "rate": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "icon": "stack",
+   "block": "Cost structure",
+   "q": "What does it cost you?",
+   "open": 1178,
+   "close": 1309,
+   "st": [
+    {
+     "at": 1194,
+     "big": "About JOD 44,000 a year.",
+     "line": "Team of 3 at JOD 41,130 incl. social security · hosting and accounting: JOD 3,000."
+    },
+    {
+     "at": 1244,
+     "big": "The pilot: JOD 15,000.",
+     "line": "90 days · grant-funded."
+    }
+   ],
+   "tag": "our plan",
+   "card": {
+    "head": "About JOD 44,000 a year",
+    "sub": "Pilot: JOD 15,000 for 90 days (grant)"
+   },
+   "clip": {
+    "file": "video/canvas-desk.mp4",
+    "loop": 150,
+    "rate": 1.0,
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "flip": true
+   }
+  }
+ ],
+ "breath": 1309,
+ "drop": 1375,
+ "title": [
+  {
+   "at": 1375,
+   "text": "Sold to hospitals."
+  },
+  {
+   "at": 1407,
+   "text": "Used at the nurses' station."
+  },
+  {
+   "at": 1440,
+   "text": "Priced per bed."
+  }
+ ],
+ "titleLine": "Sold to hospitals. Used at the nurses' station. Priced per bed.",
+ "settle": 1473,
+ "stop": 1507,
+ "ai": "AI-generated footage",
+ "note": "AI-generated footage · proposed prices · Music: \"Epic Trailer\" by The_Mountain (Pixabay)",
+ "sfx": [
+  [
+   0,
+   "intro-fx/heart.wav",
+   0.3,
+   29
+  ],
+  [
+   16,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   48,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   65,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   69,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   73,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   77,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   81,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   85,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   89,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   93,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   97,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   131,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   131,
+   "sfx/swish-1.wav",
+   0.14,
+   10
+  ],
+  [
+   196,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   262,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   262,
+   "sfx/swish-2.wav",
+   0.14,
+   10
+  ],
+  [
+   360,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   425,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   524,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   524,
+   "sfx/swish-3.wav",
+   0.14,
+   10
+  ],
+  [
+   589,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   589,
+   "sfx/swish-1.wav",
+   0.14,
+   10
+  ],
+  [
+   655,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   720,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   720,
+   "sfx/swish-2.wav",
+   0.14,
+   10
+  ],
+  [
+   785,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   851,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   916,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   916,
+   "sfx/swish-3.wav",
+   0.14,
+   10
+  ],
+  [
+   982,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   1047,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   1047,
+   "sfx/swish-1.wav",
+   0.14,
+   10
+  ],
+  [
+   1113,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   1113,
+   "sfx/swish-2.wav",
+   0.14,
+   10
+  ],
+  [
+   1178,
+   "intro-fx/ecg-beep.wav",
+   0.5,
+   16
+  ],
+  [
+   1178,
+   "sfx/swish-3.wav",
+   0.14,
+   10
+  ],
+  [
+   1244,
+   "intro-fx/pop.wav",
+   0.26,
+   5
+  ],
+  [
+   1327,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   1375,
+   "intro-fx/boom.wav",
+   0.5,
+   60
+  ],
+  [
+   1375,
+   "intro-fx/hit.wav",
+   0.45,
+   79
+  ],
+  [
+   1375,
+   "intro-fx/sub.wav",
+   0.45,
+   73
+  ],
+  [
+   1407,
+   "intro-fx/hit.wav",
+   0.22,
+   79
+  ],
+  [
+   1440,
+   "intro-fx/hit.wav",
+   0.26,
+   79
+  ],
+  [
+   1507,
+   "intro-fx/boom-stop.wav",
+   0.45,
+   40
+  ],
+  [
+   1507,
+   "intro-fx/hit-stop.wav",
+   0.3,
+   40
+  ]
+ ]
+}

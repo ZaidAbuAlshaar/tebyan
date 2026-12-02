@@ -1,0 +1,17 @@
+{
+ "id": "gen-vid-1796239596-7qDrCN4VdeFviSpdyonI",
+ "generation_id": "gen-vid-1796239596-7qDrCN4VdeFviSpdyonI",
+ "polling_url": "https://openrouter.ai/api/v1/videos/gen-vid-1796239596-7qDrCN4VdeFviSpdyonI",
+ "status": "completed",
+ "unsigned_urls": [
+  "https://openrouter.ai/api/v1/videos/gen-vid-1796239596-7qDrCN4VdeFviSpdyonI/content?index=0"
+ ],
+ "urls": [
+  "https://openrouter.ai/api/v1/videos/media/VoQSi9jpejRaGBxgdLONwjVC2yq58rD3zHkj2wbY8so"
+ ],
+ "usage": {
+  "cost": 0.48,
+  "is_byok": false
+ },
+ "expires_at": 1796326046
+}

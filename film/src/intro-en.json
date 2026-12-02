@@ -1,0 +1,473 @@
+{
+ "lang": "en",
+ "fps": 30,
+ "total": 1026,
+ "radio": {
+  "file": "audio/intro-radio-en.wav",
+  "from": 30,
+  "dur": 206
+ },
+ "label": "Dramatization",
+ "cold": {
+  "station": {
+   "at": 62,
+   "text": "Civil Defence ambulance",
+   "sub": "Hospital A · ICU"
+  },
+  "fire": {
+   "at": 133,
+   "text": "FIRE"
+  },
+  "hurt": {
+   "at": 158,
+   "text": "INJURED"
+  },
+  "onway": {
+   "at": 180,
+   "text": "On the way"
+  },
+  "over": 229,
+  "label": "Dramatization · AI-generated footage",
+  "footage": [
+   {
+    "file": "video/intro-a.mp4",
+    "from": 0,
+    "to": 105,
+    "start": 0,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "file": "video/intro-b.mp4",
+    "from": 105,
+    "to": 171,
+    "start": 102,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "file": "video/intro-c.mp4",
+    "from": 171,
+    "to": 236,
+    "start": 72,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "centre": [
+     0.7,
+     0.4
+    ],
+    "flip": true
+   }
+  ]
+ },
+ "monitor": {
+  "station": {
+   "text": "ICU",
+   "sub": "2:40 AM"
+  },
+  "beats": [
+   236,
+   252,
+   269
+  ],
+  "trace": [
+   170,
+   202,
+   235,
+   251,
+   268
+  ],
+  "dub": 0.2727,
+  "alarm": 285,
+  "pulses": [
+   285,
+   301,
+   318,
+   334,
+   351
+  ],
+  "bed": {
+   "at": 285,
+   "text": "BED 4"
+  },
+  "nurse": {
+   "at": 318,
+   "text": "The nurse… is at bed 9."
+  },
+  "label": "Dramatization · AI-generated footage",
+  "footage": [
+   {
+    "file": "video/intro-d.mp4",
+    "from": 236,
+    "to": 285,
+    "start": 0,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "file": "video/intro-d.mp4",
+    "from": 285,
+    "to": 318,
+    "start": 6,
+    "zoom": [
+     1.55,
+     1.6
+    ],
+    "centre": [
+     0.07,
+     0.83
+    ]
+   },
+   {
+    "file": "video/intro-d.mp4",
+    "from": 318,
+    "to": 367,
+    "start": 246,
+    "zoom": [
+     1.2,
+     1.26
+    ],
+    "centre": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "chat": {
+  "group": "ICU nurses",
+  "sender": "Shift supervisor",
+  "placeholder": "Message…",
+  "typing": [
+   416,
+   449
+  ],
+  "msg1": {
+   "at": 383,
+   "text": "Can anyone come in now?",
+   "time": "2:43 AM"
+  },
+  "msg2": {
+   "at": 465,
+   "text": "Anyone?",
+   "time": "2:51 AM"
+  }
+ },
+ "q": {
+  "l1": [
+   {
+    "at": 527,
+    "text": "Every night,",
+    "role": "small"
+   },
+   {
+    "at": 547,
+    "text": "the ICU",
+    "role": "big"
+   },
+   {
+    "at": 567,
+    "text": "asks the same question:",
+    "role": "small"
+   }
+  ],
+  "l2": [
+   {
+    "at": 667,
+    "text": "Is the roster",
+    "role": "mid"
+   },
+   {
+    "at": 694,
+    "text": "enough?",
+    "role": "huge"
+   }
+  ],
+  "nobody": {
+   "at": 760,
+   "text": "…and nobody knows until they arrive."
+  },
+  "breath": [
+   776,
+   792
+  ]
+ },
+ "voice": [
+  {
+   "n": "01",
+   "file": "assets/vo2/en/01.wav",
+   "from": 527,
+   "dur": 96,
+   "speech": [
+    527,
+    620
+   ]
+  },
+  {
+   "n": "02",
+   "file": "assets/vo2/en/02.wav",
+   "from": 665,
+   "dur": 61,
+   "speech": [
+    667,
+    723
+   ]
+  }
+ ],
+ "music": {
+  "file": "audio/intro-music-en.wav",
+  "from": 0,
+  "startFrom": 0,
+  "entry": 498,
+  "drop": 818,
+  "stop": 956,
+  "downbeats": [
+   498,
+   563,
+   629,
+   694,
+   760,
+   825,
+   891,
+   956
+  ],
+  "bpm": 110.0
+ },
+ "shots": {
+  "cold": [
+   0,
+   236
+  ],
+  "monitor": [
+   236,
+   367
+  ],
+  "chat": [
+   367,
+   498
+  ],
+  "question": [
+   498,
+   818
+  ],
+  "end": [
+   818,
+   1026
+  ]
+ },
+ "handoff": [
+  {
+   "at": 818,
+   "text": "Let us tell you…"
+  },
+  {
+   "at": 891,
+   "text": "…so you know more about our project."
+  }
+ ],
+ "end": {
+  "note": "Dramatization · AI-generated footage and voices (Gemini) · Music \"Epic Trailer\" by The_Mountain (Pixabay)"
+ },
+ "sfx": [
+  [
+   0,
+   "intro-fx/world-en.wav",
+   1.0,
+   236
+  ],
+  [
+   133,
+   "intro-fx/boom.wav",
+   0.3,
+   60
+  ],
+  [
+   158,
+   "intro-fx/hit.wav",
+   0.15,
+   79
+  ],
+  [
+   171,
+   "intro-fx/heart.wav",
+   0.17,
+   29
+  ],
+  [
+   203,
+   "intro-fx/heart.wav",
+   0.3,
+   29
+  ],
+  [
+   235,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   236,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   236,
+   "intro-fx/room-monitor.wav",
+   1,
+   131
+  ],
+  [
+   251,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   252,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   268,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   269,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   285,
+   "intro-fx/alarm.wav",
+   1,
+   82
+  ],
+  [
+   285,
+   "intro-fx/hit.wav",
+   0.3,
+   79
+  ],
+  [
+   367,
+   "intro-fx/clock.wav",
+   1,
+   131
+  ],
+  [
+   367,
+   "intro-fx/room-night.wav",
+   1,
+   131
+  ],
+  [
+   383,
+   "intro-fx/buzz-a.wav",
+   0.7,
+   31
+  ],
+  [
+   383,
+   "intro-fx/pop.wav",
+   0.28,
+   5
+  ],
+  [
+   416,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   465,
+   "intro-fx/buzz-b.wav",
+   0.7,
+   20
+  ],
+  [
+   465,
+   "intro-fx/pop.wav",
+   0.3,
+   5
+  ],
+  [
+   473,
+   "intro-fx/swell.wav",
+   0.6,
+   57
+  ],
+  [
+   694,
+   "intro-fx/hit.wav",
+   0.4,
+   79
+  ],
+  [
+   776,
+   "intro-fx/heart.wav",
+   0.45,
+   29
+  ],
+  [
+   792,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   818,
+   "intro-fx/boom.wav",
+   0.5,
+   60
+  ],
+  [
+   818,
+   "intro-fx/hit.wav",
+   0.45,
+   79
+  ],
+  [
+   818,
+   "intro-fx/sub.wav",
+   0.45,
+   73
+  ],
+  [
+   956,
+   "intro-fx/boom-stop.wav",
+   0.45,
+   40
+  ],
+  [
+   956,
+   "intro-fx/hit-stop.wav",
+   0.3,
+   40
+  ]
+ ]
+}

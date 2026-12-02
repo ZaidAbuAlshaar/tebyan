@@ -1,0 +1,26 @@
+{
+  "name": "tebyan-film",
+  "version": "1.0.0",
+  "description": "Tebyan demo film (Remotion): night build §9",
+  "repository": {},
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "@remotion/media-utils": "4.0.534",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.534"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "studio": "node node_modules/@remotion/cli/remotion-cli.js studio",
+    "render": "node node_modules/@remotion/cli/remotion-cli.js render",
+    "still": "node node_modules/@remotion/cli/remotion-cli.js still",
+    "tsc": "node node_modules/typescript/bin/tsc"
+  }
+}

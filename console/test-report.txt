@@ -1,0 +1,200 @@
+Tebyan · test report · تقرير الاختبارات
+build 20261202-2328-voice-ar
+at 2026-12-02T23:28:26+03:00
+tests 186 · pass 186 · fail 0
+
+ok 1 - 12 API hygiene: unknown fields, no identity keys, mode, headers, traversal
+ok 2 - 1 calendar: 9 shifts, first Thu 15:00, tonight Thu 23:00, last Sun 29/11 07:00
+ok 3 - 1 calendar: same result whatever the machine time zone
+ok 4 - 1 calendar: the fixed offset agrees with the Asia/Amman time zone database
+ok 5 - 1 calendar: a clock off the :00/:30 grid still fills every shift
+ok 6 - swap §2: one mapping from odds and gap to a data colour
+ok 7 - F3 words: the forecast speaks of odds and futures, never of stock
+ok 8 - console files: no free text, no emoji, no URLs, no HTML from strings; the adapter stays pure
+ok 9 - served: the page, its scripts, fonts and strings, with the right types
+ok 10 - §9.3 /video: the film with byte ranges and HEAD, Range read the same way as on the link
+ok 11 - swap §7: the decision options are the engine's, and POST /decisions is checked by role, logged and applied
+ok 12 - swap §2: the tokens are the brief's table; no colour outside :root; no gradient, glass or glow
+ok 13 - swap §2 and addendum 2: text is 4.5:1 or more on what is behind it; teal is never small text
+ok 14 - swap §2: white text sits only on petrol, critical, stable or info (never on teal or warning)
+ok 15 - addendum 2: the big numbers are 7:1 or more on their petrol panel, weight 500 or more
+ok 16 - swap §2: fills carry their text at 4.5:1 or more (level pills, badges, the decision tag)
+ok 17 - swap §2: brand and data colours stay apart; triage colours only beside their word
+ok 18 - addendum 2: marks that carry meaning are 3:1 on their panel, lines 2px or more; warning is never the only cue
+ok 19 - swap §3–§5: bundled Plex Sans Arabic, Inter and Plex Mono; the Swiss scale; shapes, shadows, icons, motion
+ok 20 - contrast report (for the morning report)
+ok 21 - 10 end to end: reset, call, reconcile, partial call
+ok 22 - §7.3: every scripted call, in both languages, reads back as its preset
+ok 23 - §7.3: numbers, «ولا» and "no", digits; a wrong sum or a missing field is refused, never guessed
+ok 24 - §7.3: the parse endpoint answers counts and word positions only; no transcript reaches state, API or log
+ok 25 - 8 hl7: simulator end to end gives 6 AA and counts them once
+ok 26 - 8 hl7: validateCall rejects bad input with an Arabic reason
+ok 27 - 9 feed cut: the simulator gets connection refused (client side)
+ok 28 - 8 hl7: simulator CLI exit codes
+ok 29 - 2 determinism: same inputs give identical output, with and without the call
+ok 30 - 2 determinism: a different seed gives different output
+ok 31 - 3 signals only add: the call never lowers a shift and raises at least one plan
+ok 32 - 3 signals only add: a second signal never lowers anything
+ok 33 - 3 signals only add: a signal with all counts 0 changes nothing
+ok 34 - 4 staffing: nurses, gap, roster, staffed beds and over capacity follow the rules
+ok 35 - 5 quantiles ordered: p10 <= p50 <= plan <= p90
+ok 36 - 6 queue math: baseline mean census is within 0.4 of the analytic value
+ok 37 - 4 staffing: approved extras raise the roster of that shift only
+ok 38 - 9 feed cut: forecast null, entry refused, simulator refused, reconnect restores
+ok 39 - 9 feed cut (addendum B): reconcile refused while cut, and the clock never moves
+ok 40 - B3: each page is registered once, in its own file; users left pages-signals.js
+ok 41 - B3: every ap.* key in the pages exists in Arabic and English; plural keys have six forms in both
+ok 42 - B3: the words the fix plan asks for; page purposes name no internal path
+ok 43 - B3: the engine time reads «<1 ms» under one millisecond, and whole milliseconds above
+ok 44 - B3: film hooks, and colours only through tokens in admin.css
+ok 45 - B3: each role gets the keys its pages read, and the pages' actions answer
+ok 46 - EMS: the total is checked against the three colours, with a message that names both
+ok 47 - EMS: «ولا حالة حرجة» / "no critical" is marked for a check; the other calls are not
+ok 48 - EMS: one HL7 message per injured person, red first, AA only once the hospital answered
+ok 49 - EMS: the hospital's ACK time is the signal's ack_at
+ok 50 - OR list: the count starts empty, the sentence before saving, a correction needs a number and a reason
+ok 51 - EMS reads no hospital data: the page view touches only the frame and the EMS keys
+ok 52 - EMS: the server gives Civil Defence only the frame and its own keys
+ok 53 - EMS screen 5: the hooks the film clicks, the labels, and no claim that the audio stays on the device
+ok 54 - integration §1.6: the last engine run survives a feed cut
+ok 55 - B2 screen 3: the bars are the server's numbers in time order; «قبلها» is contrib.base; levels from A.riskLevel
+ok 56 - B2 screen 3: «الجدول مقابل الحاجة» shows rostered, needed and the server's nurse_balance with its sign
+ok 57 - B2 screen 3: what-if shows the server's trials for tonight, «—» before they arrive
+ok 58 - B2: a request's steps, the answers each role may give, and pending → planned → confirmed
+ok 59 - B2: alerts list closed ones last, transfers stay «مشروط بالتنفيذ» until «غادر»
+ok 60 - B2 screen 4: each cell is the server's free_p80 and «لا سرير X%»; «أقل من 1%» and «>99.5%» at the ends
+ok 61 - B2 screen 4: the proposal card per role; after a yes it says what was decided until the transfer completes
+ok 62 - B2: the film hooks are in the page files; the stylesheet has no colour literals; every nb.* key exists twice
+ok 63 - B2: /whatif answers the risk page's trial for tonight with a row whatifRows can show
+ok 64 - fix §2.1: workspaces sit inside the matrix, home first, and every menu page is a console page
+ok 65 - fix §2.1: every act's endpoints are allowed by the matrix for the roles in that act; every endpoint has a role
+ok 66 - fix §2.1: no role but the super admin has platform pages; the super admin has no clinical page; EMS has two
+ok 67 - fix §2.1: the role cards and the signed-in menu equal the workspaces (GET /session)
+ok 68 - S1 bed_odds: at least k beds on the same futures; the edges are p_short and p_short_plus1; the lock is unchanged
+ok 69 - S1 /state: bed_odds per shift, the three times, unit.now, hospital, planning_preview
+ok 70 - S1 nurse steps: approve plans, assign from the pool, confirm raises the roster; second approval and double assignment get 409
+ok 71 - S1 alerts: every input re-evaluates the 9 shifts; new, rising, falling, ongoing, closed; policy, history, ack
+ok 72 - S1 transfers: approval waits for the receiver; the census moves at «غادر» only; a cancel before it frees the suggestion
+ok 73 - S1 OR list: the count is explicit, null until recorded, and a later correction needs a reason and is logged
+ok 74 - S1 hl7: ADT^A27 cancels a pre-alert (ZPC); the whitelist stays strict
+ok 75 - S1 EMS: /prealert/cancel sends ADT^A27 over MLLP and the forecast drops the call; /prealert/update replaces it
+ok 76 - S1 units preview: the per-shift effect of a change, applied nowhere
+ok 77 - S1 §3.6 sources: each shift's mean census by origin on the same futures; bookkeeping only, the lock holds
+ok 78 - S1 §3.6 /state: nurse and bed balance per shift, free staffed beds and occupancy now, sources per call, the network cells
+ok 79 - fix §1.7: the build record and the test report, with no URL and no absolute path
+ok 80 - fix §1.7: health reads the last check; the report is served as plain text; a bad record is no record
+ok 81 - fix §2.1: audit lines for every logged action: readable in both languages, the right role, platform lines apart
+ok 82 - fix §2.2: scope() is pure: no role or an unknown one gets the frame, and a new snapshot field reaches no role until listed
+ok 83 - fix §2.2: each role receives the frame and its own list, nothing else; a session with no role gets the frame only
+ok 84 - fix §2.2: Civil Defence receives no hospital data; its signals carry no arrivals; its writes elsewhere answer 403
+ok 85 - fix §2.2: the super admin receives no clinical data; the test flag never widens a signed-in role
+ok 86 - fix §1.7: health for the super admin: three states, a measured engine time, versions, the last check
+ok 87 - fix §2.1: users & roles change this session's copy only; the audit is readable, by role and hospital
+ok 88 - fix §2.3: the menu is the session's own workspace, in its order, worded; no sections, no «للاطّلاع» stamp
+ok 89 - fix §1.6: three times, the scenario clock apart from the two real ones (date and time, isolated LTR)
+ok 90 - fix §1.2: the frame speaks one language; the title names the page and the app
+ok 91 - contract §7.4: count badges count the role's own open items; the footer pill; «26 ms» stays one LTR run
+ok 92 - fix §1.1 and §2.3: every role's own scoped state (EMS: the frame only) draws its frame; the demo bar keeps the film's words
+ok 93 - fix §2.3: the shell words exist in both languages; each role says what it really does
+ok 94 - fix §1.1, §2.3, §5: the controller refetches after every switch; the frame carries the film hooks; scripts in order
+ok 95 - Tonight, screen 1: the KPI row, the 2,000 futures and the why card are the fixture's fields
+ok 96 - Tonight, screen 1: the demand sources, the shift heatmap and the alerts read the fixture's fields
+ok 97 - Bed layout, screen 2: the odds per bed, the hatching and the brackets follow roster, planned and confirmed
+ok 98 - Tonight: a pending request takes the button away and says so; nursing management gets the same decision
+ok 99 - 72 hours: the fan, the pills, the transposed table and the scrubbed shift come from the fixture
+ok 100 - Tonight and 72 hours: every numeric leaf of the pages is a number in the fixture
+ok 101 - Tonight and 72 hours: the feed cut hides every forecast number (no data, no forecast)
+ok 102 - Tonight and 72 hours: pure (frozen inputs, the same output twice), both languages fully worded
+ok 103 - 8 hl7: a14 builds the exact message and parse round-trips every field
+ok 104 - 8 hl7: ts gives Amman wall time whatever the machine time zone
+ok 105 - 8 hl7: valid message gets MSA|AA|S001-2
+ok 106 - 8 hl7: PID segment is refused and no identity is stored or reported
+ok 107 - 8 hl7: unknown triage (PURPLE) is refused with the exact reason
+ok 108 - 8 hl7: other refusals give AR with the matching code
+ok 109 - 8 hl7: duplicates are not counted twice, also across a restart
+ok 110 - 8 hl7: a failing onResult gives AR and a resend can still be counted
+ok 111 - 8 hl7: inbox line is written before the ACK is returned (in-process)
+ok 112 - 7 ledger: Beta(8,2) plus 4 of 6 arrived gives Beta(12,4), mean 0.75
+ok 113 - 7 ledger: a lower arrival estimate never raises the forecast (reconcile sweep)
+ok 114 - 7 ledger: a lower arrival estimate never raises the forecast (prior sweep)
+ok 115 - 7 ledger: a call where 0 arrived adds nothing
+ok 116 - lock: engine output equals tests/lock.json
+ok 117 - lock reference (brief section 6): P80s and tonight staffing
+ok 118 - M6 census: an update changes census.now and recomputes; /reset restores 14 and the locked numbers
+ok 119 - M6 census: discharging more patients than are present gives 400 and sends nothing
+ok 120 - M6 census: field rules, and 503 while the feed is cut
+ok 121 - M6 census: a batch that never completes still shows after 400 ms, and ids continue after a restart
+ok 122 - M6 census: with the call, the census moves tonight only through the engine
+ok 123 - M6 hl7: SIU^S12 builds the exact message and parses back field by field
+ok 124 - M6 hl7: ADT^A01 and ADT^A03 build exactly and parse back field by field
+ok 125 - M6 hl7: valid OR and census messages get AA, each with its own ACK type
+ok 126 - M6 hl7: identity segments are refused in every kind, and none of their data is stored or reported
+ok 127 - M6 hl7: a sender is valid only for its own kinds
+ok 128 - M6 hl7: ZCN must match the message type, and an unknown event or operation type is never guessed
+ok 129 - M6 hl7: other refusals give AR with the matching code
+ok 130 - M6 hl7: the OR window follows the simulation clock the receiver is given
+ok 131 - M6 hl7: resends are not counted twice, in every kind, and ids are rebuilt from the inbox after a restart
+ok 132 - M6 sim: the scripted OR list is four operations on the day after the clock
+ok 133 - M6 sim: the Hakeem simulator sends a list and a census batch over MLLP, all AA, counted once
+ok 134 - M6 sim: bad input is refused before sending, with an Arabic reason
+ok 135 - M6 sim: Hakeem CLI exit codes (npm run orlist / npm run census)
+ok 136 - M6 network: config/network.json is the six hospitals of the brief, validated at load
+ok 137 - M6 network: the rule for suggestions (pure)
+ok 138 - M6 network: six hospitals, four horizons, bands, A equal to the main forecast, B–F equal to the engine
+ok 139 - M6 network: approving plans the move; the counts move at «غادر», everything recomputes, and it is logged
+ok 140 - M6 network: a decline is logged and suppresses the suggestion until an input changes
+ok 141 - M6 network: while the feed is cut, network is null and every new entry endpoint gives 503
+ok 142 - M6 API: unknown and missing fields get 400 on every new endpoint, and nothing typed is echoed
+ok 143 - M6 speed: 20 recomputes with the call, the OR list and a census update (network included), p95 under 200 ms
+ok 144 - M6 config: m6.json keeps the five fields and passes the params.json rules
+ok 145 - M6 engine: no OR list gives exactly the milestone-5 forecast
+ok 146 - M6 engine: an OR list only adds beds, at every shift and every quantile (common random numbers)
+ok 147 - M6 engine: a fully cancelled list adds nothing, and the baseline and call streams are untouched
+ok 148 - M6 engine: more cancellations never raise the forecast (reconcile sweep), and the draws are deterministic
+ok 149 - M6 engine: OR patients match the expected count (queue math for the OR stream)
+ok 150 - M6 engine: the OR ledger update
+ok 151 - M6 API: the scripted OR list end to end (4 AA, or_lists, or_effect, labels, log)
+ok 152 - M6 API: OR reconcile updates the ledger, persists across a restart, and /reset restores the prior
+ok 153 - M6 API: /orlist takes no fields, and both OR endpoints refuse while the feed is cut
+ok 154 - 8 hl7: MLLP framing round-trips ASCII and Arabic, split, joined and noisy
+ok 155 - 8 hl7: inbox holds the message by the time the ACK arrives over TCP
+ok 156 - rule 3: the listener binds to 127.0.0.1 only
+ok 157 - 8 hl7: after close(), request() is refused
+ok 158 - §9.2: the narration speaks the engine numbers (12, 31, 9, 2,000 futures, the ninth nurse)
+ok 159 - every narration line file listed in vo2/vo.json exists on disk
+ok 160 - night B §4.3: tonight's odds of a shortfall, before and after the scripted call
+ok 161 - night B §4.3: p_short on all 9 shifts, and tonight's histogram bed by bed
+ok 162 - night B §4.2: 24 fixed futures as paths (indices 0, 83, … 1909), and the shares never change a locked number
+ok 163 - night B §4.2: why it changed, alerts, a nurse, and what-if on the server
+ok 164 - night B §4.2: planning level and units per session; defaults (and /reset) bring the lock back
+ok 165 - 13 offline: no outside URL in src/ or console/
+ok 166 - rule 4: no dependencies, and runtime requires are relative or built-in
+ok 167 - rule 2 fields: every entry has the five fields, a valid kind and a range holding the value
+ok 168 - rule 2 arabic: label_ar and source_ar are non-empty and contain Arabic
+ok 169 - rule 2 keys: the 17 Appendix A keys plus seed, in order
+ok 170 - rule 2 engine: PARAMS equals the config values
+ok 171 - rule 2 kinds: match brief section 6
+ok 172 - 11 persistence: ledger and log survive a restart, /reset keeps the log
+ok 173 - §3.4: every protected endpoint answers each role exactly as config/rbac.json says
+ok 174 - §3.4: signed out is refused; the reason follows the session language
+ok 175 - §8: the session cookie is HttpOnly, SameSite=Lax, 2 hours idle; it holds the role and the language
+ok 176 - §8: two simulations in one process never see each other (as two Durable Objects sharing an isolate)
+ok 177 - §2: the stage path twice, each after a reset in its own session, matches the lock with a new signal ID
+ok 178 - 14 staffing requests: request, duplicate, approve, decline, reset, log
+ok 179 - 14 staffing requests: hygiene and feed cut
+ok 180 - 15 speed: 20 recomputes with the scripted call, p95 under 200 ms
+ok 181 - addendum 2: three stage runs in a row (/reset, preset call) each match tests/lock.json exactly
+ok 182 - night A: both dictionaries have exactly the same keys, and no value is empty
+ok 183 - fix plan §2.1: the access matrix is each role's workspace, cell by cell (work contract §3.4)
+ok 184 - night A: every role, section, page, act and endpoint is complete
+ok 185 - night A: plurals and placeholders work in both languages
+ok 186 - night A: docs/SYSTEM.md is generated from the same files
+
+# tests 186
+# suites 0
+# pass 186
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9520.22

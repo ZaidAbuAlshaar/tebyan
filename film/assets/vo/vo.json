@@ -1,0 +1,358 @@
+{
+  "generated": "2026-12-01T21:00:06.790Z",
+  "note": "Film narration, TEBYAN_NIGHT_BUILD.md §9.2. Synthetic voices (Piper TTS). 48 kHz mono 16-bit, -16 LUFS each. 0.05 s of silence before the first word, 0.25 s after the last. \"spoken\" is the exact text sent to Piper (Arabic carries diacritics).",
+  "lines": [
+    {
+      "lang": "ar",
+      "shot": "01",
+      "text": "كل ليلة، تسأل العناية المركزة سؤالًا واحدًا.",
+      "file": "film/assets/vo/ar/01.wav",
+      "duration": 5.36,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "كُلَّ لَيْلَ، تَسْأَلُ لْعِنَايَةُ لْمُرَكَّزَةُ سُؤَالًا وَاحِدَا.",
+      "ipa": "kullˌa laˌila, tˈasʔalˌu lʕinˈaːjatˌu lmˌurakːˈazatˌu suʔˌaːlan wˈaːħidˌaː.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.5,
+        "true_peak_dbtp": -3.5
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "02",
+      "text": "كم ممرضًا نحتاج الليلة؟",
+      "file": "film/assets/vo/ar/02.wav",
+      "duration": 2.69,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "كَمْ مُمَرِّضًا نَحْتَاجُ لَّيْلَ؟",
+      "ipa": "kam mumˈarridˤˌa.n nˈaħtaːdʒˌul lˈailˌa?",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.6,
+        "true_peak_dbtp": -3.6
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "03",
+      "text": "تبيان يحسب الجواب على ألفي ليلة محتملة، لا على رقم واحد. الليلة، ثمانية ممرضين يكفون في ثمانٍ وثمانين بالمئة منها.",
+      "file": "film/assets/vo/ar/03.wav",
+      "duration": 14.6,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "تِبْيَانْ يَحْسُبُ لْجَوَابَ عَلَى أَلْفَيْ لَيْلَةٍ مُحْتَمَلَ، لَا عَلَى رَقْمٍ وَاحِدْ. اللَّيْلَ، ثَمَانِيَةُ مُمَرِّضِينَ يَكْفُونَ فِي ثَمَانٍ وَثَمَانِينَ بِلْمِئَةِ مِنْهَا.",
+      "ipa": "tˈibjaːn jˈaħsubˌu ldʒaˈuaːbˌa ʕˈalaː ʔˈalfaˌi laˈilatˌin muħtˈamalˌa, laː ʕˈalaː rˈaqmin wˈaːħid. ʔalllˈailˌa, θˌamaːnˈiːatˌu mˌumarrˈidˤi.ːnˌa jˈakfuːnˌa fiː θˈamaːnˌin wˌaθamˈaːniːnˌa bilmˌiʔatˌi mˈinhaː.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.7,
+        "true_peak_dbtp": -3.7
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "04",
+      "text": "وينظر اثنتين وسبعين ساعة إلى الأمام، مناوبةً مناوبة.",
+      "file": "film/assets/vo/ar/04.wav",
+      "duration": 6.49,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "وَيَنْظُرُ ثْنَتَيْنِ وَسَبْعِينَ سَاعَةً إِلَى لْأَمَامْ، مُنَاوَبَةً مُنَاوَبَ.",
+      "ipa": "wˌaiˈanðu.rˌu θnatˈainˌi wasˈabʕiːnˌa saːʕˌatan ʔˈilaː lʔˈamaːm, mˌunaːwˈabatˌan munˈaːwabˌa.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.7,
+        "true_peak_dbtp": -3.6
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "05",
+      "text": "نداء من موقع حريق. يخرج منه أرقام فقط: لا أسماء، ولا نص.",
+      "file": "film/assets/vo/ar/05.wav",
+      "duration": 7.44,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "نِدَاءٌ مِنْ مَوْقِعِ حَرِيقْ. يَخْرُجُ مِنْهُ أَرْقَامٌ فَقَطْ: لَا أَسْمَاءْ، وَلَا نَصّ.",
+      "ipa": "nˈidaːʔˌun mˈin maˈuqiʕˌi ħˈariːq. jˈaχrudʒˌu mˈinhu ʔˈarqaːmˌun faqˌat̪: laː ʔˈasmaːʔ, wˈalaː nˈas̪ː.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.1,
+        "true_peak_dbtp": -3
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "06",
+      "text": "في ثوانٍ، يعيد تبيان الحساب. احتمال ألّا يكفي ثمانية ممرضين الليلة يقفز من اثني عشر إلى واحد وثلاثين بالمئة.",
+      "file": "film/assets/vo/ar/06.wav",
+      "duration": 13.07,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "فِي ثَوَانْ، يُعِيدُ تِبْيَانُ لْحِسَابْ. اِحْتِمَالُ أَلَّا يَكْفِيَ ثَمَانِيَةُ مُمَرِّضِينَ لَّيْلَةَ يَقْفِزُ مِنِ ثْنَيْ عَشَرَ إِلَى وَاحِدٍ وَثَلَاثِينَ بِلْمِئَ.",
+      "ipa": "fiː θˈauˌaːn, jˈuʕiːdˌu tˈibjaːnˌu lħˈisaːb. ʔiħtˈimaːlˌu ʔˈallaː jˈakfiːˌa θˌamaːnˈiːatˌu mˌumarrˈidˤi.ːnˌal laˈilatˌa jˈaqfizˌu mˈini θnˈai ʕˈaʃarˌa ʔˈilaː wˈaːħidˌin wˌaθalˈaːθiːnˌa bilmˌiʔa.",
+      "measure": {
+        "lufs": -15.9,
+        "peak_dbfs": -3.7,
+        "true_peak_dbtp": -3.6
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "07",
+      "text": "ويشرح السبب: نداء الحريق وحده أضاف تسع عشرة نقطة.",
+      "file": "film/assets/vo/ar/07.wav",
+      "duration": 6.18,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "وَيَشْرَحُ سَّبَبْ: نِدَاءُ لْحَرِيقِ وَحْدَهُ أَضَافَ تِسْعَ عَشْرَةَ نُقْطَ.",
+      "ipa": "wˌaiˈaʃraħˌus sˈabab: nˈidaːʔˌu lħˈariːqˌi wˈaħdahˌu ʔˈadˤa.ːfˌa tˈisʕa ʕˈaʃratˌa nˈuqt̪a..",
+      "measure": {
+        "lufs": -15.9,
+        "peak_dbfs": -2.8,
+        "true_peak_dbtp": -2.7
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "08",
+      "text": "القرار يأتي مع رقمه: ممرض تاسع يخفض الاحتمال إلى تسعة بالمئة. توافق إدارة التمريض، فيُغلق النقص.",
+      "file": "film/assets/vo/ar/08.wav",
+      "duration": 11.75,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "الْقَرَارُ يَأْتِي مَعَ رَقْمِهْ: مُمَرِّضٌ تَاسِعٌ يَخْفِضُ لِحْتِمَالَ إِلَى تِسْعَةٍ بِلْمِئَ. تُوَافِقُ إِدَارَةُ تَّمْرِيضْ، فَيُغْلَقُ نَّقْصْ.",
+      "ipa": "alqˈaraːrˌu jˈaʔtiː mˈaʕa rˈaqmih: mumˈarridˤˌun tˈaːsiʕˌun jˈaχfidˤˌu. liħtˌimaːlˌa ʔˈilaː tˈisʕatˌin bilmˌiʔa. tuːˈaːfiqˌu ʔidˈaːratˌu tːˈamriːdˤ, faˌiuɣlˌaqun nˈaqs̪.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.3,
+        "true_peak_dbtp": -3.2
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "09",
+      "text": "وحين تمتلئ وحدة، يرى مدير الأسرّة أين ينتظر سرير له ممرض، ولا نقل من دون موافقة.",
+      "file": "film/assets/vo/ar/09.wav",
+      "duration": 10.59,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "وَحِينَ تَمْتَلِئُ وَحْدَ، يَرَى مُدِيرُ لْأَسِرَّةِ أَيْنَ يَنْتَظِرُ سَرِيرٌ لَهُ مُمَرِّضْ، وَلَا نَقْلَ مِنْ دُونِ مُوَافَقَ.",
+      "ipa": "wˈaħiːnˌa tamtˈaliʔˌu wˈaħda, jˈaraː mˈudiːrˌu lʔasˈirratˌi ʔˈainˌa jantˈaði.rˌu sarˌiːrun lahˌu mˈumarrˌidˤ, wˈalaː nˈaqla mˈin dˈuːni muːˈaːfaqˌa.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.7,
+        "true_peak_dbtp": -3.7
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "10",
+      "text": "وإن انقطعت البيانات، يتوقف التوقع. تبيان لا يخمّن.",
+      "file": "film/assets/vo/ar/10.wav",
+      "duration": 6.47,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "وَإِنِ نْقَطَعَتِ لْبَيَانَاتْ، يَتَوَقَّفُ تَّوَقُّعْ. تِبْيَانْ لَا يُخَمِّنْ.",
+      "ipa": "wˈaʔinˌi nqat̪ˈa.ʕatˌi lbaˈiaːnˌaːt, jˌatauˈaqːafˌu tːaˈuaqːˌuʕ. tˈibjaːn laː jˈuχammˌin.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.1,
+        "true_peak_dbtp": -3
+      }
+    },
+    {
+      "lang": "ar",
+      "shot": "11",
+      "text": "تبيان. اعرف الليلة، قبل أن تأتي.",
+      "file": "film/assets/vo/ar/11.wav",
+      "duration": 4.19,
+      "voice": "ar_JO-kareem-medium",
+      "length_scale": 1,
+      "spoken": "تِبْيَانْ. اِعْرِفِ لَّيْلَ، قَبْلَ أَنْ تَأْتِي.",
+      "ipa": "tˈibjaːn. ʔˈiʕrifˌil lˈailˌa, qˈabla ʔˈan tˈaʔtiː.",
+      "measure": {
+        "lufs": -15.9,
+        "peak_dbfs": -2.7,
+        "true_peak_dbtp": -2.7
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "01",
+      "text": "Every night, an ICU asks one question.",
+      "file": "film/assets/vo/en/01.wav",
+      "duration": 2.79,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "Every night, an ICU asks one question.",
+      "ipa": "ˈɛvɹɪ nˈaɪt, ɐn ˌaɪsˌiːjˈuː ˈɑːsks wˈɒn kwˈɛstʃən.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.1,
+        "true_peak_dbtp": -3
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "02",
+      "text": "How many nurses do we need tonight?",
+      "file": "film/assets/vo/en/02.wav",
+      "duration": 2.23,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "How many nurses do we need tonight?",
+      "ipa": "hˌaʊ mˈɛnɪ nˈɜːsɪz dˈuː wiː nˈiːd tənˈaɪt?",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.6,
+        "true_peak_dbtp": -3.5
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "03",
+      "text": "Tebyan answers it across two thousand possible nights, not one guess. Tonight, eight nurses are enough in eighty-eight percent of them.",
+      "file": "film/assets/vo/en/03.wav",
+      "duration": 8.16,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "Teb-yaan answers it across two thousand possible nights, not one guess. Tonight, eight nurses are enough in eighty-eight percent of them.",
+      "ipa": "tˈɛbjˈɑːn ˈɑːnsəz ɪt əkɹˌɒs tˈuː θˈaʊzənd pˈɒsɪbəl nˈaɪts, nˌɒt wˈɒn ɡˈɛs. tənˈaɪt, ˈeɪt nˈɜːsɪz ɑːɹ ɪnˈʌf ɪn ˈeɪtɪˈeɪt pəsˈɛnt ɒv ðˌɛm.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -2.9,
+        "true_peak_dbtp": -2.3
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "04",
+      "text": "And it looks seventy-two hours ahead, shift by shift.",
+      "file": "film/assets/vo/en/04.wav",
+      "duration": 3.28,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "And it looks seventy-two hours ahead, shift by shift.",
+      "ipa": "ænd ɪt lˈʊks sˈɛvəntɪtˈuː ˈaʊəz ɐhˈɛd, ʃˈɪft baɪ ʃˈɪft.",
+      "measure": {
+        "lufs": -15.9,
+        "peak_dbfs": -2.5,
+        "true_peak_dbtp": -1.8
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "05",
+      "text": "A radio call from a fire. Only counts leave: no names, no text.",
+      "file": "film/assets/vo/en/05.wav",
+      "duration": 5.36,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "A radio call from a fire. Only counts leave: no names, no text.",
+      "ipa": "ɐ ɹˈeɪdɪˌəʊ kˈɔːl fɹɒm ɐ fˈaɪə. ˈəʊnlɪ kˈaʊnts lˈiːv: nˈəʊ nˈeɪmz, nˈəʊ tˈɛkst.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -2.7,
+        "true_peak_dbtp": -2.6
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "06",
+      "text": "In seconds, Tebyan recomputes. The chance that eight nurses won't be enough tonight jumps from twelve to thirty-one percent.",
+      "file": "film/assets/vo/en/06.wav",
+      "duration": 7.55,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "In seconds, Teb-yaan recomputes. The chance that eight nurses won't be enough tonight jumps from twelve to thirty-one percent.",
+      "ipa": "ɪn sˈɛkəndz, tˈɛbjˈɑːn ɹˌiːkəmpjˈuːts. ðə tʃˈɑːns ðæt ˈeɪt nˈɜːsɪz wəʊnt biː ɪnˈʌf tənˈaɪt dʒˈʌmps fɹɒm twˈɛlv tə θˈɜːtɪwˈɒn pəsˈɛnt.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3,
+        "true_peak_dbtp": -2.9
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "07",
+      "text": "And it shows why: the fire call alone added nineteen points.",
+      "file": "film/assets/vo/en/07.wav",
+      "duration": 3.62,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "And it shows why: the fire call alone added nineteen points.",
+      "ipa": "ænd ɪt ʃˈəʊz wˈaɪ: ðə fˈaɪə kˈɔːl ɐlˈəʊn ˈædɪd nˈaɪntiːn pˈɔɪnts.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -2.7,
+        "true_peak_dbtp": -2.6
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "08",
+      "text": "Every decision comes with its number: a ninth nurse cuts the risk to nine percent. Nursing management approves, and the gap closes.",
+      "file": "film/assets/vo/en/08.wav",
+      "duration": 9.35,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "Every decision comes with its number: a ninth nurse cuts the risk to nine percent. Nursing management approves, and the gap closes.",
+      "ipa": "ˈɛvɹɪ dɪsˈɪʒən kˈʌmz wɪð ɪts nˈʌmbɐ: ɐ nˈaɪnθ nˈɜːs kˈʌts ðə ɹˈɪsk tə nˈaɪn pəsˈɛnt. nˈɜːsɪŋ mˈænɪdʒmənt ɐpɹˈuːvz, ænd ðə ɡˈæp klˈəʊzɪz.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.1,
+        "true_peak_dbtp": -3.1
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "09",
+      "text": "When a unit fills up, the bed manager sees where a staffed bed is waiting, and nothing moves without a yes.",
+      "file": "film/assets/vo/en/09.wav",
+      "duration": 6.77,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "When a unit fills up, the bed manager sees where a staffed bed is waiting, and nothing moves without a yes.",
+      "ipa": "wˌɛn ɐ jˈuːnɪt fˈɪlz ˈʌp, ðə bˈɛd mˈænɪdʒɐ sˈiːz wˌeəɹ ɐ stˈɑːft bˈɛd ɪz wˈeɪtɪŋ, ænd nˈʌθɪŋ mˈuːvz wɪðˌaʊt ɐ jˈɛs.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -3.4,
+        "true_peak_dbtp": -2.7
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "10",
+      "text": "And if the data stops, the forecast stops. Tebyan never guesses.",
+      "file": "film/assets/vo/en/10.wav",
+      "duration": 5.01,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "And if the data stops, the forecast stops. Teb-yaan never guesses.",
+      "ipa": "ænd ɪf ðə dˈeɪtɐ stˈɒps, ðə fˈɔːkɑːst stˈɒps. tˈɛbjˈɑːn nˈɛvɐ ɡˈɛsɪz.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -2.9,
+        "true_peak_dbtp": -2.9
+      }
+    },
+    {
+      "lang": "en",
+      "shot": "11",
+      "text": "Tebyan. Know tonight before it arrives.",
+      "file": "film/assets/vo/en/11.wav",
+      "duration": 3.47,
+      "voice": "en_GB-northern_english_male-medium",
+      "length_scale": 1.25,
+      "spoken": "Teb-yaan. Know tonight before it arrives.",
+      "ipa": "tˈɛbjˈɑːn. nˈəʊ tənˈaɪt bɪfˌɔːɹ ɪt ɐɹˈaɪvz.",
+      "measure": {
+        "lufs": -16,
+        "peak_dbfs": -2.1,
+        "true_peak_dbtp": -2
+      }
+    }
+  ]
+}

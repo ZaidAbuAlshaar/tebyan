@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تبيان · التوقع هو البطل</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;family=Reem+Kufi:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+.fx{--bg:#F4F5FA;--card:#FFFFFF;--ink:#0B1324;--ink2:#475166;--mut:#5F6B80;--line:#E4E7EF;--teal:#0E8F8F;--indigo:#4F46E5;--amber:#F59E0B;--orange:#EA580C;--ok:#15803D;--slate:#94A3B8;--grad:linear-gradient(90deg,#0E8F8F,#4F46E5);--gradDeep:linear-gradient(90deg,#0B6E6E,#4338CA);--gradV:linear-gradient(0deg,#0E8F8F,#4F46E5);--hot:linear-gradient(0deg,#EA580C,#F59E0B)}
+.fx :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+.rx{font-family:'Readex Pro',Tahoma,sans-serif}
+.kufi{font-family:'Reem Kufi','Readex Pro',sans-serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:22px;border:1px solid var(--line);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.bar{transition:height 900ms cubic-bezier(.2,.8,.2,1),background 600ms ease}
+.ghost{transition:opacity 600ms ease}
+.fade{transition:opacity 800ms ease}
+.wave span{display:inline-block;width:3px;border-radius:2px;background:var(--grad);margin:0 1.5px;animation:fxWave 900ms ease-in-out infinite}
+@keyframes fxWave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes fxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.in{animation:fxIn 420ms ease both}
+@media (prefers-reduced-motion:reduce){.bar,.ghost,.fade{transition:none!important}.wave span,.in{animation:none!important}}
+</style>
+</helmet>
+<div class="fx rx" dir="rtl" style="width:100%;max-width:1440px;margin:0 auto;min-height:920px;background:var(--bg);color:var(--ink);line-height:1.5;box-sizing:border-box">
+
+<header style="height:62px;display:flex;align-items:center;gap:20px;padding:0 28px;background:#fff">
+<div style="display:flex;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:36px;height:36px;border-radius:11px;background:var(--gradDeep);display:flex;align-items:center;justify-content:center;color:#fff;font:700 19px 'Reem Kufi',sans-serif">ت</span>
+<span class="kufi" style="font-size:24px;font-weight:700">تبيان</span>
+<span style="font-size:13px;color:var(--ink2)">العناية المركزة · 20 سريرًا · ممرض لكل سريرين</span>
+</div>
+<nav aria-label="الحسابات" style="display:flex;gap:4px;margin-inline-start:18px;padding:4px;border-radius:999px;background:#F1F2F7">
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">الإسعاف</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:#fff;background:var(--gradDeep);font-weight:500">العناية المركزة</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">إدارة التمريض</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">إدارة الأسرّة</span>
+</nav>
+<div style="margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-size:13px">
+<span style="display:flex;align-items:center;gap:8px;color:var(--ink2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></span>خط حكيم يعمل</span>
+<span style="padding:4px 12px;border-radius:999px;border:1px dashed var(--slate);color:var(--ink2)">وضع المحاكاة · مرضى وهميون</span>
+</div>
+</header>
+<div aria-hidden="true" style="height:2px;background:var(--teal)"></div>
+<div aria-hidden="true" style="height:2px;background:var(--indigo);opacity:.85"></div>
+
+<main style="padding:16px 24px 0;display:flex;flex-direction:column;gap:14px">
+
+<section aria-live="polite" style="height:50px;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:16px;background:{{stripBg}};border:1px solid {{stripBd}};transition:background 600ms ease">
+<sc-if value="{{sIdle}}" hint-placeholder-val="{{ true }}">
+<span style="width:10px;height:10px;border-radius:50%;background:var(--slate)"></span>
+<span style="font-size:14px;color:var(--ink2)">بانتظار الإشارات · آخر حساب الساعة 09:30 · <span class="num">2,000</span> ليلة محتملة لكل مناوبة</span>
+</sc-if>
+<sc-if value="{{sSending}}" hint-placeholder-val="{{ false }}">
+<span class="wave" aria-hidden="true" style="display:flex;align-items:center;height:26px"><span style="height:20px;animation-delay:0ms"></span><span style="height:26px;animation-delay:120ms"></span><span style="height:16px;animation-delay:240ms"></span><span style="height:24px;animation-delay:360ms"></span><span style="height:12px;animation-delay:480ms"></span><span style="height:22px;animation-delay:600ms"></span><span style="height:18px;animation-delay:720ms"></span></span>
+<span style="font-size:14px;font-weight:500">نداء لاسلكي يصل من الدفاع المدني… تبيان بياخد منه الأعداد بس</span>
+</sc-if>
+<sc-if value="{{sCalled}}" hint-placeholder-val="{{ false }}">
+<span class="in" style="display:flex;align-items:center;gap:12px;font-size:14px">
+<strong style="font-weight:600">نداء الدفاع المدني · حريق · 6 مصابين</strong>
+<span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:50%;background:#DC2626"></span>2 أحمر</span>
+<span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:50%;background:#CA8A04"></span>3 أصفر</span>
+<span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:50%;background:#16A34A"></span>1 أخضر</span>
+<span style="color:var(--ink2)">· الوصول خلال 30 دقيقة</span>
+</span>
+<span class="in" style="margin-inline-start:auto;font-size:13px;color:var(--ink2)">وصلت أعداد فقط · 6 رسائل <span dir="ltr" class="mono">HL7</span> مقبولة</span>
+</sc-if>
+</section>
+
+<section style="display:flex;gap:14px;height:420px">
+
+<div class="card" style="flex:0 0 420px;padding:22px 26px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box">
+<div style="font-size:13px;color:var(--ink2)">الليلة · الخميس 26/11 · من 23:00 حتى 07:00</div>
+<div style="font-size:16px;font-weight:600">احتمال ألّا يكفي 8 ممرضين</div>
+<div class="num fade" style="font-size:104px;font-weight:600;line-height:1;letter-spacing:-2px;background:{{bigGrad}};-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start">{{bigPct}}</div>
+<div aria-hidden="true" style="position:relative;height:10px;border-radius:999px;background:#EEF0F6;overflow:hidden">
+<div class="bar" style="position:absolute;inset-block:0;right:0;width:{{meterW}}%;border-radius:999px;background:{{meterBg}};transition:width 900ms cubic-bezier(.2,.8,.2,1)"></div>
+</div>
+<p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">في <strong class="num" style="color:var(--ink)">{{nights}}</strong> ليلة من <span class="num">2,000</span> ليلة محتملة، تحتاج العناية أكثر من 16 سريرًا.</p>
+<sc-if value="{{sCalled}}" hint-placeholder-val="{{ false }}">
+<p class="in" style="margin:0;font-size:14px;font-weight:500;color:#9A3412">كانت <span class="num">12%</span> قبل نداء الدفاع المدني</p>
+</sc-if>
+<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)">
+<span style="font-size:14px">الحاجة بمستوى <span dir="ltr">P80</span>: <strong class="num">{{need}}</strong> ممرضين · على الجدول <strong class="num">8</strong></span>
+<span style="padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:{{pillBg}};color:{{pillFg}}">{{pillText}}</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:{{decBg}}">
+<span style="flex:1;font-size:14px;line-height:1.45">{{decText}}</span>
+<button type="button" style="flex:none;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gradDeep);color:#fff;font:600 14px 'Readex Pro',sans-serif;cursor:pointer;opacity:{{decBtnOp}}">اطلب ممرضًا للمناوبة</button>
+</div>
+</div>
+
+<div class="card" style="flex:1 1 auto;padding:22px 26px 16px;display:flex;flex-direction:column;box-sizing:border-box;min-width:0">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+<div>
+<h2 style="margin:0;font-size:20px;font-weight:600"><span class="num">2,000</span> ليلة محتملة</h2>
+<p style="margin:2px 0 0;font-size:13px;color:var(--ink2)">كم سريرًا ستحتاج العناية الليلة؟ كل عمود هو عدد الليالي اللي بتحتاج هالعدد من الأسرّة.</p>
+</div>
+<div style="display:flex;gap:14px;font-size:12px;color:var(--ink2);flex:none">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;border:1.5px dashed var(--slate)"></span>قبل النداء</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--gradV)"></span>تكفي 8 ممرضين</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--hot)"></span>لا تكفي</span>
+</div>
+</div>
+
+<div dir="ltr" style="position:relative;flex:1 1 auto;margin-top:34px;display:flex;flex-direction:column">
+<div style="position:relative;flex:1 1 auto;display:flex;align-items:flex-end;gap:10px;border-bottom:1.5px solid #CBD2DE;padding:0 4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="19">
+<div style="position:relative;flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center">
+<div class="ghost" style="position:absolute;bottom:0;left:0;right:0;height:{{b.g}}%;border:1.5px dashed var(--slate);border-bottom:0;border-radius:6px 6px 0 0;opacity:{{b.go}};box-sizing:border-box"></div>
+<div class="bar" style="position:relative;width:100%;height:{{b.h}}%;border-radius:6px 6px 0 0;background:{{b.bg}};transition-delay:{{b.d}}ms"></div>
+</div>
+</sc-for>
+<div aria-hidden="true" style="position:absolute;top:-26px;bottom:0;left:{{line16}}%;width:0;border-left:2px solid var(--ink)"></div>
+<div aria-hidden="true" style="position:absolute;top:30px;bottom:0;left:{{line18}}%;width:0;border-left:2px dashed var(--indigo)"></div>
+<div dir="rtl" style="position:absolute;top:-28px;right:calc(100% - {{line16}}% + 10px);font-size:12px;font-weight:600;white-space:nowrap">16 سريرًا · ما يغطيه 8 ممرضين</div>
+<div dir="rtl" style="position:absolute;top:10px;left:calc({{line18}}% + 8px);font-size:12px;font-weight:600;color:var(--indigo);white-space:nowrap">18 · مع ممرض تاسع</div>
+<div dir="rtl" class="fade" style="position:absolute;top:44px;left:calc({{line16}}% + 12px);font-size:13px;font-weight:600;color:#9A3412;white-space:nowrap">{{tailText}}</div>
+</div>
+<div style="display:flex;gap:10px;padding:6px 4px 0">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="19">
+<span class="num" style="flex:1 1 0;text-align:center;font-size:12px;color:var(--ink2)">{{b.n}}</span>
+</sc-for>
+</div>
+<div dir="rtl" style="text-align:center;font-size:12px;color:var(--mut);margin-top:2px">أسرّة مطلوبة الليلة، من كل 2,000 ليلة محاكاة</div>
+</div>
+</div>
+
+</section>
+
+<section class="card" style="height:290px;padding:18px 24px 12px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+<div>
+<h2 style="margin:0;font-size:18px;font-weight:600">الـ 72 ساعة القادمة</h2>
+<p style="margin:2px 0 0;font-size:13px;color:var(--ink2)">المدى المحتمل لكل مناوبة، وخط <span dir="ltr">P80</span> اللي بنخطط عليه، و24 مسارًا من المستقبلات المحسوبة.</p>
+</div>
+<div style="display:flex;gap:14px;font-size:12px;color:var(--ink2);flex:none">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:10px;border-radius:3px;background:linear-gradient(90deg,rgba(14,143,143,.28),rgba(79,70,229,.28));border:1px solid rgba(79,70,229,.6)"></span><span dir="ltr">P10–P90</span></span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:3px;border-radius:2px;background:var(--grad)"></span><span dir="ltr">P80</span></span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:0;border-top:2px dashed var(--slate)"></span><span dir="ltr">P80</span> قبل النداء</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:0;border-top:2px dashed var(--ink)"></span>ما يغطيه الجدول</span>
+</div>
+</div>
+<svg viewBox="0 0 1344 136" width="100%" style="display:block;height:auto;margin-top:8px;overflow:visible" aria-hidden="true">
+<defs>
+<linearGradient id="fxBand" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#0E8F8F" stop-opacity=".26"></stop><stop offset="1" stop-color="#4F46E5" stop-opacity=".26"></stop></linearGradient>
+<linearGradient id="fxLine" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#0E8F8F"></stop><stop offset="1" stop-color="#4F46E5"></stop></linearGradient>
+</defs>
+<line x1="0" x2="1344" y1="21.8" y2="21.8" stroke="#CBD2DE" stroke-dasharray="3 5"></line>
+<g class="fade" style="opacity:{{bOp}}">
+<path d="M1269.3 61.1 L1120.0 61.1 L970.7 61.1 L821.3 53.3 L672.0 61.1 L522.7 69.0 L373.3 61.1 L224.0 92.6 L74.7 108.4 M1269.3 76.9 L1120.0 76.9 L970.7 76.9 L821.3 84.8 L672.0 76.9 L522.7 84.8 L373.3 69.0 L224.0 84.8 L74.7 76.9 M1269.3 69.0 L1120.0 76.9 L970.7 45.4 L821.3 76.9 L672.0 53.3 L522.7 53.3 L373.3 61.1 L224.0 61.1 L74.7 61.1 M1269.3 69.0 L1120.0 69.0 L970.7 69.0 L821.3 69.0 L672.0 61.1 L522.7 76.9 L373.3 69.0 L224.0 69.0 L74.7 61.1 M1269.3 69.0 L1120.0 69.0 L970.7 76.9 L821.3 69.0 L672.0 69.0 L522.7 53.3 L373.3 61.1 L224.0 53.3 L74.7 37.5 M1269.3 69.0 L1120.0 69.0 L970.7 45.4 L821.3 61.1 L672.0 84.8 L522.7 84.8 L373.3 69.0 L224.0 61.1 L74.7 76.9 M1269.3 69.0 L1120.0 69.0 L970.7 53.3 L821.3 69.0 L672.0 61.1 L522.7 45.4 L373.3 45.4 L224.0 45.4 L74.7 53.3 M1269.3 53.3 L1120.0 53.3 L970.7 69.0 L821.3 69.0 L672.0 61.1 L522.7 21.8 L373.3 29.6 L224.0 45.4 L74.7 53.3 M1269.3 69.0 L1120.0 84.8 L970.7 84.8 L821.3 69.0 L672.0 69.0 L522.7 69.0 L373.3 84.8 L224.0 84.8 L74.7 76.9 M1269.3 76.9 L1120.0 45.4 L970.7 69.0 L821.3 69.0 L672.0 84.8 L522.7 84.8 L373.3 69.0 L224.0 92.6 L74.7 108.4 M1269.3 69.0 L1120.0 53.3 L970.7 61.1 L821.3 37.5 L672.0 45.4 L522.7 53.3 L373.3 45.4 L224.0 45.4 L74.7 69.0 M1269.3 76.9 L1120.0 76.9 L970.7 84.8 L821.3 69.0 L672.0 76.9 L522.7 69.0 L373.3 61.1 L224.0 69.0 L74.7 61.1 M1269.3 76.9 L1120.0 92.6 L970.7 84.8 L821.3 84.8 L672.0 69.0 L522.7 69.0 L373.3 45.4 L224.0 45.4 L74.7 37.5 M1269.3 61.1 L1120.0 53.3 L970.7 53.3 L821.3 13.9 L672.0 29.6 L522.7 13.9 L373.3 37.5 L224.0 37.5 L74.7 29.6 M1269.3 84.8 L1120.0 100.5 L970.7 92.6 L821.3 100.5 L672.0 92.6 L522.7 76.9 L373.3 84.8 L224.0 100.5 L74.7 132.0 M1269.3 53.3 L1120.0 61.1 L970.7 76.9 L821.3 84.8 L672.0 116.3 L522.7 116.3 L373.3 116.3 L224.0 108.4 L74.7 108.4 M1269.3 69.0 L1120.0 76.9 L970.7 69.0 L821.3 61.1 L672.0 76.9 L522.7 69.0 L373.3 76.9 L224.0 69.0 L74.7 45.4 M1269.3 84.8 L1120.0 76.9 L970.7 76.9 L821.3 100.5 L672.0 108.4 L522.7 92.6 L373.3 92.6 L224.0 108.4 L74.7 100.5 M1269.3 69.0 L1120.0 45.4 L970.7 45.4 L821.3 61.1 L672.0 76.9 L522.7 76.9 L373.3 92.6 L224.0 100.5 L74.7 108.4 M1269.3 69.0 L1120.0 84.8 L970.7 84.8 L821.3 92.6 L672.0 100.5 L522.7 108.4 L373.3 76.9 L224.0 84.8 L74.7 69.0 M1269.3 61.1 L1120.0 61.1 L970.7 61.1 L821.3 92.6 L672.0 100.5 L522.7 124.1 L373.3 116.3 L224.0 116.3 L74.7 108.4 M1269.3 61.1 L1120.0 69.0 L970.7 53.3 L821.3 53.3 L672.0 53.3 L522.7 53.3 L373.3 61.1 L224.0 53.3 L74.7 61.1 M1269.3 69.0 L1120.0 53.3 L970.7 53.3 L821.3 61.1 L672.0 84.8 L522.7 84.8 L373.3 84.8 L224.0 76.9 L74.7 76.9 M1269.3 69.0 L1120.0 69.0 L970.7 69.0 L821.3 69.0 L672.0 84.8 L522.7 84.8 L373.3 100.5 L224.0 92.6 L74.7 100.5" fill="none" stroke="#4F46E5" stroke-opacity=".10" stroke-width="1.2"></path>
+<path d="M1269.3 53.3 C1244.4 51.9 1169.8 46.7 1120.0 45.4 C1070.2 44.1 1020.4 46.7 970.7 45.4 C920.9 44.1 871.1 40.1 821.3 37.5 C771.6 34.9 721.8 30.9 672.0 29.6 C622.2 28.3 572.4 29.6 522.7 29.6 C472.9 29.6 423.1 29.6 373.3 29.6 C323.6 29.6 273.8 29.6 224.0 29.6 C174.2 29.6 99.6 29.6 74.7 29.6 L74.7 92.6 C99.6 92.6 174.2 92.6 224.0 92.6 C273.8 92.6 323.6 92.6 373.3 92.6 C423.1 92.6 472.9 92.6 522.7 92.6 C572.4 92.6 622.2 92.6 672.0 92.6 C721.8 92.6 771.6 92.6 821.3 92.6 C871.1 92.6 920.9 93.9 970.7 92.6 C1020.4 91.3 1070.2 86.1 1120.0 84.8 C1169.8 83.4 1244.4 84.8 1269.3 84.8 Z" fill="url(#fxBand)" stroke="#4F46E5" stroke-opacity=".55" stroke-width="1.5"></path>
+<path d="M1269.3 61.1 C1244.4 59.8 1169.8 54.6 1120.0 53.3 C1070.2 51.9 1020.4 54.6 970.7 53.3 C920.9 51.9 871.1 46.7 821.3 45.4 C771.6 44.1 721.8 45.4 672.0 45.4 C622.2 45.4 572.4 45.4 522.7 45.4 C472.9 45.4 423.1 46.7 373.3 45.4 C323.6 44.1 273.8 38.8 224.0 37.5 C174.2 36.2 99.6 37.5 74.7 37.5" fill="none" stroke="url(#fxLine)" stroke-width="3.5" stroke-linecap="round"></path>
+</g>
+<g class="fade" style="opacity:{{aOp}}">
+<path d="M1269.3 61.1 L1120.0 61.1 L970.7 61.1 L821.3 53.3 L672.0 61.1 L522.7 69.0 L373.3 61.1 L224.0 92.6 L74.7 108.4 M1269.3 53.3 L1120.0 53.3 L970.7 53.3 L821.3 69.0 L672.0 61.1 L522.7 69.0 L373.3 53.3 L224.0 69.0 L74.7 61.1 M1269.3 53.3 L1120.0 61.1 L970.7 29.6 L821.3 61.1 L672.0 37.5 L522.7 37.5 L373.3 45.4 L224.0 45.4 L74.7 45.4 M1269.3 61.1 L1120.0 61.1 L970.7 61.1 L821.3 61.1 L672.0 53.3 L522.7 69.0 L373.3 61.1 L224.0 69.0 L74.7 61.1 M1269.3 45.4 L1120.0 45.4 L970.7 53.3 L821.3 53.3 L672.0 53.3 L522.7 45.4 L373.3 53.3 L224.0 45.4 L74.7 29.6 M1269.3 69.0 L1120.0 69.0 L970.7 45.4 L821.3 61.1 L672.0 84.8 L522.7 84.8 L373.3 69.0 L224.0 61.1 L74.7 76.9 M1269.3 69.0 L1120.0 69.0 L970.7 53.3 L821.3 69.0 L672.0 61.1 L522.7 45.4 L373.3 45.4 L224.0 45.4 L74.7 53.3 M1269.3 53.3 L1120.0 53.3 L970.7 69.0 L821.3 69.0 L672.0 61.1 L522.7 21.8 L373.3 29.6 L224.0 45.4 L74.7 53.3 M1269.3 45.4 L1120.0 61.1 L970.7 61.1 L821.3 45.4 L672.0 45.4 L522.7 61.1 L373.3 76.9 L224.0 76.9 L74.7 69.0 M1269.3 61.1 L1120.0 29.6 L970.7 53.3 L821.3 53.3 L672.0 69.0 L522.7 69.0 L373.3 53.3 L224.0 76.9 L74.7 92.6 M1269.3 61.1 L1120.0 45.4 L970.7 53.3 L821.3 29.6 L672.0 37.5 L522.7 45.4 L373.3 37.5 L224.0 37.5 L74.7 61.1 M1269.3 69.0 L1120.0 69.0 L970.7 76.9 L821.3 61.1 L672.0 69.0 L522.7 61.1 L373.3 53.3 L224.0 61.1 L74.7 61.1 M1269.3 69.0 L1120.0 84.8 L970.7 76.9 L821.3 76.9 L672.0 61.1 L522.7 61.1 L373.3 37.5 L224.0 37.5 L74.7 29.6 M1269.3 61.1 L1120.0 53.3 L970.7 53.3 L821.3 13.9 L672.0 29.6 L522.7 13.9 L373.3 37.5 L224.0 37.5 L74.7 29.6 M1269.3 76.9 L1120.0 92.6 L970.7 92.6 L821.3 100.5 L672.0 92.6 L522.7 76.9 L373.3 84.8 L224.0 100.5 L74.7 132.0 M1269.3 37.5 L1120.0 45.4 L970.7 61.1 L821.3 69.0 L672.0 100.5 L522.7 100.5 L373.3 100.5 L224.0 92.6 L74.7 92.6 M1269.3 61.1 L1120.0 76.9 L970.7 69.0 L821.3 61.1 L672.0 76.9 L522.7 69.0 L373.3 76.9 L224.0 69.0 L74.7 45.4 M1269.3 69.0 L1120.0 61.1 L970.7 61.1 L821.3 84.8 L672.0 92.6 L522.7 76.9 L373.3 76.9 L224.0 100.5 L74.7 92.6 M1269.3 69.0 L1120.0 45.4 L970.7 45.4 L821.3 61.1 L672.0 76.9 L522.7 76.9 L373.3 92.6 L224.0 100.5 L74.7 108.4 M1269.3 53.3 L1120.0 69.0 L970.7 69.0 L821.3 76.9 L672.0 84.8 L522.7 92.6 L373.3 69.0 L224.0 76.9 L74.7 61.1 M1269.3 45.4 L1120.0 53.3 L970.7 53.3 L821.3 84.8 L672.0 92.6 L522.7 116.3 L373.3 108.4 L224.0 108.4 L74.7 100.5 M1269.3 53.3 L1120.0 69.0 L970.7 53.3 L821.3 53.3 L672.0 53.3 L522.7 53.3 L373.3 61.1 L224.0 53.3 L74.7 61.1 M1269.3 61.1 L1120.0 53.3 L970.7 53.3 L821.3 61.1 L672.0 84.8 L522.7 84.8 L373.3 84.8 L224.0 76.9 L74.7 76.9 M1269.3 61.1 L1120.0 61.1 L970.7 61.1 L821.3 61.1 L672.0 76.9 L522.7 76.9 L373.3 92.6 L224.0 84.8 L74.7 100.5" fill="none" stroke="#4F46E5" stroke-opacity=".10" stroke-width="1.2"></path>
+<path d="M1269.3 37.5 C1244.4 37.5 1169.8 38.8 1120.0 37.5 C1070.2 36.2 1020.4 30.9 970.7 29.6 C920.9 28.3 871.1 30.9 821.3 29.6 C771.6 28.3 721.8 23.1 672.0 21.8 C622.2 20.4 572.4 21.8 522.7 21.8 C472.9 21.8 423.1 21.8 373.3 21.8 C323.6 21.8 273.8 21.8 224.0 21.8 C174.2 21.8 99.6 21.8 74.7 21.8 L74.7 92.6 C99.6 92.6 174.2 92.6 224.0 92.6 C273.8 92.6 323.6 92.6 373.3 92.6 C423.1 92.6 472.9 93.9 522.7 92.6 C572.4 91.3 622.2 86.1 672.0 84.8 C721.8 83.4 771.6 84.8 821.3 84.8 C871.1 84.8 920.9 86.1 970.7 84.8 C1020.4 83.4 1070.2 79.4 1120.0 76.9 C1169.8 74.4 1244.4 71.0 1269.3 69.8 Z" fill="url(#fxBand)" stroke="#4F46E5" stroke-opacity=".55" stroke-width="1.5"></path>
+<path d="M1269.3 61.1 C1244.4 59.8 1169.8 54.6 1120.0 53.3 C1070.2 51.9 1020.4 54.6 970.7 53.3 C920.9 51.9 871.1 46.7 821.3 45.4 C771.6 44.1 721.8 45.4 672.0 45.4 C622.2 45.4 572.4 45.4 522.7 45.4 C472.9 45.4 423.1 46.7 373.3 45.4 C323.6 44.1 273.8 38.8 224.0 37.5 C174.2 36.2 99.6 37.5 74.7 37.5" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"></path>
+<path d="M1269.3 45.4 C1244.4 45.4 1169.8 46.7 1120.0 45.4 C1070.2 44.1 1020.4 38.8 970.7 37.5 C920.9 36.2 871.1 37.5 821.3 37.5 C771.6 37.5 721.8 37.5 672.0 37.5 C622.2 37.5 572.4 37.5 522.7 37.5 C472.9 37.5 423.1 37.5 373.3 37.5 C323.6 37.5 273.8 37.5 224.0 37.5 C174.2 37.5 99.6 37.5 74.7 37.5" fill="none" stroke="url(#fxLine)" stroke-width="3.5" stroke-linecap="round"></path>
+</g>
+<path d="M1344.0 53.3 L1194.7 53.3 L1194.7 53.3 L1045.3 53.3 L1045.3 37.5 L896.0 37.5 L896.0 53.3 L746.7 53.3 L746.7 53.3 L597.3 53.3 L597.3 37.5 L448.0 37.5 L448.0 53.3 L298.7 53.3 L298.7 53.3 L149.3 53.3 L149.3 37.5 L-0.0 37.5" fill="none" stroke="#0B1324" stroke-width="2" stroke-dasharray="7 5"></path>
+<text x="6" y="17.8" font-size="11" fill="#7A8599" style="font-family:'Readex Pro',sans-serif" direction="rtl" text-anchor="start">السعة 20</text>
+</svg>
+<div style="display:flex;margin-top:6px">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="9">
+<div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:2px;border-top:2px solid {{c.top}}">
+<span class="num" style="min-width:52px;text-align:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:{{c.bg}};color:{{c.fg}};transition:background 600ms ease">{{c.r}}</span>
+<span style="font-size:12px;color:var(--ink2)">الحاجة <strong class="num" style="color:var(--ink)">{{c.n}}</strong> · الجدول <span class="num">{{c.ro}}</span></span>
+<span style="font-size:12px;font-weight:{{c.fw}}">{{c.lab}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="display:flex;align-items:center;gap:12px;height:36px;font-size:12px;color:var(--mut)">
+<span>محاكاة · كل رقم من محرك تبيان، سيناريو العرض: 14 مريضًا الآن، 4.5 دخول يوميًا، إقامة 3.5 يوم، وموثوقية تنبيهات 80%. احتمال النقص = حصة المستقبلات اللي بتحتاج أكثر مما يغطيه الجدول.</span>
+<div style="margin-inline-start:auto;display:flex;gap:8px;flex:none">
+<button type="button" onClick="{{call}}" disabled="{{callDis}}" style="min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--gradDeep);color:#fff;font:600 13px 'Readex Pro',sans-serif;cursor:pointer;opacity:{{callOp}}">شغّل نداء اللاسلكي</button>
+<button type="button" onClick="{{flip}}" disabled="{{flipDis}}" style="min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 13px 'Readex Pro',sans-serif;cursor:pointer;opacity:{{flipOp}}">{{flipLabel}}</button>
+<button type="button" onClick="{{reset}}" style="min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:500 13px 'Readex Pro',sans-serif;cursor:pointer">من البداية</button>
+</div>
+</footer>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.timers = [];
+    this.state = { called: false, sending: false, view: 'after' };
+  }
+  componentWillUnmount() { this.clear(); }
+  clear() { for (var i = 0; i < this.timers.length; i++) clearTimeout(this.timers[i]); this.timers = []; }
+  renderVals() {
+    var self = this, st = this.state;
+    var A = st.called && st.view === 'after';
+
+    // Tonight, beds needed across the 2,000 futures (engine output, demo scenario), beds 7 to 25.
+    var B0 = [2, 6, 16, 37, 110, 208, 337, 396, 386, 261, 141, 60, 28, 8, 2, 2, 0, 0, 0];
+    var B1 = [2, 2, 2, 15, 50, 100, 179, 292, 389, 346, 262, 180, 114, 37, 18, 8, 3, 0, 1];
+    var bars = [];
+    for (var i = 0; i < 19; i++) {
+      var bin = 7 + i, cur = A ? B1[i] : B0[i];
+      bars.push({
+        n: String(bin),
+        h: cur ? Math.max(0.9, cur / 400 * 100).toFixed(2) : '0',
+        g: B0[i] ? Math.max(0.9, B0[i] / 400 * 100).toFixed(2) : '0',
+        go: A ? 1 : 0,
+        bg: bin > 16 ? 'linear-gradient(0deg,#EA580C,#F59E0B)' : 'linear-gradient(0deg,#0E8F8F,#4F46E5)',
+        d: i * 22
+      });
+    }
+
+    // 72 hours: P10, P50, P80, P90 per shift, before and after the call; staffed beds; shortage odds (engine output).
+    var R0 = [4.3, 12.1, 4.7, 22.2, 25.8, 12.0, 28.9, 30.4, 14.3];
+    var R1 = [26.6, 31.1, 11.7, 35.6, 36.6, 18.4, 38.3, 37.6, 19.9];
+    var N0 = [8, 8, 8, 9, 9, 9, 9, 9, 9], N1 = [9, 9, 9, 9, 9, 9, 9, 9, 9];
+    var RO = [8, 8, 9, 8, 8, 9, 8, 8, 9], SB = [16, 16, 18, 16, 16, 18, 16, 16, 18];
+    var LAB = ['الخميس 15:00', 'الليلة 23:00', 'الجمعة 07:00', 'الجمعة 15:00', 'الجمعة 23:00', 'السبت 07:00', 'السبت 15:00', 'السبت 23:00', 'الأحد 07:00'];
+    var cols = [];
+    for (var c = 0; c < 9; c++) {
+      var r = A ? R1[c] : R0[c], need = A ? N1[c] : N0[c], short = need > RO[c];
+      var bg, fg;
+      if (r >= 30) { bg = 'linear-gradient(90deg,#F59E0B,#EA580C)'; fg = '#1F1300'; }
+      else if (r >= 20) { bg = '#FDE3B8'; fg = '#7C2D12'; }
+      else if (r >= 10) { bg = '#FEF1DC'; fg = '#7C2D12'; }
+      else { bg = '#EEF1F6'; fg = '#334155'; }
+      cols.push({ r: Math.round(r) + '%', n: need, ro: RO[c], lab: LAB[c], bg: bg, fg: fg, fw: c === 1 ? 700 : 400, top: short ? '#F59E0B' : 'transparent' });
+    }
+
+    var sending = st.sending, called = st.called;
+    return {
+      sIdle: !sending && !called, sSending: sending, sCalled: called && !sending,
+      stripBg: called ? 'linear-gradient(90deg,rgba(14,143,143,.10),rgba(79,70,229,.10))' : '#FFFFFF',
+      stripBd: called ? 'rgba(79,70,229,.25)' : 'var(--line)',
+      bigPct: A ? '31%' : '12%',
+      bigGrad: A ? 'linear-gradient(180deg,#9A3412,#7C2D12)' : 'linear-gradient(180deg,#0A5C5C,#3730A3)',
+      meterW: A ? 31.1 : 12.1,
+      meterBg: A ? 'linear-gradient(270deg,#F59E0B,#EA580C)' : 'linear-gradient(270deg,#0E8F8F,#4F46E5)',
+      nights: A ? '623' : '241',
+      need: A ? 9 : 8,
+      pillText: A ? 'ينقص ممرض واحد' : 'العدد يكفي',
+      pillBg: A ? 'linear-gradient(90deg,#F59E0B,#EA580C)' : '#DCFCE7',
+      pillFg: A ? '#1F1300' : '#14532D',
+      decBg: A ? 'linear-gradient(90deg,rgba(14,143,143,.10),rgba(79,70,229,.12))' : '#F6F7FB',
+      decText: A ? 'ممرض تاسع ينزّل الاحتمال من 31% إلى 9%.' : 'الجدول الحالي بيغطي 88% من الليالي المحتملة. مع ممرض تاسع: 98%.',
+      decBtnOp: A ? 1 : 0.45,
+      bars: bars,
+      line16: (10 / 19 * 100).toFixed(3), line18: (12 / 19 * 100).toFixed(3),
+      tailText: A ? '623 ليلة لا يكفي فيها 8 ممرضين' : '241 ليلة لا يكفي فيها 8 ممرضين',
+      bOp: A ? 0 : 1, aOp: A ? 1 : 0,
+      cols: cols,
+      callDis: sending || called, callOp: sending || called ? 0.45 : 1,
+      flipDis: !called, flipOp: called ? 1 : 0.45,
+      flipLabel: st.view === 'after' ? 'اعرض قبل النداء' : 'اعرض بعد النداء',
+      call: function () {
+        if (self.state.sending || self.state.called) return;
+        self.clear();
+        self.setState({ sending: true });
+        self.timers.push(setTimeout(function () { self.setState({ sending: false, called: true, view: 'after' }); }, 2200));
+      },
+      flip: function () { if (self.state.called) self.setState({ view: self.state.view === 'after' ? 'before' : 'after' }); },
+      reset: function () { self.clear(); self.setState({ called: false, sending: false, view: 'after' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

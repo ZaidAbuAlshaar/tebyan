@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tebyan-review",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "require('./src/server/main.js').start({ httpPort: 18080, mllpPort: 12575, dataDir: require('path').join(require('os').tmpdir(), 'tebyan-review') })"],
+      "port": 18080
+    }
+  ]
+}

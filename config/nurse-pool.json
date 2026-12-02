@@ -1,0 +1,25 @@
+{
+  "about": "Fix plan §5: a fictional nurse pool for the assignment step. IDs and qualifications only, never names. A nurse is eligible for the ICU when the qualification says so.",
+  "quals": {
+    "icu": { "label_ar": "تمريض عناية حثيثة", "label_en": "ICU nursing", "eligible": true },
+    "general": { "label_ar": "تمريض عام", "label_en": "General nursing", "eligible": false }
+  },
+  "pools": {
+    "pool": { "label_ar": "مجمع التمريض", "label_en": "Nursing pool" },
+    "reserve": { "label_ar": "احتياط العناية", "label_en": "ICU reserve" },
+    "overtime": { "label_ar": "قائمة العمل الإضافي", "label_en": "Overtime list" },
+    "ward": { "label_ar": "الأقسام الداخلية", "label_en": "Inpatient wards" }
+  },
+  "nurses": [
+    { "id": "N-014", "qual": "icu", "pool": "pool" },
+    { "id": "N-021", "qual": "icu", "pool": "pool" },
+    { "id": "N-027", "qual": "icu", "pool": "reserve" },
+    { "id": "N-033", "qual": "icu", "pool": "pool" },
+    { "id": "N-038", "qual": "icu", "pool": "reserve" },
+    { "id": "N-042", "qual": "icu", "pool": "overtime" },
+    { "id": "N-047", "qual": "general", "pool": "ward" },
+    { "id": "N-052", "qual": "icu", "pool": "overtime" },
+    { "id": "N-058", "qual": "general", "pool": "pool" },
+    { "id": "N-063", "qual": "icu", "pool": "pool" }
+  ]
+}

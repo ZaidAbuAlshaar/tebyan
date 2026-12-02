@@ -1,0 +1,20 @@
+{
+  "capacity": { "value": 20, "label_ar": "أسرّة العناية", "source_ar": "عناية محاكاة بـ 20 سريرًا، كما في الديك", "kind": "given", "range": [1,200] },
+  "ratio": { "value": 2, "label_ar": "مرضى لكل ممرض في العناية", "source_ar": "المجلس التمريضي الأردني 2008، كما في الديك", "kind": "given", "range": [1,6] },
+  "rosterDay": { "value": 9, "label_ar": "ممرضون على جدول 07:00", "source_ar": "جدول مثال (9 / 8 / 8). في التجربة: جدول الوحدة", "kind": "example", "range": [0,100] },
+  "rosterEve": { "value": 8, "label_ar": "ممرضون على جدول 15:00", "source_ar": "جدول مثال", "kind": "example", "range": [0,100] },
+  "rosterNight": { "value": 8, "label_ar": "ممرضون على جدول 23:00", "source_ar": "جدول مثال", "kind": "example", "range": [0,100] },
+  "census": { "value": 14, "label_ar": "مرضى العناية الآن", "source_ar": "افتراض سيناريو العرض. في التجربة يأتي من خط حكيم", "kind": "assumption", "range": [0,200] },
+  "admitsPerDay": { "value": 4.5, "label_ar": "دخولات عادية للعناية باليوم", "source_ar": "افتراض", "kind": "assumption", "range": [0,100] },
+  "meanLosDays": { "value": 3.5, "label_ar": "متوسط البقاء في العناية (يوم)", "source_ar": "افتراض", "kind": "assumption", "range": [0.2,60] },
+  "priorA": { "value": 8, "label_ar": "بداية تقدير الوصول: وصلوا", "source_ar": "افتراضنا من الديك: Beta(8,2) = 80%", "kind": "team", "range": [0.1,1000] },
+  "priorB": { "value": 2, "label_ar": "بداية تقدير الوصول: لم يصلوا", "source_ar": "افتراضنا من الديك", "kind": "team", "range": [0.1,1000] },
+  "qRed": { "value": 0.6, "label_ar": "احتمال دخول العناية · أحمر", "source_ar": "افتراض", "kind": "assumption", "range": [0,1] },
+  "qYellow": { "value": 0.2, "label_ar": "احتمال دخول العناية · أصفر", "source_ar": "افتراض", "kind": "assumption", "range": [0,1] },
+  "qGreen": { "value": 0.02, "label_ar": "احتمال دخول العناية · أخضر", "source_ar": "افتراض", "kind": "assumption", "range": [0,1] },
+  "edDelayMinH": { "value": 1, "label_ar": "من الطوارئ إلى العناية: أقل مدة (ساعة)", "source_ar": "افتراض", "kind": "assumption", "range": [0,48] },
+  "edDelayMaxH": { "value": 3, "label_ar": "من الطوارئ إلى العناية: أطول مدة (ساعة)", "source_ar": "افتراض", "kind": "assumption", "range": [0,48] },
+  "level": { "value": 0.8, "label_ar": "مستوى التخطيط", "source_ar": "P80 افتراضيًا، والمستشفى يختار", "kind": "choice", "range": [0.5,0.99] },
+  "futures": { "value": 2000, "label_ar": "عدد المستقبلات لكل تحديث", "source_ar": "2,000 كما في الديك", "kind": "choice", "range": [200,20000] },
+  "seed": { "value": 20261126, "label_ar": "البذرة العشوائية", "source_ar": "رقم ثابت حتى تعطي المدخلات نفسها النتيجة نفسها", "kind": "choice", "range": [0,4294967295] }
+}

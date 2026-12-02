@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# backups / build output
+backups/
+dist/
+.build/
+cloudflare/.wrangler/
+.wrangler/
+film/out/
+
+# film: graded clips + takes (rebuilt by film/scripts/intro.py and canvas.py)
+film/public/video/
+film/public/takes/
+film/takes/
+
+# film: unused candidate alternates (picked ones are copied into film/public)
+film/assets/music-candidates/
+film/assets/music-candidates-v2/
+film/assets/music-previews-v2/
+film/assets/vo-candidates/
+
+# logs, secrets, local config
+*.log
+.env
+.env.*
+**/config.local.js
+.claude/settings.local.json
+ACCOUNTS.txt
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,46 @@
+{
+  "page.myrequests.name": [
+    "طلباتي",
+    "My requests"
+  ],
+  "page.myrequests.purpose": [
+    "طلبات الممرضين التي أرسلتها: خطواتها، وإلغاؤها قبل التأكيد، وتسجيل مباشرة المناوبة.",
+    "The nurse requests you sent: their steps, cancelling before confirmation, and recording the start of the shift."
+  ],
+  "page.capacity.name": [
+    "السعة والإشغال",
+    "Capacity and occupancy"
+  ],
+  "page.capacity.purpose": [
+    "الإشغال الآن: الدخول والخروج والنقل، والمغادرات المخطط لها، والسعة والأسرّة المغطاة بالتمريض.",
+    "Occupancy now: admissions, discharges and transfers out, planned departures, capacity and staffed beds."
+  ],
+  "act.ems-sent": [
+    "تحديث النداء أو إلغاؤه",
+    "update or cancel a call"
+  ],
+  "act.requests:assign": [
+    "تخصيص ممرض للطلب",
+    "assign a nurse to a request"
+  ],
+  "act.requests:confirm": [
+    "تأكيد التكليف",
+    "confirm an assignment"
+  ],
+  "act.requests:start": [
+    "تسجيل مباشرة المناوبة",
+    "record the start of the shift"
+  ],
+  "act.requests:cancel": [
+    "إلغاء الطلب",
+    "cancel a request"
+  ],
+  "act.transfers": [
+    "تحديث مرحلة النقل",
+    "move a transfer to its next stage"
+  ],
+  "act.audit": [
+    "قراءة سجل التدقيق",
+    "read the audit log"
+  ]
+}

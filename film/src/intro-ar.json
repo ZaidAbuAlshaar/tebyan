@@ -1,0 +1,472 @@
+{
+ "lang": "ar",
+ "fps": 30,
+ "total": 1024,
+ "radio": {
+  "file": "audio/intro-radio-ar.wav",
+  "from": 30,
+  "dur": 204
+ },
+ "label": "مشهد تمثيلي",
+ "cold": {
+  "station": {
+   "at": 73,
+   "text": "إسعاف الدفاع المدني",
+   "sub": "مستشفى أ · العناية المركزة"
+  },
+  "fire": {
+   "at": 124,
+   "text": "حريق"
+  },
+  "hurt": {
+   "at": 154,
+   "text": "مصابين"
+  },
+  "onway": {
+   "at": 176,
+   "text": "بالطريق"
+  },
+  "over": 227,
+  "label": "مشهد تمثيلي · فيديو مولّد بالذكاء الاصطناعي",
+  "footage": [
+   {
+    "file": "video/intro-a.mp4",
+    "from": 0,
+    "to": 103,
+    "start": 0,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "file": "video/intro-b.mp4",
+    "from": 103,
+    "to": 169,
+    "start": 102,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "file": "video/intro-c.mp4",
+    "from": 169,
+    "to": 234,
+    "start": 72,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "centre": [
+     0.3,
+     0.4
+    ]
+   }
+  ]
+ },
+ "monitor": {
+  "station": {
+   "text": "العناية المركزة",
+   "sub": "2:40 ص"
+  },
+  "beats": [
+   234,
+   250,
+   267
+  ],
+  "trace": [
+   168,
+   200,
+   233,
+   249,
+   266
+  ],
+  "dub": 0.2727,
+  "alarm": 283,
+  "pulses": [
+   283,
+   299,
+   316,
+   332,
+   349
+  ],
+  "bed": {
+   "at": 283,
+   "text": "سرير 4"
+  },
+  "nurse": {
+   "at": 316,
+   "text": "والممرضة… عند سرير 9."
+  },
+  "label": "مشهد تمثيلي · فيديو مولّد بالذكاء الاصطناعي",
+  "footage": [
+   {
+    "file": "video/intro-d.mp4",
+    "from": 234,
+    "to": 283,
+    "start": 0,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "file": "video/intro-d.mp4",
+    "from": 283,
+    "to": 316,
+    "start": 6,
+    "zoom": [
+     1.55,
+     1.6
+    ],
+    "centre": [
+     0.07,
+     0.83
+    ]
+   },
+   {
+    "file": "video/intro-d.mp4",
+    "from": 316,
+    "to": 365,
+    "start": 246,
+    "zoom": [
+     1.2,
+     1.26
+    ],
+    "centre": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "chat": {
+  "group": "تمريض العناية",
+  "sender": "مشرفة الشفت",
+  "placeholder": "اكتب رسالة…",
+  "typing": [
+   414,
+   447
+  ],
+  "msg1": {
+   "at": 381,
+   "text": "في حدا بيقدر ييجي هسّا؟",
+   "time": "2:43 ص"
+  },
+  "msg2": {
+   "at": 463,
+   "text": "حدا؟",
+   "time": "2:51 ص"
+  }
+ },
+ "q": {
+  "l1": [
+   {
+    "at": 519,
+    "text": "كل ليلة،",
+    "role": "small"
+   },
+   {
+    "at": 545,
+    "text": "العناية المركزة",
+    "role": "big"
+   },
+   {
+    "at": 578,
+    "text": "بتسأل نفس السؤال:",
+    "role": "small"
+   }
+  ],
+  "l2": [
+   {
+    "at": 637,
+    "text": "الممرضين اللي على الجدول…",
+    "role": "mid"
+   },
+   {
+    "at": 692,
+    "text": "بيكفّوا؟",
+    "role": "huge"
+   }
+  ],
+  "nobody": {
+   "at": 758,
+   "text": "وما حدا بيعرف… لحد ما يوصلوا."
+  },
+  "breath": [
+   774,
+   790
+  ]
+ },
+ "voice": [
+  {
+   "n": "01",
+   "file": "assets/vo2/ar/01.wav",
+   "from": 519,
+   "dur": 105,
+   "speech": [
+    519,
+    621
+   ]
+  },
+  {
+   "n": "02",
+   "file": "assets/vo2/ar/02.wav",
+   "from": 636,
+   "dur": 73,
+   "speech": [
+    637,
+    706
+   ]
+  }
+ ],
+ "music": {
+  "file": "audio/intro-music-ar.wav",
+  "from": 0,
+  "startFrom": 0,
+  "entry": 496,
+  "drop": 816,
+  "stop": 954,
+  "downbeats": [
+   496,
+   561,
+   627,
+   692,
+   758,
+   823,
+   889,
+   954
+  ],
+  "bpm": 110.0
+ },
+ "shots": {
+  "cold": [
+   0,
+   234
+  ],
+  "monitor": [
+   234,
+   365
+  ],
+  "chat": [
+   365,
+   496
+  ],
+  "question": [
+   496,
+   816
+  ],
+  "end": [
+   816,
+   1024
+  ]
+ },
+ "handoff": [
+  {
+   "at": 816,
+   "text": "خلّينا نحكيلكم…"
+  },
+  {
+   "at": 889,
+   "text": "عشان تعرفوا أكثر عن مشروعنا."
+  }
+ ],
+ "end": {
+  "note": "مشهد تمثيلي · الفيديو والأصوات مولّدة بالذكاء الاصطناعي (Gemini) · موسيقى: ⁨Epic Trailer · The_Mountain · Pixabay⁩"
+ },
+ "sfx": [
+  [
+   0,
+   "intro-fx/world-ar.wav",
+   1.0,
+   234
+  ],
+  [
+   124,
+   "intro-fx/boom.wav",
+   0.3,
+   60
+  ],
+  [
+   154,
+   "intro-fx/hit.wav",
+   0.15,
+   79
+  ],
+  [
+   169,
+   "intro-fx/heart.wav",
+   0.17,
+   29
+  ],
+  [
+   201,
+   "intro-fx/heart.wav",
+   0.3,
+   29
+  ],
+  [
+   233,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   234,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   234,
+   "intro-fx/room-monitor.wav",
+   1,
+   131
+  ],
+  [
+   249,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   250,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   266,
+   "intro-fx/ecg-beep.wav",
+   0.7,
+   16
+  ],
+  [
+   267,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   283,
+   "intro-fx/alarm.wav",
+   1,
+   82
+  ],
+  [
+   283,
+   "intro-fx/hit.wav",
+   0.3,
+   79
+  ],
+  [
+   365,
+   "intro-fx/clock.wav",
+   1,
+   131
+  ],
+  [
+   365,
+   "intro-fx/room-night.wav",
+   1,
+   131
+  ],
+  [
+   381,
+   "intro-fx/buzz-a.wav",
+   0.7,
+   31
+  ],
+  [
+   381,
+   "intro-fx/pop.wav",
+   0.28,
+   5
+  ],
+  [
+   414,
+   "intro-fx/tick.wav",
+   0.16,
+   4
+  ],
+  [
+   463,
+   "intro-fx/buzz-b.wav",
+   0.7,
+   20
+  ],
+  [
+   463,
+   "intro-fx/pop.wav",
+   0.3,
+   5
+  ],
+  [
+   471,
+   "intro-fx/swell.wav",
+   0.6,
+   57
+  ],
+  [
+   692,
+   "intro-fx/hit.wav",
+   0.4,
+   79
+  ],
+  [
+   774,
+   "intro-fx/heart.wav",
+   0.45,
+   29
+  ],
+  [
+   790,
+   "intro-fx/heart.wav",
+   0.55,
+   29
+  ],
+  [
+   816,
+   "intro-fx/boom.wav",
+   0.5,
+   60
+  ],
+  [
+   816,
+   "intro-fx/hit.wav",
+   0.45,
+   79
+  ],
+  [
+   816,
+   "intro-fx/sub.wav",
+   0.45,
+   73
+  ],
+  [
+   954,
+   "intro-fx/boom-stop.wav",
+   0.45,
+   40
+  ],
+  [
+   954,
+   "intro-fx/hit-stop.wav",
+   0.3,
+   40
+  ]
+ ]
+}

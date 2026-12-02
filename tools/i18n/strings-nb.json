@@ -1,0 +1,1027 @@
+{
+  "page.risk.purpose": [
+    "احتمال النقص في كل مناوبة قادمة، الأعلى خطرًا أولًا، مع الطلبات التي تنتظر خطوة والتنبيهات.",
+    "The odds of a shortfall on every coming shift, riskiest first, with the requests waiting for a step and the alerts."
+  ],
+  "page.requests.name": [
+    "الطلبات",
+    "Requests"
+  ],
+  "page.requests.purpose": [
+    "طلبات الممرضين الإضافيين بخطواتها: موافقة، تخصيص ممرض مؤهل، تأكيد التكليف، مباشرة المناوبة.",
+    "Extra-nurse requests with their steps: approval, a qualified nurse, confirmation, the start of the shift."
+  ],
+  "page.transfers.purpose": [
+    "النقلات بمراحلها من الاقتراح حتى الوصول؛ الإشغال يتغيّر عند المغادرة فقط.",
+    "Transfers by stage, from the suggestion to arrival; the census changes only at departure."
+  ],
+  "page.myrequests.name": [
+    "طلباتي",
+    "My requests"
+  ],
+  "page.myrequests.purpose": [
+    "طلبات الممرضين التي أرسلتها، بخطواتها: تلغي قبل التأكيد، وتسجّل مباشرة المناوبة بعده.",
+    "The nurse requests you sent, with their steps: cancel before confirmation, record the start of the shift after it."
+  ],
+  "page.capacity.name": [
+    "السعة والإشغال",
+    "Capacity and census"
+  ],
+  "page.capacity.purpose": [
+    "المرضى الآن، الداخلون والخارجون والمنقولون، والخروج المخطط، أمام السعة والأسرّة التي لها ممرض.",
+    "Patients now, in, out and transferred, the planned outs, against capacity and staffed beds."
+  ],
+  "nb.shift": [
+    "{weekday} {date} · {time}",
+    "{weekday} {date} · {time}"
+  ],
+  "nb.shift.tonight": [
+    "الليلة · {weekday} {date} · {time}",
+    "Tonight · {weekday} {date} · {time}"
+  ],
+  "nb.shift.short": [
+    "{weekday} {date} · {time}",
+    "{weekday} {date} · {time}"
+  ],
+  "nb.started": [
+    "بدأت",
+    "started"
+  ],
+  "nb.in": [
+    "بعد {t} ساعة",
+    "in {t} h"
+  ],
+  "nb.issued": [
+    "صدر التوقع {t} · {s}",
+    "Forecast issued {t} · {s}"
+  ],
+  "nb.issued.scen": [
+    "وقت السيناريو: {s}",
+    "Scenario time: {s}"
+  ],
+  "nb.cond": [
+    "مشروط بالتنفيذ",
+    "conditional on execution"
+  ],
+  "nb.sim": [
+    "محاكاة",
+    "simulated"
+  ],
+  "nb.step.pending": [
+    "طلب",
+    "Request"
+  ],
+  "nb.step.approved": [
+    "موافقة",
+    "Approval"
+  ],
+  "nb.step.assigned": [
+    "تخصيص ممرض مؤهل",
+    "Qualified nurse assigned"
+  ],
+  "nb.step.confirmed": [
+    "تأكيد التكليف",
+    "Assignment confirmed"
+  ],
+  "nb.step.on_shift": [
+    "مباشرة المناوبة",
+    "Shift started"
+  ],
+  "nb.req.st.pending": [
+    "بانتظار الموافقة",
+    "Waiting for approval"
+  ],
+  "nb.req.st.approved": [
+    "موافق عليه · بانتظار ممرض",
+    "Approved · waiting for a nurse"
+  ],
+  "nb.req.st.assigned": [
+    "خُصّص ممرض · بانتظار التأكيد",
+    "Nurse assigned · waiting for confirmation"
+  ],
+  "nb.req.st.confirmed": [
+    "التكليف مؤكد",
+    "Assignment confirmed"
+  ],
+  "nb.req.st.on_shift": [
+    "باشر المناوبة",
+    "On shift"
+  ],
+  "nb.req.st.declined": [
+    "مرفوض",
+    "Declined"
+  ],
+  "nb.req.st.cancelled": [
+    "ملغى",
+    "Cancelled"
+  ],
+  "nb.req.h.pending": [
+    "طُلب",
+    "Requested"
+  ],
+  "nb.req.h.approved": [
+    "وافقت إدارة التمريض",
+    "Approved"
+  ],
+  "nb.req.h.assigned": [
+    "خُصّص ممرض",
+    "Nurse assigned"
+  ],
+  "nb.req.h.confirmed": [
+    "تأكّد التكليف",
+    "Assignment confirmed"
+  ],
+  "nb.req.h.on_shift": [
+    "باشر المناوبة",
+    "Started the shift"
+  ],
+  "nb.req.h.declined": [
+    "رُفض",
+    "Declined"
+  ],
+  "nb.req.h.cancelled": [
+    "أُلغي",
+    "Cancelled"
+  ],
+  "nb.next": [
+    "الخطوة التالية: {step} · {role}",
+    "Next: {step} · {role}"
+  ],
+  "nb.eff.pending": [
+    "يخفض خطر النقص من {*now} إلى {*plus}",
+    "Lowers the shortfall risk from {*now} to {*plus}"
+  ],
+  "nb.eff.now": [
+    "الخطر الآن {*now}",
+    "Risk now {*now}"
+  ],
+  "nb.eff.planned": [
+    "الخطر المؤكد {*now} · {*planned} إذا تأكّد التكليف (مخطط)",
+    "Confirmed risk {*now} · {*planned} if the assignment is confirmed (planned)"
+  ],
+  "nb.eff.confirmed": [
+    "الخطر الآن {*now} · المؤكد على الجدول: {roster}",
+    "Risk now {*now} · {roster} confirmed on the roster"
+  ],
+  "nb.act.approve": [
+    "موافقة",
+    "Approve"
+  ],
+  "nb.act.decline": [
+    "رفض",
+    "Decline"
+  ],
+  "nb.act.assign": [
+    "خصّص الممرض",
+    "Assign the nurse"
+  ],
+  "nb.act.confirm": [
+    "أكّد التكليف",
+    "Confirm the assignment"
+  ],
+  "nb.act.start": [
+    "مباشرة المناوبة",
+    "Start the shift"
+  ],
+  "nb.act.cancel": [
+    "ألغِ الطلب",
+    "Cancel the request"
+  ],
+  "nb.why.noNurse": [
+    "لا ممرض مؤهل متاح لهذه المناوبة",
+    "No qualified nurse is free for this shift"
+  ],
+  "nb.why.onShift": [
+    "مكلّف بهذه المناوبة",
+    "Already on this shift"
+  ],
+  "nb.pick": [
+    "اختر ممرضًا مؤهلًا للطلب {id}",
+    "Choose a qualified nurse for {id}"
+  ],
+  "nb.assign.title": [
+    "تخصيص ممرض · {id}",
+    "Assign a nurse · {id}"
+  ],
+  "nb.req.from": [
+    "من {who} · {unit}",
+    "From {who} · {unit}"
+  ],
+  "nb.req.starts": [
+    "تبدأ",
+    "starts"
+  ],
+  "nb.req.reason": [
+    "السبب: {r}",
+    "Reason: {r}"
+  ],
+  "nb.req.nurse": [
+    "الممرض:",
+    "Nurse:"
+  ],
+  "nb.al.sev.warning": [
+    "تنبيه",
+    "Warning"
+  ],
+  "nb.al.sev.critical": [
+    "عاجل",
+    "Urgent"
+  ],
+  "nb.al.st.new": [
+    "جديد",
+    "New"
+  ],
+  "nb.al.st.ongoing": [
+    "مستمر",
+    "Ongoing"
+  ],
+  "nb.al.st.rising": [
+    "تصاعد",
+    "Rising"
+  ],
+  "nb.al.st.falling": [
+    "انخفض",
+    "Falling"
+  ],
+  "nb.al.st.closed": [
+    "أُغلق",
+    "Closed"
+  ],
+  "nb.al.now": [
+    "الآن",
+    "now"
+  ],
+  "nb.al.below": [
+    "تحت العتبة",
+    "below the threshold"
+  ],
+  "nb.al.closedAt": [
+    "أُغلق {t}",
+    "Closed {t}"
+  ],
+  "nb.al.since": [
+    "منذ {t}",
+    "Since {t}"
+  ],
+  "nb.al.acked": [
+    "اطّلعت {role} · {t}",
+    "Seen by {role} · {t}"
+  ],
+  "nb.al.cause": [
+    "السبب: {c}",
+    "Cause: {c}"
+  ],
+  "nb.al.policy": [
+    "السياسة: تنبيه حين يبلغ احتمال النقص {warn}، وعاجل من {urgent}، لكل المناوبات خلال {h} ساعة. يُعاد التقييم بعد كل إدخال، ويُغلق التنبيه حين يعود الاحتمال تحت العتبة.",
+    "Policy: a warning when the shortfall odds reach {warn}, urgent from {urgent}, for every shift within {h} hours. Re-evaluated after every input; an alert closes when the odds fall back under the threshold."
+  ],
+  "nb.al.sub": [
+    "حالة كل تنبيه، والخطر عند إطلاقه والآن. المغلقة في الأسفل.",
+    "Each alert's status, with its risk at trigger and now. Closed ones at the bottom."
+  ],
+  "nb.al.none": [
+    "لا تنبيهات: لا مناوبة خلال 72 ساعة بلغت العتبة.",
+    "No alerts: no shift within 72 hours reached the threshold."
+  ],
+  "nb.al.h.state": [
+    "الحالة",
+    "Status"
+  ],
+  "nb.al.h.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "nb.al.h.trigger": [
+    "عند الإطلاق",
+    "At trigger"
+  ],
+  "nb.al.h.now": [
+    "الآن",
+    "Now"
+  ],
+  "nb.al.h.hist": [
+    "السجل",
+    "History"
+  ],
+  "nb.al.h.owner": [
+    "المسؤول",
+    "Owner"
+  ],
+  "nb.al.h.act": [
+    "الإجراء",
+    "Action"
+  ],
+  "nb.risk.title": [
+    "المناوبات التسع، الأعلى خطرًا أولًا",
+    "The nine shifts, riskiest first"
+  ],
+  "nb.risk.sub": [
+    "الخطر: احتمال ألّا يكفي الممرضون المؤكدون على الجدول، من {n} مستقبل محتمل. الحاجة بمستوى التخطيط.",
+    "Risk: the odds that the confirmed nurses on the roster are not enough, out of {n} possible futures. Need at the planning level."
+  ],
+  "nb.risk.h.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "nb.risk.h.p": [
+    "احتمال النقص",
+    "Shortfall odds"
+  ],
+  "nb.risk.h.need": [
+    "الحاجة · المؤكد",
+    "Need · confirmed"
+  ],
+  "nb.risk.h.start": [
+    "تبدأ",
+    "Starts"
+  ],
+  "nb.risk.h.open": [
+    "مفتوح",
+    "Open"
+  ],
+  "nb.risk.need": [
+    "{need} · {roster}",
+    "{need} · {roster}"
+  ],
+  "nb.risk.planned": [
+    "مخطط: {roster} · {pct}",
+    "Planned: {roster} · {pct}"
+  ],
+  "nb.open.title": [
+    "طلبات تنتظر خطوة",
+    "Requests waiting for a step"
+  ],
+  "nb.open.sub": [
+    "موافقة ← تخصيص ممرض مؤهل ← تأكيد التكليف. الموافقة ترفع التغطية المخططة فقط، والتأكيد يرفع المؤكدة.",
+    "Approve → assign a qualified nurse → confirm. Approval raises planned coverage only; confirmation raises confirmed coverage."
+  ],
+  "nb.open.all": [
+    "كل الطلبات",
+    "All requests"
+  ],
+  "nb.open.none": [
+    "لا طلبات مفتوحة. يطلب مشرف/ة التمريض ممرضًا من صفحة الليلة.",
+    "No open requests. The ICU charge nurse asks from the Tonight page."
+  ],
+  "nb.rq.title": [
+    "كل الطلبات",
+    "All requests"
+  ],
+  "nb.rq.sub": [
+    "الأحدث أولًا. كل خطوة بوقتها ومن قام بها.",
+    "Newest first. Each step with its time and who took it."
+  ],
+  "nb.rq.h.id": [
+    "الرقم",
+    "ID"
+  ],
+  "nb.rq.h.who": [
+    "الطالب · الوحدة",
+    "Requester · unit"
+  ],
+  "nb.rq.h.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "nb.rq.h.count": [
+    "العدد",
+    "Count"
+  ],
+  "nb.rq.h.reason": [
+    "السبب",
+    "Reason"
+  ],
+  "nb.rq.h.owner": [
+    "المسؤول",
+    "Owner"
+  ],
+  "nb.rq.h.time": [
+    "الوقت",
+    "Time"
+  ],
+  "nb.rq.h.status": [
+    "الحالة والسجل",
+    "Status and history"
+  ],
+  "nb.rq.h.act": [
+    "الإجراء",
+    "Action"
+  ],
+  "nb.mine.title": [
+    "طلبات هذه العناية",
+    "This unit's requests"
+  ],
+  "nb.mine.sub": [
+    "كل طلب بخطواته. تلغي الطلب قبل تأكيد التكليف، وتسجّل مباشرة المناوبة بعد التأكيد.",
+    "Each request with its steps. Cancel before the assignment is confirmed; record the start of the shift once it is."
+  ],
+  "nb.mine.none": [
+    "لا طلبات بعد. اطلب ممرضًا من صفحة الليلة.",
+    "No requests yet. Ask for a nurse from the Tonight page."
+  ],
+  "nb.net.sub": [
+    "أسرّة لها ممرض متوقعة الفراغ: الآن (معروف)، ثم بعد 24 و48 و72 ساعة (P50، والمدى P10–P80 تحته). رتّب بالضغط على عنوان العمود.",
+    "Free staffed beds: now (known), then in 24, 48 and 72 hours (P50, with the P10–P80 range under it). Sort by pressing a column heading."
+  ],
+  "nb.net.def.nofree": [
+    "احتمال ما في سرير (الشبكة): حصة المستقبلات التي يكون فيها كل سرير له ممرض مشغولًا عند بداية المناوبة، فلا مكان لمريض جديد.",
+    "Chance of no bed (network): the share of futures in which every staffed bed is taken at the start of the shift, so there is no room for a new patient."
+  ],
+  "nb.net.def.short": [
+    "احتمال نقص التمريض (العناية): حصة المستقبلات التي يحتاج فيها المرضى أسرّة أكثر مما يغطيه الممرضون على الجدول. الأول يعدّ الامتلاء التام أيضًا، فهو أعلى أو مساوٍ له دائمًا.",
+    "Chance of a nursing shortfall (ICU): the share of futures in which the patients need more beds than the nurses on the roster cover. The first also counts an exactly full unit, so it is always higher or equal."
+  ],
+  "nb.net.def.range": [
+    "المدى هنا P10–P80 لأن P80 مستوى التخطيط: طرفه الأدنى هو ما يبقى فارغًا إذا جاءت الحاجة بمستوى الخطة. صفحة الـ 72 ساعة في العناية تعرض P10–P90 (8 من كل 10 ليالٍ محتملة) لأنها تصف الحاجة نفسها.",
+    "The range here is P10–P80 because P80 is the planning level: its low end is what stays free if the need comes in at the plan. The ICU's 72-hour page shows P10–P90 (8 in 10 likely nights) because it describes the need itself."
+  ],
+  "nb.net.h.hosp": [
+    "المستشفى",
+    "Hospital"
+  ],
+  "nb.net.h.now": [
+    "فارغ الآن",
+    "Free now"
+  ],
+  "nb.net.h.nofree": [
+    "لا سرير بعد 24 ساعة",
+    "No bed in 24 h"
+  ],
+  "nb.net.h.travel": [
+    "المسافة",
+    "Travel"
+  ],
+  "nb.net.h.census": [
+    "المرضى · السعة",
+    "Patients · capacity"
+  ],
+  "nb.net.id": [
+    "مستشفى وهمي {id}",
+    "Fictional hospital {id}"
+  ],
+  "nb.net.ofStaffed": [
+    "من {n} لها ممرض",
+    "of {n} staffed"
+  ],
+  "nb.net.census": [
+    "{n} / {cap}",
+    "{n} / {cap}"
+  ],
+  "nb.net.range": [
+    "{lo} إلى {hi}",
+    "{lo} to {hi}"
+  ],
+  "nb.net.charts": [
+    "الأسرّة الفارغة لكل مستشفى، على محور واحد",
+    "Free beds per hospital, on one axis"
+  ],
+  "nb.net.chartsSub": [
+    "المحور: أسرّة فارغة لها ممرض، وما تحت الصفر عجز. الرقم فوق كل نقطة هو P50.",
+    "The axis: free staffed beds; below zero is a shortfall. The number above each point is P50."
+  ],
+  "nb.net.alt": [
+    "الجدول أعلاه يحمل الأرقام نفسها.",
+    "The table above holds the same numbers."
+  ],
+  "nb.net.x.now": [
+    "الآن",
+    "Now"
+  ],
+  "nb.net.x.h": [
+    "+{h} س",
+    "+{h} h"
+  ],
+  "nb.net.lg.band": [
+    "المدى P10–P80",
+    "Range P10–P80"
+  ],
+  "nb.net.lg.p50": [
+    "P50",
+    "P50"
+  ],
+  "nb.net.lg.zero": [
+    "0 = لا سرير فارغ",
+    "0 = no free bed"
+  ],
+  "nb.tr.title": [
+    "{n} إلى {to} · {min} دقيقة",
+    "{n} to {to} · {min} min"
+  ],
+  "nb.tr.st.proposed": [
+    "مقترح",
+    "Proposed"
+  ],
+  "nb.tr.st.awaiting_receiver": [
+    "بانتظار قبول المستشفى المستقبل",
+    "Waiting for the receiving hospital"
+  ],
+  "nb.tr.st.accepted": [
+    "مقبول ومحجوز",
+    "Accepted, bed reserved"
+  ],
+  "nb.tr.st.awaiting_transport": [
+    "بانتظار النقل",
+    "Waiting for transport"
+  ],
+  "nb.tr.st.departed": [
+    "غادر",
+    "Departed"
+  ],
+  "nb.tr.st.arrived": [
+    "وصل",
+    "Arrived"
+  ],
+  "nb.tr.st.complete": [
+    "مكتمل",
+    "Complete"
+  ],
+  "nb.tr.st.cancelled": [
+    "ملغى",
+    "Cancelled"
+  ],
+  "nb.tr.do.awaiting_receiver": [
+    "أرسل للمستشفى المستقبل",
+    "Send to the receiving hospital"
+  ],
+  "nb.tr.do.accepted": [
+    "سجّل قبول المستشفى المستقبل",
+    "Record the receiving hospital's acceptance"
+  ],
+  "nb.tr.do.awaiting_transport": [
+    "اطلب النقل",
+    "Request transport"
+  ],
+  "nb.tr.do.departed": [
+    "سجّل المغادرة",
+    "Record the departure"
+  ],
+  "nb.tr.do.arrived": [
+    "سجّل الوصول",
+    "Record the arrival"
+  ],
+  "nb.tr.do.complete": [
+    "أغلق النقل",
+    "Close the transfer"
+  ],
+  "nb.tr.receiver": [
+    "المستشفى المستقبل (محاكاة)",
+    "Receiving hospital (simulated)"
+  ],
+  "nb.tr.cond": [
+    "الإشغال لم يتغيّر بعد: يتغيّر عند «غادر». الأثر الآن مخطط، مشروط بالتنفيذ.",
+    "The census has not changed yet: it changes at «departed». The effect now is planned, conditional on execution."
+  ],
+  "nb.tr.simNote": [
+    "خطوتا القبول والوصول يقوم بهما المستشفى المستقبل؛ في هذا العرض تُحاكيان.",
+    "Acceptance and arrival are the receiving hospital's steps; in this demo they are simulated."
+  ],
+  "nb.tr.sim": [
+    "خطوة المستشفى المستقبل · محاكاة",
+    "Receiving hospital's step · simulated"
+  ],
+  "nb.tr.cancel": [
+    "ألغِ النقل",
+    "Cancel the transfer"
+  ],
+  "nb.tr.history": [
+    "السجل",
+    "History"
+  ],
+  "nb.tr.census": [
+    "الإشغال الآن",
+    "Census now"
+  ],
+  "nb.tr.plannedOut": [
+    "خروج مخطط",
+    "Planned out"
+  ],
+  "nb.tr.rule": [
+    "يتغيّر الإشغال عند «غادر» فقط. لا نقل بدون موافقة، وكل خطوة تُسجّل.",
+    "The census changes only at «departed». No transfer without a yes; every step is logged."
+  ],
+  "nb.tr.none": [
+    "لا نقلات بعد. اقتراحات النقل تظهر في صفحة الشبكة.",
+    "No transfers yet. Transfer suggestions appear on the Network page."
+  ],
+  "nb.cap.title": [
+    "الإشغال والسعة الآن",
+    "Census and capacity now"
+  ],
+  "nb.cap.sub": [
+    "الأعداد كما وصلت من حكيم (محاكاة). لا توقع هنا: التوقع في صفحة الشبكة.",
+    "The counts as received from Hakeem (simulation). No forecast here: the forecast is on the Network page."
+  ],
+  "nb.cap.now": [
+    "المرضى الآن",
+    "Patients now"
+  ],
+  "nb.cap.base": [
+    "في بداية العرض",
+    "At the start of the demo"
+  ],
+  "nb.cap.in": [
+    "دخلوا",
+    "Admitted"
+  ],
+  "nb.cap.out": [
+    "خرجوا",
+    "Discharged"
+  ],
+  "nb.cap.moved": [
+    "نُقلوا إلى مستشفى آخر",
+    "Transferred out"
+  ],
+  "nb.cap.planned": [
+    "خروج مخطط بالنقل",
+    "Planned out by transfer"
+  ],
+  "nb.cap.capacity": [
+    "السعة (أسرّة)",
+    "Capacity (beds)"
+  ],
+  "nb.cap.staffed": [
+    "أسرّة لها ممرض الآن",
+    "Staffed beds now"
+  ],
+  "nb.cap.shift": [
+    "{label} · {roster}",
+    "{label} · {roster}"
+  ],
+  "nb.cap.free": [
+    "سرير فارغ له ممرض الآن",
+    "Free staffed beds now"
+  ],
+  "nb.cap.when": null,
+  "nb.cap.batches": [
+    "تحديثات الإشغال من حكيم",
+    "Census updates from Hakeem"
+  ],
+  "nb.cap.noBatch": [
+    "لم يصل تحديث إشغال بعد.",
+    "No census update received yet."
+  ],
+  "nb.cap.h.id": [
+    "الدفعة",
+    "Batch"
+  ],
+  "nb.cap.h.at": [
+    "وصلت",
+    "Received"
+  ],
+  "nb.cap.h.in": [
+    "دخل",
+    "In"
+  ],
+  "nb.cap.h.out": [
+    "خرج",
+    "Out"
+  ],
+  "nb.cap.note": [
+    "يتغيّر الإشغال حين يصل النقل إلى «غادر» فقط؛ قبلها النقل مشروط بالتنفيذ.",
+    "The census changes only when a transfer reaches «departed»; before that it is conditional."
+  ],
+  "nb.cap.lg.occ": [
+    "مشغول",
+    "Occupied"
+  ],
+  "nb.cap.lg.free": [
+    "فارغ له ممرض",
+    "Free, staffed"
+  ],
+  "nb.cap.lg.unstaffed": [
+    "بلا ممرض",
+    "No nurse"
+  ],
+  "nb.cap.lg.planned": [
+    "خروج مخطط",
+    "Planned out"
+  ],
+  "nb.wi.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "nb.wi.minus": [
+    "ممرض غائب: أنقص الجدول ممرضًا واحدًا",
+    "A nurse absent: one nurse fewer on the roster"
+  ],
+  "nb.wi.plus": [
+    "ممرض إضافي: زِد الجدول ممرضًا واحدًا",
+    "An extra nurse: one more nurse on the roster"
+  ],
+  "nb.wi.census.m": [
+    "أنقص الإشغال: {n} أقل",
+    "Lower the census: {n} fewer"
+  ],
+  "nb.wi.census.p": [
+    "زِد الإشغال: {n} أكثر",
+    "Raise the census: {n} more"
+  ],
+  "nb.wi.census.z": [
+    "الإشغال بلا تغيير",
+    "Census unchanged"
+  ],
+  "nb.wi.h.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "tr.cancelled": [
+    "ملغى",
+    "Cancelled"
+  ],
+  "nb.shift.day": [
+    "{weekday} {date}",
+    "{weekday} {date}"
+  ],
+  "nb.shift.tonightDay": [
+    "الليلة · {weekday} {date}",
+    "Tonight · {weekday} {date}"
+  ],
+  "nb.risk.purpose": [
+    "احتمال النقص في كل مناوبة قادمة · مستوى التخطيط P80 · عتبة التنبيه {warn}",
+    "The odds of a shortfall on every coming shift · planning level P80 · alert threshold {warn}"
+  ],
+  "nb.rc.title": [
+    "خطر النقص في المناوبات التسع القادمة",
+    "Shortfall risk over the next nine shifts"
+  ],
+  "nb.rc.after": [
+    "بعد إشارة {ids}",
+    "After signal {ids}"
+  ],
+  "nb.rc.afterMany": [
+    "بعد الإشارات {ids}",
+    "After signals {ids}"
+  ],
+  "nb.rc.afterDec": [
+    "الآن: بعد {ids} والقرارات",
+    "Now: after {ids} and the decisions"
+  ],
+  "nb.rc.now": [
+    "الآن",
+    "Now"
+  ],
+  "nb.rc.before": [
+    "قبلها",
+    "Before"
+  ],
+  "nb.rc.thr": [
+    "عتبة التنبيه {p}",
+    "Alert threshold {p}"
+  ],
+  "nb.rc.levels": [
+    "لون العمود هو المستوى: مستقر، تنبيه، حرج",
+    "Bar colour is the level: stable, warning, critical"
+  ],
+  "nb.rc.aria": [
+    "خطر النقص لكل مناوبة: {list}",
+    "Shortfall risk per shift: {list}"
+  ],
+  "nb.rc.table": [
+    "الأرقام كجدول",
+    "The numbers as a table"
+  ],
+  "nb.rc.h.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "nb.mx.title": [
+    "الجدول مقابل الحاجة (P80)",
+    "Roster against need (P80)"
+  ],
+  "nb.mx.sub": [
+    "الحاجة بمستوى التخطيط P80: تكفي في 8 من كل 10 ليالٍ. الميزان: المجدولون ناقص المطلوبين.",
+    "Need at the planning level P80: enough on 8 nights in 10. Balance: rostered minus needed."
+  ],
+  "nb.mx.roster": [
+    "مجدولون",
+    "Rostered"
+  ],
+  "nb.mx.need": [
+    "مطلوبون",
+    "Needed"
+  ],
+  "nb.mx.bal": [
+    "الميزان",
+    "Balance"
+  ],
+  "nb.mx.planned": [
+    "مخطط {n}",
+    "planned {n}"
+  ],
+  "nb.mx.tonight": [
+    "الليلة",
+    "Tonight"
+  ],
+  "nb.wi.title": [
+    "ماذا لو",
+    "What if"
+  ],
+  "nb.wi.only": [
+    "تجربة فقط. ما بتتغيّر الخطة",
+    "A trial only. The plan does not change"
+  ],
+  "nb.wi.absent": [
+    "غياب ممرض الليلة",
+    "A nurse absent tonight"
+  ],
+  "nb.wi.extra": [
+    "ممرض إضافي",
+    "An extra nurse"
+  ],
+  "nb.wi.more": [
+    "جرّب غيرها في «ماذا لو»",
+    "Try others in What if"
+  ],
+  "nb.wi.aria": [
+    "{what}: خطر الليلة {p}",
+    "{what}: tonight's risk {p}"
+  ],
+  "nb.al.titleN": [
+    "التنبيهات ({n})",
+    "Alerts ({n})"
+  ],
+  "nb.al.line": [
+    "خطر نقص",
+    "Shortfall risk"
+  ],
+  "nb.al.over": [
+    "تجاوز العتبة {p}",
+    "Over the threshold {p}"
+  ],
+  "nb.al.at": [
+    "عند الإطلاق {p}",
+    "at trigger {p}"
+  ],
+  "nb.al.closedN": [
+    "المغلقة ({n})",
+    "Closed ({n})"
+  ],
+  "nb.al.owner": [
+    "المسؤول: {who}",
+    "Owner: {who}"
+  ],
+  "nb.req.titleN": [
+    "طلبات الممرضين ({n})",
+    "Nurse requests ({n})"
+  ],
+  "nb.req.what": [
+    "{n} إضافي لمناوبة {shift}",
+    "{n} extra for the {shift} shift"
+  ],
+  "nb.req.note": [
+    "الموافقة قرار وليست تعيينًا: يُسجّل وصول الممرض بعد التأكيد",
+    "Approval is a decision, not an assignment: the nurse's arrival is recorded after confirmation"
+  ],
+  "nb.shift.wt": [
+    "{weekday} {time}",
+    "{weekday} {time}"
+  ],
+  "nb.net.h1": [
+    "الشبكة: أسرّة لها ممرض، متوقعة الفراغ",
+    "Network: staffed beds expected free"
+  ],
+  "nb.net.purpose": [
+    "{n} مستشفيات وهمية · من الآن حتى 72 ساعة · مستوى التخطيط P80",
+    "{n} fictional hospitals · now to 72 hours · planning level P80"
+  ],
+  "nb.net.mx.travel": [
+    "زمن الوصول",
+    "Travel time"
+  ],
+  "nb.net.mx.cap": [
+    "السعة / المشغول الآن",
+    "Capacity / occupied now"
+  ],
+  "nb.net.col.now": [
+    "الآن",
+    "Now"
+  ],
+  "nb.net.col.h24": [
+    "+24 س",
+    "+24 h"
+  ],
+  "nb.net.col.h48": [
+    "+48 س",
+    "+48 h"
+  ],
+  "nb.net.col.h72": [
+    "+72 س",
+    "+72 h"
+  ],
+  "nb.net.min": [
+    "{m} د",
+    "{m} min"
+  ],
+  "nb.net.self": [
+    "(هذه الوحدة)",
+    "(this unit)"
+  ],
+  "nb.net.nobed": [
+    "لا سرير {p}",
+    "no bed {p}"
+  ],
+  "nb.net.lt1": [
+    "أقل من {p}",
+    "under {p}"
+  ],
+  "nb.net.band.room": [
+    "متاح",
+    "Room"
+  ],
+  "nb.net.band.tight": [
+    "على الحد",
+    "At the limit"
+  ],
+  "nb.net.band.short": [
+    "عجز",
+    "Short"
+  ],
+  "nb.net.key": [
+    "الرقم الكبير: أسرّة فارغة لها ممرض بمستوى P80 (بالسالب عجز). «لا سرير»: احتمال ألا يبقى سرير له ممرض فارغًا.",
+    "Big number: free staffed beds at P80 (negative is a shortfall). «No bed»: the odds that no staffed bed is free."
+  ],
+  "nb.net.cellAria": [
+    "{h}: {n} بمستوى P80، لا سرير {p}",
+    "{h}: {n} at P80, no bed {p}"
+  ],
+  "nb.net.more": [
+    "المدى لكل مستشفى (P10 إلى P80)",
+    "The range per hospital (P10 to P80)"
+  ],
+  "nb.np.title": [
+    "اقتراح نقل · {id}",
+    "Transfer proposal · {id}"
+  ],
+  "nb.np.move": [
+    "نقل {n} من {from} إلى {to}",
+    "Move {n} from {from} to {to}"
+  ],
+  "nb.np.when": [
+    "{min} دقيقة · {within}",
+    "{min} min · {within}"
+  ],
+  "nb.np.within.now": [
+    "الآن",
+    "now"
+  ],
+  "nb.np.within.h24": [
+    "خلال 24 ساعة",
+    "within 24 hours"
+  ],
+  "nb.np.within.h48": [
+    "خلال 48 ساعة",
+    "within 48 hours"
+  ],
+  "nb.np.within.h72": [
+    "خلال 72 ساعة",
+    "within 72 hours"
+  ],
+  "nb.np.why": [
+    "السبب",
+    "Reason"
+  ],
+  "nb.np.note": [
+    "لا نقل بدون موافقة · الاقتراح ليس حجزًا",
+    "No transfer without a yes · a proposal is not a booking"
+  ],
+  "nb.np.none": [
+    "لا اقتراح نقل الآن.",
+    "No transfer proposal now."
+  ],
+  "nb.np.noneWhy": [
+    "يقترح تبيان نقلًا حين لا يبقى هنا سرير له ممرض ويوجد مكان قريب.",
+    "Tebyan proposes a transfer when no staffed bed is left here and there is room nearby."
+  ],
+  "nb.np.last": [
+    "آخر نقل: {id} · {stage}",
+    "Last transfer: {id} · {stage}"
+  ],
+  "nb.np.follow": [
+    "تابِع في النقلات",
+    "Follow it in Transfers"
+  ],
+  "nb.np.empty": [
+    "لا اقتراح",
+    "No proposal"
+  ],
+  "nb.al.moreN": [
+    "تنبيهات أخرى ({n})",
+    "More alerts ({n})"
+  ],
+  "nb.np.approvedT": [
+    "تمت الموافقة · {id}: من {from} إلى {to}",
+    "Approved · {id}: {from} to {to}"
+  ],
+  "nb.np.declinedT": [
+    "رُفض · {id}: من {from} إلى {to}",
+    "Declined · {id}: {from} to {to}"
+  ],
+  "nb.np.cancelledT": [
+    "أُلغي · {id}: من {from} إلى {to}",
+    "Cancelled · {id}: {from} to {to}"
+  ],
+  "nb.np.stageNow": [
+    "المرحلة الآن",
+    "Stage now"
+  ]
+}

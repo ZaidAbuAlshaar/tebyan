@@ -1,0 +1,274 @@
+{
+  "stale.badge": [
+    "بيانات قديمة · آخر تحديث {t}",
+    "Stale data · last update {t}"
+  ],
+  "state.offline": [
+    "غير متصل بخادم تبيان",
+    "Offline: the Tebyan server is not reachable"
+  ],
+  "state.notYet": [
+    "لم تصل البيانات بعد.",
+    "No data received yet."
+  ],
+  "menu.switch": [
+    "تبديل الدور",
+    "Switch role"
+  ],
+  "menu.density": [
+    "كثافة العرض",
+    "Density"
+  ],
+  "menu.comfortable": [
+    "مريحة",
+    "Comfortable"
+  ],
+  "menu.compact": [
+    "مضغوطة",
+    "Compact"
+  ],
+  "meta.updated": [
+    "آخر تحديث {t}",
+    "Updated {t}"
+  ],
+  "meta.source": [
+    "حكيم · HL7 · محاكاة",
+    "Hakeem · HL7 · simulation"
+  ],
+  "delta.points|zero": [
+    "{d} نقطة",
+    "{d} points"
+  ],
+  "delta.points|one": [
+    "{d} نقطة",
+    "{d} point"
+  ],
+  "delta.points|two": [
+    "{d} نقطة",
+    "{d} points"
+  ],
+  "delta.points|few": [
+    "{d} نقاط",
+    "{d} points"
+  ],
+  "delta.points|many": [
+    "{d} نقطة",
+    "{d} points"
+  ],
+  "delta.points|other": [
+    "{d} نقطة",
+    "{d} points"
+  ],
+  "dist.series": [
+    "عدد الليالي",
+    "Nights"
+  ],
+  "dist.short1": [
+    "لا يكفي {nurses}",
+    "{nurses} not enough"
+  ],
+  "dist.short2": [
+    "ولا مع ممرض {ord}",
+    "Not even with a {ord} nurse"
+  ],
+  "dc.kicker": [
+    "قرار · {when}",
+    "Decision · {when}"
+  ],
+  "dc.q.ask": [
+    "طلب ممرض {ord} لليلة؟",
+    "Request a {ord} nurse for tonight?"
+  ],
+  "dc.q.ok": [
+    "جدول الليلة يكفي · لا قرار مطلوب",
+    "Tonight's roster is enough · no decision needed"
+  ],
+  "dc.q.pending": [
+    "طُلب ممرض {ord} ({id}) · بانتظار إدارة التمريض",
+    "A {ord} nurse was requested ({id}) · waiting for nursing management"
+  ],
+  "dc.q.approved": [
+    "وافقت إدارة التمريض على {id} · {nurses} على الجدول الليلة",
+    "Nursing management approved {id} · {nurses} on tonight's roster"
+  ],
+  "dc.q.request": [
+    "{id}: ممرض {ord} لمناوبة الليلة. نوافق؟",
+    "{id}: a {ord} nurse for tonight's shift. Approve?"
+  ],
+  "dc.q.noRequest": [
+    "الليلة ينقصها ممرض · لا طلب بعد من مشرف/ة التمريض",
+    "Tonight is a nurse short · no request yet from the charge nurse"
+  ],
+  "dc.q.move": [
+    "ننقل {n} إلى {to} الليلة؟ · {min} دقيقة",
+    "Move {n} to {to} tonight? · {min} min"
+  ],
+  "dc.q.noMove": [
+    "لا اقتراح نقل الآن",
+    "No transfer suggestion now"
+  ],
+  "dc.reason": [
+    "احتمال ألّا يكفي {nurses} الليلة {*pct}",
+    "Chance that {nurses} won't be enough tonight: {*pct}"
+  ],
+  "dc.k.reason": [
+    "السبب",
+    "Reason"
+  ],
+  "dc.k.why": [
+    "الاقتراح",
+    "Suggestion"
+  ],
+  "dc.k.data": [
+    "البيانات",
+    "Data used"
+  ],
+  "dc.k.range": [
+    "عدم اليقين",
+    "Uncertainty"
+  ],
+  "dc.data": [
+    "{census} في الوحدة الآن · {roster} على الجدول · {signals}",
+    "{census} in the unit now · {roster} on the roster · {signals}"
+  ],
+  "dc.signals": [
+    "نداءات الدفاع المدني: {ids}",
+    "Civil Defence calls: {ids}"
+  ],
+  "dc.signals.none": [
+    "بلا نداءات",
+    "no calls"
+  ],
+  "dc.range": [
+    "{range} سريرًا في 80% من الليالي (P10–P90)",
+    "{range} beds in 80% of nights (P10–P90)"
+  ],
+  "dc.opts": [
+    "الخيارات وأثرها على احتمال النقص الليلة",
+    "The options and their effect on tonight's odds"
+  ],
+  "dc.opt.none": [
+    "لا نفعل شيئًا",
+    "Do nothing"
+  ],
+  "dc.opt.nurse": [
+    "ممرض {ord} الليلة",
+    "A {ord} nurse tonight"
+  ],
+  "dc.opt.move": [
+    "نقل مريض واحد الليلة",
+    "Move one patient out tonight"
+  ],
+  "dc.rec": [
+    "مقترح",
+    "Suggested"
+  ],
+  "dc.approve.ask": [
+    "اطلب الممرض",
+    "Request the nurse"
+  ],
+  "dc.decline.later": [
+    "لا الآن",
+    "Not now"
+  ],
+  "dc.approve": [
+    "وافق",
+    "Approve"
+  ],
+  "dc.decline": [
+    "ارفض",
+    "Decline"
+  ],
+  "dc.approve.move": [
+    "وافق على النقل",
+    "Approve the transfer"
+  ],
+  "dc.owner": [
+    "القرار للمسؤول المختص · كل قرار يُسجّل",
+    "The decision belongs to the person responsible · every decision is logged"
+  ],
+  "dc.why.role": [
+    "صاحب هذا القرار: {role}",
+    "This decision belongs to: {role}"
+  ],
+  "dc.why.pending": [
+    "الطلب بانتظار قرار إدارة التمريض",
+    "The request is waiting for nursing management"
+  ],
+  "dc.why.none": [
+    "لا شيء يحتاج قرارًا الليلة",
+    "Nothing needs a decision tonight"
+  ],
+  "dc.why.noRequest": [
+    "لا طلب ينتظر قرارًا لهذه المناوبة",
+    "No request is waiting for this shift"
+  ],
+  "dc.why.noMove": [
+    "لا اقتراح نقل الآن",
+    "There is no transfer suggestion now"
+  ],
+  "dc.done.logged": [
+    "القرار في سجل التدقيق",
+    "The decision is in the audit log"
+  ],
+  "dc.logged": [
+    "سُجّل القرار في سجل التدقيق",
+    "Decision logged in the audit log"
+  ],
+  "signin.big": [
+    "2,000",
+    "2,000"
+  ],
+  "signin.unit": [
+    "مستقبل محتمل لكل مناوبة",
+    "possible futures for every shift"
+  ],
+  "signin.sub": [
+    "أعداد فقط، بلا أسماء: من حكيم ومن نداءات الدفاع المدني.",
+    "Counts only, no names: from Hakeem and from Civil Defence calls."
+  ],
+  "al.open": [
+    "التفاصيل",
+    "Details"
+  ],
+  "al.panel": [
+    "التنبيه {id}",
+    "Alert {id}"
+  ],
+  "al.k.shift": [
+    "المناوبة",
+    "Shift"
+  ],
+  "al.k.odds": [
+    "احتمال النقص",
+    "Chance of a shortfall"
+  ],
+  "al.k.threshold": [
+    "العتبة",
+    "Threshold"
+  ],
+  "al.k.at": [
+    "أُرسل الساعة",
+    "Sent at"
+  ],
+  "al.k.to": [
+    "إلى",
+    "To"
+  ],
+  "al.k.cause": [
+    "آخر إشارة",
+    "Latest signal"
+  ],
+  "al.k.state": [
+    "الحالة",
+    "State"
+  ],
+  "al.open.state": [
+    "لم يُطّلع عليه بعد",
+    "Not acknowledged yet"
+  ],
+  "al.close": [
+    "إغلاق",
+    "Close"
+  ]
+}

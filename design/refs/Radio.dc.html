@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تبيان · نداء اللاسلكي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;family=Reem+Kufi:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+.rd{--bg:#F4F5FA;--card:#FFFFFF;--ink:#0B1324;--ink2:#475166;--mut:#5F6B80;--line:#E4E7EF;--teal:#0E8F8F;--indigo:#4F46E5;--ok:#15803D;--slate:#94A3B8;--grad:linear-gradient(90deg,#0E8F8F,#4F46E5);--gradDeep:linear-gradient(90deg,#0B6E6E,#4338CA)}
+.rd :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+.rx{font-family:'Readex Pro',Tahoma,sans-serif}
+.kufi{font-family:'Reem Kufi','Readex Pro',sans-serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:22px;border:1px solid var(--line);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.w{transition:opacity 260ms ease,transform 260ms ease}
+.wb{transition:background-color 300ms ease}
+@keyframes rdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.in{animation:rdIn 380ms ease both}
+@keyframes rdPulse{0%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}70%{box-shadow:0 0 0 16px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
+.pulse{animation:rdPulse 1.4s ease-out infinite}
+@keyframes rdBob{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.bob{animation:rdBob 700ms ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.w,.wb{transition:none!important}.in,.pulse,.bob{animation:none!important}}
+</style>
+</helmet>
+<div class="rd rx" dir="rtl" style="width:100%;max-width:1440px;margin:0 auto;min-height:760px;background:var(--bg);color:var(--ink);line-height:1.5;box-sizing:border-box">
+
+<header style="height:62px;display:flex;align-items:center;gap:20px;padding:0 28px;background:#fff">
+<div style="display:flex;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:36px;height:36px;border-radius:11px;background:var(--gradDeep);display:flex;align-items:center;justify-content:center;color:#fff;font:700 19px 'Reem Kufi',sans-serif">ت</span>
+<span class="kufi" style="font-size:24px;font-weight:700">تبيان</span>
+<span style="font-size:13px;color:var(--ink2)">العناية المركزة · 20 سريرًا · ممرض لكل سريرين</span>
+</div>
+<nav aria-label="الحسابات" style="display:flex;gap:4px;margin-inline-start:18px;padding:4px;border-radius:999px;background:#F1F2F7">
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:#fff;background:var(--gradDeep);font-weight:500">الإسعاف</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">العناية المركزة</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">إدارة التمريض</span>
+<span style="padding:6px 14px;border-radius:999px;font-size:13px;color:var(--ink2)">إدارة الأسرّة</span>
+</nav>
+<div style="margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-size:13px">
+<span style="display:flex;align-items:center;gap:8px;color:var(--ink2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></span>خط حكيم يعمل</span>
+<span style="padding:4px 12px;border-radius:999px;border:1px dashed var(--slate);color:var(--ink2)">وضع المحاكاة · مرضى وهميون</span>
+</div>
+</header>
+<div aria-hidden="true" style="height:2px;background:var(--teal)"></div>
+<div aria-hidden="true" style="height:2px;background:var(--indigo);opacity:.85"></div>
+
+<main style="padding:18px 24px 0;display:flex;gap:0;align-items:stretch;height:620px;box-sizing:border-box">
+
+<section class="card" aria-label="عند الدفاع المدني" style="flex:0 0 700px;padding:24px 28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div>
+<div style="font-size:13px;color:var(--ink2)">عند الدفاع المدني</div>
+<h2 style="margin:0;font-size:22px;font-weight:600">نداء لاسلكي من موقع الحادث</h2>
+</div>
+<span style="padding:5px 12px;border-radius:999px;background:#F1F2F7;font-size:13px;color:var(--ink2)">{{chan}}</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:18px">
+<button type="button" onClick="{{play}}" disabled="{{playDis}}" aria-label="شغّل النداء" class="{{playCls}}" style="flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--gradDeep);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{playOp}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<div style="flex:1;display:flex;align-items:center;gap:3px;height:64px">
+<sc-for list="{{wave}}" as="v" hint-placeholder-count="56">
+<span class="wb {{v.cls}}" style="flex:1 1 0;height:{{v.h}}%;border-radius:3px;background:{{v.c}};animation-delay:{{v.d}}ms"></span>
+</sc-for>
+</div>
+<span class="num mono" style="flex:none;font-size:14px;color:var(--ink2)" dir="ltr">{{clock}}</span>
+</div>
+
+<div style="flex:1;border-radius:16px;background:#F7F8FC;border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;color:var(--mut)">تفريغ النداء</div>
+<sc-if value="{{noWords}}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;font-size:15px;color:var(--mut)">اضغط التشغيل لتسمع نداء الدفاع المدني من موقع الحادث.</p>
+</sc-if>
+<p style="margin:0;font-size:22px;line-height:2.05;font-weight:500">
+<sc-for list="{{words}}" as="t" hint-placeholder-count="19">
+<span class="w" style="opacity:{{t.o}};border-bottom:3px solid {{t.u}};padding-bottom:1px;margin-inline-end:6px;font-weight:{{t.fw}}">{{t.t}}</span>
+</sc-for>
+</p>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink2)">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;background:#4F46E5"></span>السبب والوقت</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;background:#DC2626"></span>حالة حرجة = أحمر</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;background:#CA8A04"></span>متوسطة = أصفر</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;background:#16A34A"></span>بسيطة = أخضر</span>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+الصوت والنص بيضلّوا هون، وما بيطلعوا من الدفاع المدني.
+</div>
+</section>
+
+<div aria-hidden="true" style="flex:0 0 76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+<span style="flex:1;width:0;border-left:2px dashed #C3C9D6"></span>
+<span style="width:44px;height:44px;border-radius:50%;background:{{gateBg}};display:flex;align-items:center;justify-content:center;color:#fff;transition:background 400ms ease"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+<span style="font-size:12px;font-weight:600;color:var(--ink2);writing-mode:vertical-rl">يطلع: أعداد فقط</span>
+<span style="flex:1;width:0;border-left:2px dashed #C3C9D6"></span>
+</div>
+
+<section class="card" aria-label="يصل إلى تبيان" style="flex:1 1 auto;padding:24px 28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<div>
+<div style="font-size:13px;color:var(--ink2)">يصل إلى تبيان</div>
+<h2 style="margin:0;font-size:22px;font-weight:600">أعداد فقط، بلا أسماء ولا نص</h2>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:8px;min-height:44px">
+<sc-for list="{{chips}}" as="k" hint-placeholder-count="6">
+<span class="in" style="display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;background:#F1F2F7;font-size:15px;font-weight:600;animation-delay:{{k.d}}ms"><sc-if value="{{k.dot}}" hint-placeholder-val="{{ false }}"><span style="width:10px;height:10px;border-radius:50%;background:{{k.c}}"></span></sc-if>{{k.t}}</span>
+</sc-for>
+<sc-if value="{{noChips}}" hint-placeholder-val="{{ true }}">
+<span style="font-size:14px;color:var(--mut);align-self:center">بانتظار النداء…</span>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
+<div style="display:flex;justify-content:space-between;padding:10px 0 4px;font-size:12px;color:var(--mut)"><span>رسائل <span dir="ltr" class="mono">HL7</span> · رسالة لكل مصاب</span><span class="num">{{aaCount}}</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div class="in" style="display:flex;align-items:center;gap:12px;height:40px;border-bottom:1px solid var(--line);font-size:14px">
+<span class="num" style="width:16px;color:var(--mut)">{{r.i}}</span>
+<span style="display:flex;align-items:center;gap:6px;width:70px"><span style="width:9px;height:9px;border-radius:50%;background:{{r.c}}"></span>{{r.tri}}</span>
+<span class="mono" dir="ltr" style="font-size:13px;color:var(--ink2)">ADT^A14</span>
+<span class="mono" dir="ltr" style="font-size:13px;color:var(--ink2)">{{r.id}}</span>
+<span style="margin-inline-start:auto;padding:3px 10px;border-radius:999px;background:#DCFCE7;color:#14532D;font-size:12px;font-weight:600">قُبلت · <span dir="ltr">AA</span></span>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="margin-top:auto;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(14,143,143,.10),rgba(79,70,229,.12))">
+<div style="flex:1">
+<div style="font-size:13px;color:var(--ink2)">تبيان أعاد الحساب على 2,000 ليلة محتملة</div>
+<div style="font-size:18px;font-weight:600">احتمال ألّا يكفي 8 ممرضين الليلة: <span class="num">12%</span> ← <span class="num" style="color:#9A3412">31%</span></div>
+</div>
+<span style="padding:10px 16px;border-radius:12px;background:var(--gradDeep);color:#fff;font-size:14px;font-weight:600">افتح العناية المركزة</span>
+</div>
+</sc-if>
+</section>
+
+</main>
+
+<footer style="display:flex;align-items:center;gap:12px;height:56px;padding:0 24px;font-size:12px;color:var(--mut)">
+<span>عرض محاكى: التسجيل والتفريغ معدّان مسبقًا للعرض. في التجربة، التفريغ بيصير عند الدفاع المدني، ولتبيان بتوصل الأعداد بس.</span>
+<button type="button" onClick="{{reset}}" style="margin-inline-start:auto;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:500 13px 'Readex Pro',sans-serif;cursor:pointer">من البداية</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.timers = [];
+    this.state = { n: 0, playing: false, extracted: false, rows: 0 };
+  }
+  componentWillUnmount() { this.clear(); }
+  clear() { for (var i = 0; i < this.timers.length; i++) clearTimeout(this.timers[i]); this.timers = []; }
+  renderVals() {
+    var self = this, st = this.state;
+    var RED = '#DC2626', YEL = '#CA8A04', GRN = '#16A34A', IND = '#4F46E5';
+    var T = [
+      ['هون', ''], ['إسعاف', ''], ['الدفاع', ''], ['المدني.', ''], ['معنا', ''], ['حريق،', IND],
+      ['ستة', '#0B1324'], ['مصابين:', '#0B1324'], ['اثنين', RED], ['حالتهم', RED], ['حرجة،', RED],
+      ['ثلاثة', YEL], ['متوسطة،', YEL], ['وواحد', GRN], ['بسيط.', GRN],
+      ['واصلين', ''], ['خلال', ''], ['نص', IND], ['ساعة.', IND]
+    ];
+    var words = T.map(function (w, i) {
+      var shown = i < st.n;
+      return { t: w[0], o: shown ? 1 : 0, u: shown && w[1] && st.extracted ? w[1] : 'transparent', fw: shown && w[1] && st.extracted ? 600 : 500 };
+    });
+
+    var wave = [], prog = st.n / T.length;
+    for (var i = 0; i < 56; i++) {
+      var h = 22 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43)));
+      var lit = i < Math.round(prog * 56);
+      wave.push({ h: h, c: lit ? 'linear-gradient(0deg,#0E8F8F,#4F46E5)' : '#D8DCE6', cls: st.playing && Math.abs(i - Math.round(prog * 56)) < 6 ? 'bob' : '', d: (i % 6) * 90 });
+    }
+    var secs = Math.min(9, Math.round(prog * 9));
+
+    var chips = [];
+    if (st.extracted) {
+      chips = [
+        { t: 'حريق', dot: false, c: '', d: 0 },
+        { t: '6 مصابين', dot: false, c: '', d: 90 },
+        { t: '2 أحمر', dot: true, c: RED, d: 180 },
+        { t: '3 أصفر', dot: true, c: YEL, d: 270 },
+        { t: '1 أخضر', dot: true, c: GRN, d: 360 },
+        { t: 'الوصول خلال 30 دقيقة', dot: false, c: '', d: 450 }
+      ];
+    }
+    var TRI = [['أحمر', RED], ['أحمر', RED], ['أصفر', YEL], ['أصفر', YEL], ['أصفر', YEL], ['أخضر', GRN]];
+    var rows = [];
+    for (var r = 0; r < st.rows; r++) rows.push({ i: r + 1, tri: TRI[r][0], c: TRI[r][1], id: 'S001-' + (r + 1) });
+
+    var busy = st.playing || (st.n > 0);
+    return {
+      chan: st.playing ? 'يُبَث الآن' : (st.n ? 'انتهى النداء' : 'جاهز'),
+      words: words, wave: wave,
+      clock: '0:0' + secs + ' / 0:09',
+      playDis: busy, playOp: busy ? 0.45 : 1, playCls: busy ? '' : 'pulse',
+      chips: chips, noChips: !st.extracted, noWords: st.n === 0,
+      rows: rows, aaCount: st.rows ? st.rows + ' من 6 مقبولة' : '',
+      done: st.rows === 6,
+      gateBg: st.extracted ? 'linear-gradient(135deg,#0E8F8F,#4F46E5)' : '#C3C9D6',
+      play: function () {
+        if (self.state.playing || self.state.n) return;
+        self.clear();
+        self.setState({ playing: true, n: 0 });
+        for (var k = 1; k <= T.length; k++) {
+          (function (m) { self.timers.push(setTimeout(function () { self.setState({ n: m }); }, m * 420)); })(k);
+        }
+        var t0 = T.length * 420 + 300;
+        self.timers.push(setTimeout(function () { self.setState({ playing: false, extracted: true }); }, t0));
+        for (var j = 1; j <= 6; j++) {
+          (function (m) { self.timers.push(setTimeout(function () { self.setState({ rows: m }); }, t0 + 700 + m * 260)); })(j);
+        }
+      },
+      reset: function () { self.clear(); self.setState({ n: 0, playing: false, extracted: false, rows: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+ "note": "Film v2 score (Wed 2/12 evening). The user rejected the first three (Mixkit New Bass 01, Odd Beats 01, A New Life) as not energetic enough; these five trailer cues from Pixabay (Pixabay Content License: free for commercial use, no attribution required; credited anyway) were sent as A-E previews (film/assets/music-previews-v2). 'choice' is the one in the film: the user picked C at 17:24, then A at 17:29 (Wed 2/12). beatPhase = where the beat grid sits after the drop's hit (s; 0 when the hit is a downbeat). drop = the track's drop (s, found as the largest 20 ms energy jump); bpm = tempogram + beat tracker after the drop; gainDb brings the 18 s after the drop to -16.5 LUFS (ducked by half under the voice at -16: about 6.5 dB under it, hotter than v1 for energy, still clear); liftDb raises the build to no more than 7 dB under it.",
+ "choice": "A",
+ "tracks": {
+  "A": {
+   "dir": "px01-build-up-scenes-epic-trailer-576568",
+   "title": "Epic Trailer",
+   "artist": "The_Mountain",
+   "page": "https://pixabay.com/music/build-up-scenes-epic-trailer-576568/",
+   "drop": 56.03,
+   "bpm": 110.0,
+   "gainDb": -8.5,
+   "liftDb": 0,
+   "beatPhase": 0.245,
+   "dropNote": "the first big hit starts at 56.03 (5 ms envelope, backtracked onset); it is a pickup: the beat grid (onset and low-end flux agree) and the bar downbeat sit 0.245 s later, at 56.27"
+  },
+  "B": {
+   "dir": "px21-main-title-powerful-epic-375416",
+   "title": "Powerful Epic",
+   "artist": "leberch",
+   "page": "https://pixabay.com/music/main-title-powerful-epic-375416/",
+   "drop": 23.08,
+   "bpm": 126.0,
+   "gainDb": -3.9,
+   "liftDb": 1.6
+  },
+  "C": {
+   "dir": "px28-epic-classical-arabic-epic-arabic-cinematic-music-484600",
+   "title": "Arabic Epic",
+   "artist": "Alec_Koff",
+   "page": "https://pixabay.com/music/epic-classical-arabic-epic-arabic-cinematic-music-484600/",
+   "drop": 58.13,
+   "bpm": 95.7,
+   "gainDb": -8.9,
+   "liftDb": 0,
+   "dropNote": "the swell peaks at 58.02; the downbeat hit starts at 58.13 (5 ms envelope + backtracked onset; first tracked beat 58.16)",
+   "beatPhase": 0
+  },
+  "D": {
+   "dir": "px15-upbeat-epic-hybrid-283164",
+   "title": "Epic Hybrid",
+   "artist": "Kulakovka",
+   "page": "https://pixabay.com/music/upbeat-epic-hybrid-283164/",
+   "drop": 20.12,
+   "bpm": 143.6,
+   "gainDb": -7.5,
+   "liftDb": 0
+  },
+  "E": {
+   "dir": "px12-main-title-trailer-trailer-music-602442",
+   "title": "Trailer Music",
+   "artist": "NastelBom",
+   "page": "https://pixabay.com/music/main-title-trailer-trailer-music-602442/",
+   "drop": 72.08,
+   "bpm": 139.7,
+   "gainDb": -8.9,
+   "liftDb": 0
+  }
+ }
+}

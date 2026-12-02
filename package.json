@@ -1,0 +1,16 @@
+{
+  "name": "tebyan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tebyan: ICU beds and nurses for the next 9 shifts (simulation, counts only)",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server/main.js",
+    "test": "node --test",
+    "ems": "node src/sim/ems.js",
+    "orlist": "node src/sim/hakeem.js orlist",
+    "census": "node src/sim/hakeem.js census",
+    "preflight": "node tools/preflight.js"
+  }
+}

@@ -1,0 +1,2109 @@
+{
+  "version": 13,
+  "mode": "SIMULATION",
+  "clock": "2026-11-26T09:30:00+03:00",
+  "clock_label_ar": "الخميس 26/11 · 09:30",
+  "clock_label_en": "Thursday 26/11 · 09:30",
+  "times": {
+    "scenario": "2026-11-26T09:30:00+03:00",
+    "scenario_label_ar": "وقت السيناريو: الخميس 26/11 · 09:30",
+    "scenario_label_en": "Scenario time: Thu 26/11 · 09:30",
+    "engine_run_at": null,
+    "data_at": "2026-12-02T13:21:12+03:00",
+    "tonight_label_ar": "الليلة · الخميس 26/11",
+    "tonight_label_en": "Tonight · Thu 26/11"
+  },
+  "hospital": {
+    "id": "A",
+    "name_ar": "مستشفى أ",
+    "name_en": "Hospital A"
+  },
+  "unit": {
+    "name_ar": "العناية المركزة",
+    "name_en": "ICU",
+    "capacity": 20,
+    "ratio": 2,
+    "label_ar": "العناية المركزة · 20 سريرًا · ممرض لكل سريرين",
+    "label_en": "ICU · 20 beds · one nurse per 2 beds",
+    "now": {
+      "label_ar": "الخميس 26/11 · من 07:00 حتى 15:00",
+      "label_en": "Thursday 26/11 · 07:00 to 15:00",
+      "date_dmy": "26/11",
+      "start": "07:00",
+      "end": "15:00",
+      "roster": 9,
+      "staffed_beds": 18,
+      "census": 14,
+      "free_staffed": 4,
+      "occupancy_pct": 70
+    }
+  },
+  "feed": {
+    "connected": false,
+    "changed_at": "2026-12-02T13:21:12+03:00",
+    "last_message_at": "2026-12-02T13:21:12+03:00",
+    "stale": true,
+    "updated_clock": "09:30",
+    "reason_ar": "خط حكيم مقطوع، فلا يقبل تبيان تنبيهات جديدة حتى يعود.",
+    "reason_en": "The Hakeem feed is cut, so Tebyan accepts no new signals until it is back."
+  },
+  "stop_message_ar": "انقطع خط حكيم الساعة 09:30. توقّف التوقع: لا أرقام حتى يعود الخط، ولا يقبل تبيان إشارات جديدة.",
+  "stop_message_en": "The Hakeem feed was cut at 09:30. The forecast has stopped: no numbers until the feed is back, and no new signals are accepted.",
+  "forecast": null,
+  "contrib": null,
+  "decisions": null,
+  "alerts": [
+    {
+      "id": "N009",
+      "shift_key": "27/11 15:00",
+      "weekday_ar": "الجمعة",
+      "weekday_en": "Friday",
+      "date_dmy": "27/11",
+      "start": "15:00",
+      "severity": "warning",
+      "status": "new",
+      "p_at_trigger": 35.6,
+      "p_now": 35.6,
+      "p_prev": null,
+      "p_planned": 35.6,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "نداء حريق S001 · 6 مصابين",
+      "cause_en": "Call S001 · Fire · 6 injured",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 35.6,
+          "status": "new"
+        }
+      ],
+      "shift_label_ar": "الجمعة 27/11 · 15:00",
+      "shift_label_en": "Friday 27/11 · 15:00",
+      "level": "warn",
+      "p_short": 35.6,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": "S001",
+      "acked_at": null,
+      "acked_by": null
+    },
+    {
+      "id": "N008",
+      "shift_key": "26/11 23:00",
+      "weekday_ar": "الخميس",
+      "weekday_en": "Thursday",
+      "date_dmy": "26/11",
+      "start": "23:00",
+      "severity": "warning",
+      "status": "new",
+      "p_at_trigger": 31.1,
+      "p_now": 31.1,
+      "p_prev": null,
+      "p_planned": 31.1,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "نداء حريق S001 · 6 مصابين",
+      "cause_en": "Call S001 · Fire · 6 injured",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 31.1,
+          "status": "new"
+        }
+      ],
+      "shift_label_ar": "الخميس 26/11 · 23:00",
+      "shift_label_en": "Thursday 26/11 · 23:00",
+      "level": "warn",
+      "p_short": 31.1,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": "S001",
+      "acked_at": null,
+      "acked_by": null
+    },
+    {
+      "id": "N007",
+      "shift_key": "26/11 15:00",
+      "weekday_ar": "الخميس",
+      "weekday_en": "Thursday",
+      "date_dmy": "26/11",
+      "start": "15:00",
+      "severity": "warning",
+      "status": "new",
+      "p_at_trigger": 26.6,
+      "p_now": 26.6,
+      "p_prev": null,
+      "p_planned": 26.6,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "نداء حريق S001 · 6 مصابين",
+      "cause_en": "Call S001 · Fire · 6 injured",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 26.6,
+          "status": "new"
+        }
+      ],
+      "shift_label_ar": "الخميس 26/11 · 15:00",
+      "shift_label_en": "Thursday 26/11 · 15:00",
+      "level": "warn",
+      "p_short": 26.6,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": "S001",
+      "acked_at": null,
+      "acked_by": null
+    },
+    {
+      "id": "N006",
+      "shift_key": "28/11 23:00",
+      "weekday_ar": "السبت",
+      "weekday_en": "Saturday",
+      "date_dmy": "28/11",
+      "start": "23:00",
+      "severity": "warning",
+      "status": "rising",
+      "p_at_trigger": 30.4,
+      "p_now": 37.6,
+      "p_prev": 30.4,
+      "p_planned": 37.6,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "توقع بداية العرض",
+      "cause_en": "The opening forecast",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 30.4,
+          "status": "new"
+        },
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 37.6,
+          "status": "rising"
+        }
+      ],
+      "shift_label_ar": "السبت 28/11 · 23:00",
+      "shift_label_en": "Saturday 28/11 · 23:00",
+      "level": "warn",
+      "p_short": 37.6,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": null,
+      "acked_at": null,
+      "acked_by": null
+    },
+    {
+      "id": "N005",
+      "shift_key": "28/11 15:00",
+      "weekday_ar": "السبت",
+      "weekday_en": "Saturday",
+      "date_dmy": "28/11",
+      "start": "15:00",
+      "severity": "warning",
+      "status": "rising",
+      "p_at_trigger": 28.9,
+      "p_now": 38.3,
+      "p_prev": 28.9,
+      "p_planned": 38.3,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "توقع بداية العرض",
+      "cause_en": "The opening forecast",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 28.9,
+          "status": "new"
+        },
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 38.3,
+          "status": "rising"
+        }
+      ],
+      "shift_label_ar": "السبت 28/11 · 15:00",
+      "shift_label_en": "Saturday 28/11 · 15:00",
+      "level": "warn",
+      "p_short": 38.3,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": null,
+      "acked_at": null,
+      "acked_by": null
+    },
+    {
+      "id": "N004",
+      "shift_key": "27/11 23:00",
+      "weekday_ar": "الجمعة",
+      "weekday_en": "Friday",
+      "date_dmy": "27/11",
+      "start": "23:00",
+      "severity": "warning",
+      "status": "rising",
+      "p_at_trigger": 25.8,
+      "p_now": 36.6,
+      "p_prev": 25.8,
+      "p_planned": 36.6,
+      "triggered_at": "2026-12-02T13:21:12+03:00",
+      "updated_at": "2026-12-02T13:21:12+03:00",
+      "closed_at": null,
+      "owner_role": "nursing",
+      "acked": null,
+      "cause_ar": "توقع بداية العرض",
+      "cause_en": "The opening forecast",
+      "history": [
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 25.8,
+          "status": "new"
+        },
+        {
+          "at": "2026-12-02T13:21:12+03:00",
+          "p": 36.6,
+          "status": "rising"
+        }
+      ],
+      "shift_label_ar": "الجمعة 27/11 · 23:00",
+      "shift_label_en": "Friday 27/11 · 23:00",
+      "level": "warn",
+      "p_short": 36.6,
+      "threshold": 25,
+      "to": "nursing",
+      "at": "2026-12-02T13:21:12+03:00",
+      "at_clock": "09:30",
+      "cause": null,
+      "acked_at": null,
+      "acked_by": null
+    }
+  ],
+  "alert_policy": {
+    "warn": 25,
+    "urgent": 40,
+    "scope_h": 72,
+    "text_ar": "تنبيه عندما يبلغ احتمال النقص 25% في أي مناوبة خلال 72 ساعة، وحرج من 40%. يُعاد التقييم بعد كل إدخال، ويُغلق التنبيه إذا نزل الاحتمال عن 25%.",
+    "text_en": "An alert when the odds of a shortfall reach 25% on any shift in the next 72 hours, critical from 40%. Re-evaluated after every input; an alert closes when the odds fall below 25%."
+  },
+  "settings": {
+    "level": 0.8,
+    "warn": 25,
+    "urgent": 40,
+    "capacity": 20,
+    "ratio": 2,
+    "rosterDay": 9,
+    "rosterEve": 8,
+    "rosterNight": 8,
+    "level_label": "P80",
+    "levels": [
+      {
+        "value": 0.75,
+        "label": "P75"
+      },
+      {
+        "value": 0.8,
+        "label": "P80"
+      },
+      {
+        "value": 0.9,
+        "label": "P90"
+      }
+    ],
+    "defaults": {
+      "level": 0.8,
+      "warn": 25,
+      "urgent": 40,
+      "capacity": 20,
+      "ratio": 2,
+      "rosterDay": 9,
+      "rosterEve": 8,
+      "rosterNight": 8
+    },
+    "is_default": true
+  },
+  "planning_preview": [
+    {
+      "level": 0.75,
+      "label": "P75",
+      "nurses": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "changed": 0,
+      "current": false
+    },
+    {
+      "level": 0.8,
+      "label": "P80",
+      "nurses": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "changed": 0,
+      "current": true
+    },
+    {
+      "level": 0.9,
+      "label": "P90",
+      "nurses": [
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "changed": 7,
+      "current": false
+    }
+  ],
+  "calls": [
+    {
+      "n": 1,
+      "stage": true,
+      "cause": "FIRE",
+      "red": 2,
+      "yellow": 3,
+      "green": 1,
+      "eta_min": 30
+    },
+    {
+      "n": 2,
+      "stage": false,
+      "cause": "RTA",
+      "red": 1,
+      "yellow": 2,
+      "green": 1,
+      "eta_min": 15
+    },
+    {
+      "n": 3,
+      "stage": false,
+      "cause": "COLLAPSE",
+      "red": 3,
+      "yellow": 4,
+      "green": 2,
+      "eta_min": 45
+    },
+    {
+      "n": 4,
+      "stage": false,
+      "cause": "HAZMAT",
+      "red": 0,
+      "yellow": 1,
+      "green": 2,
+      "eta_min": 60
+    }
+  ],
+  "signals": [
+    {
+      "id": "S001",
+      "received_at": "2026-12-02T13:21:12+03:00",
+      "counts": {
+        "red": 2,
+        "yellow": 3,
+        "green": 1
+      },
+      "total": 6,
+      "cause": "FIRE",
+      "eta_min": 30,
+      "acks_aa": 6,
+      "arrived": null,
+      "status": "active",
+      "ack_at": "2026-12-02T13:21:12+03:00",
+      "replaces": null,
+      "replaced_by": null,
+      "cancelled_at": null
+    }
+  ],
+  "ledger": {
+    "a": 8,
+    "b": 2,
+    "mean": 0.8,
+    "mean_pct": 80,
+    "calls": 0,
+    "reported": 0,
+    "arrived": 0
+  },
+  "requests": [
+    {
+      "id": "R001",
+      "shift_key": "26/11 23:00",
+      "shift_label_ar": "الخميس 26/11 · من 23:00 حتى 07:00",
+      "shift_label_en": "Thursday 26/11 · 23:00 to 07:00",
+      "unit_ar": "العناية المركزة",
+      "unit_en": "ICU",
+      "requester_role": "icu",
+      "owner_role": "nursing",
+      "extra": 1,
+      "needed": 9,
+      "roster": 8,
+      "p_short": 31.1,
+      "p_short_plus1": 9.1,
+      "reason_ar": "الحاجة 9 ممرضين والجدول 8، واحتمال النقص 31.1%، بعد النداء S001.",
+      "reason_en": "9 nurses needed and 8 on the roster; odds of a shortfall 31.1%, after call S001.",
+      "signal_id": "S001",
+      "status": "pending",
+      "created_at": "2026-12-02T13:21:12+03:00",
+      "decided_at": null,
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-02T13:21:12+03:00",
+          "role": "icu",
+          "note_ar": "طلب ممرض إضافي",
+          "note_en": "Extra nurse requested"
+        }
+      ],
+      "nurses": [],
+      "nurse": null
+    }
+  ],
+  "nurse_pool": [
+    {
+      "id": "N-014",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "مجمع التمريض",
+      "pool_en": "Nursing pool",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-021",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "مجمع التمريض",
+      "pool_en": "Nursing pool",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-027",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "احتياط العناية",
+      "pool_en": "ICU reserve",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-033",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "مجمع التمريض",
+      "pool_en": "Nursing pool",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-038",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "احتياط العناية",
+      "pool_en": "ICU reserve",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-042",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "قائمة العمل الإضافي",
+      "pool_en": "Overtime list",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-047",
+      "qual": "general",
+      "qual_ar": "تمريض عام",
+      "qual_en": "General nursing",
+      "pool_ar": "الأقسام الداخلية",
+      "pool_en": "Inpatient wards",
+      "eligible": false,
+      "assigned": []
+    },
+    {
+      "id": "N-052",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "قائمة العمل الإضافي",
+      "pool_en": "Overtime list",
+      "eligible": true,
+      "assigned": []
+    },
+    {
+      "id": "N-058",
+      "qual": "general",
+      "qual_ar": "تمريض عام",
+      "qual_en": "General nursing",
+      "pool_ar": "مجمع التمريض",
+      "pool_en": "Nursing pool",
+      "eligible": false,
+      "assigned": []
+    },
+    {
+      "id": "N-063",
+      "qual": "icu",
+      "qual_ar": "تمريض عناية حثيثة",
+      "qual_en": "ICU nursing",
+      "pool_ar": "مجمع التمريض",
+      "pool_en": "Nursing pool",
+      "eligible": true,
+      "assigned": []
+    }
+  ],
+  "census": {
+    "base": 14,
+    "admitted": 0,
+    "discharged": 0,
+    "transferred_out": 0,
+    "now": 14,
+    "planned_out": 0
+  },
+  "census_updates": [],
+  "or_lists": [],
+  "or_ledger": {
+    "a": 0.93,
+    "b": 9.07,
+    "mean": 0.093,
+    "mean_pct": 9.3,
+    "lists": 0,
+    "booked": 0,
+    "cancelled": 0
+  },
+  "ledger_priors": {
+    "amb": {
+      "a": 8,
+      "b": 2
+    },
+    "or": {
+      "a": 0.93,
+      "b": 9.07
+    }
+  },
+  "or_script": [
+    {
+      "n": 1,
+      "type": "CARDIAC",
+      "type_ar": "عملية قلب",
+      "type_en": "Heart surgery",
+      "start_label_ar": "الجمعة 27/11 · 08:00",
+      "start_label_en": "Friday 27/11 · 08:00",
+      "duration_min": 240
+    },
+    {
+      "n": 2,
+      "type": "NEURO",
+      "type_ar": "عملية دماغ",
+      "type_en": "Brain surgery",
+      "start_label_ar": "الجمعة 27/11 · 08:30",
+      "start_label_en": "Friday 27/11 · 08:30",
+      "duration_min": 180
+    },
+    {
+      "n": 3,
+      "type": "CARDIAC",
+      "type_ar": "عملية قلب",
+      "type_en": "Heart surgery",
+      "start_label_ar": "الجمعة 27/11 · 10:00",
+      "start_label_en": "Friday 27/11 · 10:00",
+      "duration_min": 240
+    },
+    {
+      "n": 4,
+      "type": "NEURO",
+      "type_ar": "عملية دماغ",
+      "type_en": "Brain surgery",
+      "start_label_ar": "الجمعة 27/11 · 11:00",
+      "start_label_en": "Friday 27/11 · 11:00",
+      "duration_min": 180
+    }
+  ],
+  "network": null,
+  "transfers": [],
+  "params": [
+    {
+      "key": "capacity",
+      "value": 20,
+      "label_ar": "أسرّة العناية",
+      "source_ar": "عناية محاكاة بـ 20 سريرًا، كما في الديك",
+      "kind": "given",
+      "range": [
+        1,
+        200
+      ]
+    },
+    {
+      "key": "ratio",
+      "value": 2,
+      "label_ar": "مرضى لكل ممرض في العناية",
+      "source_ar": "المجلس التمريضي الأردني 2008، كما في الديك",
+      "kind": "given",
+      "range": [
+        1,
+        6
+      ]
+    },
+    {
+      "key": "rosterDay",
+      "value": 9,
+      "label_ar": "ممرضون على جدول 07:00",
+      "source_ar": "جدول مثال (9 / 8 / 8). في التجربة: جدول الوحدة",
+      "kind": "example",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "key": "rosterEve",
+      "value": 8,
+      "label_ar": "ممرضون على جدول 15:00",
+      "source_ar": "جدول مثال",
+      "kind": "example",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "key": "rosterNight",
+      "value": 8,
+      "label_ar": "ممرضون على جدول 23:00",
+      "source_ar": "جدول مثال",
+      "kind": "example",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "key": "census",
+      "value": 14,
+      "label_ar": "مرضى العناية الآن",
+      "source_ar": "افتراض سيناريو العرض. في التجربة يأتي من خط حكيم",
+      "kind": "assumption",
+      "range": [
+        0,
+        200
+      ]
+    },
+    {
+      "key": "admitsPerDay",
+      "value": 4.5,
+      "label_ar": "دخولات عادية للعناية باليوم",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "key": "meanLosDays",
+      "value": 3.5,
+      "label_ar": "متوسط البقاء في العناية (يوم)",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0.2,
+        60
+      ]
+    },
+    {
+      "key": "priorA",
+      "value": 8,
+      "label_ar": "بداية تقدير الوصول: وصلوا",
+      "source_ar": "افتراضنا من الديك: Beta(8,2) = 80%",
+      "kind": "team",
+      "range": [
+        0.1,
+        1000
+      ]
+    },
+    {
+      "key": "priorB",
+      "value": 2,
+      "label_ar": "بداية تقدير الوصول: لم يصلوا",
+      "source_ar": "افتراضنا من الديك",
+      "kind": "team",
+      "range": [
+        0.1,
+        1000
+      ]
+    },
+    {
+      "key": "qRed",
+      "value": 0.6,
+      "label_ar": "احتمال دخول العناية · أحمر",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "qYellow",
+      "value": 0.2,
+      "label_ar": "احتمال دخول العناية · أصفر",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "qGreen",
+      "value": 0.02,
+      "label_ar": "احتمال دخول العناية · أخضر",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "edDelayMinH",
+      "value": 1,
+      "label_ar": "من الطوارئ إلى العناية: أقل مدة (ساعة)",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        48
+      ]
+    },
+    {
+      "key": "edDelayMaxH",
+      "value": 3,
+      "label_ar": "من الطوارئ إلى العناية: أطول مدة (ساعة)",
+      "source_ar": "افتراض",
+      "kind": "assumption",
+      "range": [
+        0,
+        48
+      ]
+    },
+    {
+      "key": "level",
+      "value": 0.8,
+      "label_ar": "مستوى التخطيط",
+      "source_ar": "P80 افتراضيًا، والمستشفى يختار",
+      "kind": "choice",
+      "range": [
+        0.5,
+        0.99
+      ]
+    },
+    {
+      "key": "futures",
+      "value": 2000,
+      "label_ar": "عدد المستقبلات لكل تحديث",
+      "source_ar": "2,000 كما في الديك",
+      "kind": "choice",
+      "range": [
+        200,
+        20000
+      ]
+    },
+    {
+      "key": "seed",
+      "value": 20261126,
+      "label_ar": "البذرة العشوائية",
+      "source_ar": "رقم ثابت حتى تعطي المدخلات نفسها النتيجة نفسها",
+      "kind": "choice",
+      "range": [
+        0,
+        4294967295
+      ]
+    },
+    {
+      "key": "orCancelA",
+      "value": 0.93,
+      "label_ar": "بداية تقدير إلغاء العمليات: أُلغيت",
+      "source_ar": "مستشفى الجامعة الأردنية 2012–2016: أُلغيت 9.3% من العمليات المجدولة (PMID 28835881). قوة التقدير 10 مثل تقدير الإسعاف: افتراض الفريق",
+      "kind": "team",
+      "range": [
+        0.1,
+        1000
+      ]
+    },
+    {
+      "key": "orCancelB",
+      "value": 9.07,
+      "label_ar": "بداية تقدير إلغاء العمليات: لم تُلغَ",
+      "source_ar": "Beta(0.93, 9.07) متوسطه 9.3% من المصدر نفسه، وقوته 10 افتراض الفريق",
+      "kind": "team",
+      "range": [
+        0.1,
+        1000
+      ]
+    },
+    {
+      "key": "qCardiac",
+      "value": 0.9,
+      "label_ar": "احتمال دخول العناية · عملية قلب",
+      "source_ar": "افتراض: معظم عمليات القلب المجدولة تنتقل إلى العناية بعدها. في التجربة يُقاس من سجل المستشفى",
+      "kind": "assumption",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "qNeuro",
+      "value": 0.6,
+      "label_ar": "احتمال دخول العناية · عملية دماغ",
+      "source_ar": "افتراض: كثير من عمليات الدماغ المجدولة تنتقل إلى العناية بعدها، لا كلها. في التجربة يُقاس من سجل المستشفى",
+      "kind": "assumption",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "networkFutures",
+      "value": 600,
+      "label_ar": "عدد المستقبلات لكل مستشفى في الشبكة",
+      "source_ar": "600 لكل مستشفى حتى يبقى كل تحديث سريعًا. هذه العناية تبقى على 2,000",
+      "kind": "choice",
+      "range": [
+        200,
+        20000
+      ]
+    }
+  ],
+  "hl7_recent": [
+    {
+      "control_id": "S001-6",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "green",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 6,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-6|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|6/6|GREEN|FIRE|30"
+    },
+    {
+      "control_id": "S001-5",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 5,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-5|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|5/6|YELLOW|FIRE|30"
+    },
+    {
+      "control_id": "S001-4",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 4,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-4|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|4/6|YELLOW|FIRE|30"
+    },
+    {
+      "control_id": "S001-3",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 3,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-3|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|3/6|YELLOW|FIRE|30"
+    },
+    {
+      "control_id": "S001-2",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "red",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 2,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-2|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|2/6|RED|FIRE|30"
+    },
+    {
+      "control_id": "S001-1",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "red",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "at": "2026-12-02T13:21:12+03:00",
+      "signal_id": "S001",
+      "batch_id": null,
+      "op_type": null,
+      "census_event": null,
+      "index": 1,
+      "total": 6,
+      "reason_ar": null,
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132112||ADT^A14^ADT_A05|S001-1|P|2.5\rEVN|A14|20261202132112\rPV1|1|E|ICU\rZPA|S001|1/6|RED|FIRE|30"
+    }
+  ],
+  "choices": {
+    "causes": [
+      {
+        "code": "FIRE",
+        "label_ar": "حريق",
+        "label_en": "Fire"
+      },
+      {
+        "code": "RTA",
+        "label_ar": "حادث سير",
+        "label_en": "Road traffic collision"
+      },
+      {
+        "code": "COLLAPSE",
+        "label_ar": "انهيار مبنى",
+        "label_en": "Building collapse"
+      },
+      {
+        "code": "HAZMAT",
+        "label_ar": "مواد خطرة",
+        "label_en": "Gas leak / hazardous materials"
+      },
+      {
+        "code": "OTHER",
+        "label_ar": "غير ذلك",
+        "label_en": "Other"
+      }
+    ],
+    "etas": [
+      {
+        "min": 15,
+        "label_ar": "15 دقيقة",
+        "label_en": "15 minutes"
+      },
+      {
+        "min": 30,
+        "label_ar": "30 دقيقة",
+        "label_en": "30 minutes"
+      },
+      {
+        "min": 45,
+        "label_ar": "45 دقيقة",
+        "label_en": "45 minutes"
+      },
+      {
+        "min": 60,
+        "label_ar": "ساعة أو أكثر",
+        "label_en": "an hour or more"
+      }
+    ],
+    "max_per_colour": 60,
+    "or_types": [
+      {
+        "code": "CARDIAC",
+        "label_ar": "عملية قلب",
+        "label_en": "Heart surgery"
+      },
+      {
+        "code": "NEURO",
+        "label_ar": "عملية دماغ",
+        "label_en": "Brain surgery"
+      }
+    ]
+  },
+  "log_recent": [
+    {
+      "seq": 23,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "feed",
+      "connected": false
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "request",
+      "request_id": "R001",
+      "shift_key": "26/11 23:00",
+      "extra": 1,
+      "needed": 9,
+      "roster": 8,
+      "signal_id": "S001"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "prealert",
+      "signal_id": "S001",
+      "counts": {
+        "red": 2,
+        "yellow": 3,
+        "green": 1
+      },
+      "cause": "FIRE",
+      "eta_min": 30,
+      "acks_aa": 6,
+      "acks_ar": 0
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "forecast",
+      "reason": "prealert",
+      "tonight": {
+        "p80": 17,
+        "nurses_needed": 9,
+        "roster": 8,
+        "gap": 1,
+        "p_short": 31.1
+      },
+      "census_now": 14,
+      "ms": 29
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N009",
+      "shift_key": "27/11 15:00",
+      "level": "warn",
+      "p_short": 35.6,
+      "threshold": 25,
+      "cause": "S001",
+      "reason": "prealert"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N008",
+      "shift_key": "26/11 23:00",
+      "level": "warn",
+      "p_short": 31.1,
+      "threshold": 25,
+      "cause": "S001",
+      "reason": "prealert"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N007",
+      "shift_key": "26/11 15:00",
+      "level": "warn",
+      "p_short": 26.6,
+      "threshold": 25,
+      "cause": "S001",
+      "reason": "prealert"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-6",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "green",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-5",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-4",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-3",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "yellow",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-2",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "red",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "hl7",
+      "control_id": "S001-1",
+      "type": "ADT^A14^ADT_A05",
+      "kind": "prealert",
+      "triage": "red",
+      "ack": "AA",
+      "counted": true,
+      "duplicate": false,
+      "reason_code": null
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "forecast",
+      "reason": "reset",
+      "tonight": {
+        "p80": 16,
+        "nurses_needed": 8,
+        "roster": 8,
+        "gap": 0,
+        "p_short": 12.1
+      },
+      "census_now": 14,
+      "ms": 16
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N006",
+      "shift_key": "28/11 23:00",
+      "level": "warn",
+      "p_short": 30.4,
+      "threshold": 25,
+      "cause": null,
+      "reason": "reset"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N005",
+      "shift_key": "28/11 15:00",
+      "level": "warn",
+      "p_short": 28.9,
+      "threshold": 25,
+      "cause": null,
+      "reason": "reset"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N004",
+      "shift_key": "27/11 23:00",
+      "level": "warn",
+      "p_short": 25.8,
+      "threshold": 25,
+      "cause": null,
+      "reason": "reset"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "reset"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "forecast",
+      "reason": "start",
+      "tonight": {
+        "p80": 16,
+        "nurses_needed": 8,
+        "roster": 8,
+        "gap": 0,
+        "p_short": 12.1
+      },
+      "census_now": 14,
+      "ms": 25
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-02T13:21:12+03:00",
+      "actor": "unauthenticated (SIMULATION)",
+      "mode": "SIMULATION",
+      "event": "alert",
+      "alert_id": "N003",
+      "shift_key": "28/11 23:00",
+      "level": "warn",
+      "p_short": 30.4,
+      "threshold": 25,
+      "cause": null,
+      "reason": "start"
+    }
+  ],
+  "users": [
+    {
+      "id": "U-101",
+      "role": "icu",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-102",
+      "role": "icu",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-103",
+      "role": "icu",
+      "hospital": "A",
+      "status": "inactive",
+      "changed": false
+    },
+    {
+      "id": "U-201",
+      "role": "nursing",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-202",
+      "role": "nursing",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-301",
+      "role": "beds",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-302",
+      "role": "beds",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    },
+    {
+      "id": "U-401",
+      "role": "admin",
+      "hospital": "A",
+      "status": "active",
+      "changed": false
+    }
+  ],
+  "audit": [
+    {
+      "seq": 23,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "feed",
+      "action_ar": "قُطع خط حكيم (تجربة الأدوار)",
+      "action_en": "Hakeem feed cut (demo)",
+      "detail": {
+        "event": "feed",
+        "connected": false
+      }
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": "icu",
+      "hospital": "A",
+      "event": "request",
+      "action_ar": "طلب ممرض إضافي (1) لمناوبة 26/11 23:00 · R001",
+      "action_en": "Extra nurse requested (1) for the 26/11 23:00 shift · R001",
+      "detail": {
+        "event": "request",
+        "request_id": "R001",
+        "shift_key": "26/11 23:00",
+        "extra": 1,
+        "needed": 9,
+        "roster": 8,
+        "signal_id": "S001"
+      }
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": "ems",
+      "hospital": "A",
+      "event": "prealert",
+      "action_ar": "نداء من الدفاع المدني: 6 مصابين (أحمر 2، أصفر 3، أخضر 1)، الوصول خلال 30 دقيقة · S001",
+      "action_en": "Civil Defence call: 6 casualties (red 2, yellow 3, green 1), arriving in 30 min · S001",
+      "detail": {
+        "event": "prealert",
+        "signal_id": "S001",
+        "counts": {
+          "red": 2,
+          "yellow": 3,
+          "green": 1
+        },
+        "cause": "FIRE",
+        "eta_min": 30,
+        "acks_aa": 6,
+        "acks_ar": 0
+      }
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "forecast",
+      "action_ar": "حُسب التوقع من جديد: احتمال النقص الليلة 31.1%",
+      "action_en": "Forecast recomputed: tonight's shortfall odds 31.1%",
+      "detail": {
+        "event": "forecast",
+        "reason": "prealert",
+        "tonight": {
+          "p80": 17,
+          "nurses_needed": 9,
+          "roster": 8,
+          "gap": 1,
+          "p_short": 31.1
+        },
+        "census_now": 14,
+        "ms": 29
+      }
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 27/11 15:00: احتمال النقص 35.6%",
+      "action_en": "Alert for the 27/11 15:00 shift: shortfall odds 35.6%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N009",
+        "shift_key": "27/11 15:00",
+        "level": "warn",
+        "p_short": 35.6,
+        "threshold": 25,
+        "cause": "S001",
+        "reason": "prealert"
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 26/11 23:00: احتمال النقص 31.1%",
+      "action_en": "Alert for the 26/11 23:00 shift: shortfall odds 31.1%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N008",
+        "shift_key": "26/11 23:00",
+        "level": "warn",
+        "p_short": 31.1,
+        "threshold": 25,
+        "cause": "S001",
+        "reason": "prealert"
+      }
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 26/11 15:00: احتمال النقص 26.6%",
+      "action_en": "Alert for the 26/11 15:00 shift: shortfall odds 26.6%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N007",
+        "shift_key": "26/11 15:00",
+        "level": "warn",
+        "p_short": 26.6,
+        "threshold": 25,
+        "cause": "S001",
+        "reason": "prealert"
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-6",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "green",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-5",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "yellow",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-4",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "yellow",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-3",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "yellow",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-2",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "red",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "hl7",
+      "action_ar": "رسالة HL7 واردة (ADT^A14^ADT_A05)، الرد AA",
+      "action_en": "HL7 message in (ADT^A14^ADT_A05), answered AA",
+      "detail": {
+        "event": "hl7",
+        "control_id": "S001-1",
+        "type": "ADT^A14^ADT_A05",
+        "kind": "prealert",
+        "triage": "red",
+        "ack": "AA",
+        "counted": true,
+        "duplicate": false,
+        "reason_code": null
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "forecast",
+      "action_ar": "حُسب التوقع من جديد: احتمال النقص الليلة 12.1%",
+      "action_en": "Forecast recomputed: tonight's shortfall odds 12.1%",
+      "detail": {
+        "event": "forecast",
+        "reason": "reset",
+        "tonight": {
+          "p80": 16,
+          "nurses_needed": 8,
+          "roster": 8,
+          "gap": 0,
+          "p_short": 12.1
+        },
+        "census_now": 14,
+        "ms": 16
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 28/11 23:00: احتمال النقص 30.4%",
+      "action_en": "Alert for the 28/11 23:00 shift: shortfall odds 30.4%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N006",
+        "shift_key": "28/11 23:00",
+        "level": "warn",
+        "p_short": 30.4,
+        "threshold": 25,
+        "cause": null,
+        "reason": "reset"
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 28/11 15:00: احتمال النقص 28.9%",
+      "action_en": "Alert for the 28/11 15:00 shift: shortfall odds 28.9%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N005",
+        "shift_key": "28/11 15:00",
+        "level": "warn",
+        "p_short": 28.9,
+        "threshold": 25,
+        "cause": null,
+        "reason": "reset"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 27/11 23:00: احتمال النقص 25.8%",
+      "action_en": "Alert for the 27/11 23:00 shift: shortfall odds 25.8%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N004",
+        "shift_key": "27/11 23:00",
+        "level": "warn",
+        "p_short": 25.8,
+        "threshold": 25,
+        "cause": null,
+        "reason": "reset"
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "reset",
+      "action_ar": "أُعيدت المحاكاة إلى بدايتها",
+      "action_en": "Simulation reset",
+      "detail": {
+        "event": "reset"
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "forecast",
+      "action_ar": "حُسب التوقع من جديد: احتمال النقص الليلة 12.1%",
+      "action_en": "Forecast recomputed: tonight's shortfall odds 12.1%",
+      "detail": {
+        "event": "forecast",
+        "reason": "start",
+        "tonight": {
+          "p80": 16,
+          "nurses_needed": 8,
+          "roster": 8,
+          "gap": 0,
+          "p_short": 12.1
+        },
+        "census_now": 14,
+        "ms": 25
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 28/11 23:00: احتمال النقص 30.4%",
+      "action_en": "Alert for the 28/11 23:00 shift: shortfall odds 30.4%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N003",
+        "shift_key": "28/11 23:00",
+        "level": "warn",
+        "p_short": 30.4,
+        "threshold": 25,
+        "cause": null,
+        "reason": "start"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 28/11 15:00: احتمال النقص 28.9%",
+      "action_en": "Alert for the 28/11 15:00 shift: shortfall odds 28.9%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N002",
+        "shift_key": "28/11 15:00",
+        "level": "warn",
+        "p_short": 28.9,
+        "threshold": 25,
+        "cause": null,
+        "reason": "start"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": "A",
+      "event": "alert",
+      "action_ar": "تنبيه لمناوبة 27/11 23:00: احتمال النقص 25.8%",
+      "action_en": "Alert for the 27/11 23:00 shift: shortfall odds 25.8%",
+      "detail": {
+        "event": "alert",
+        "alert_id": "N001",
+        "shift_key": "27/11 23:00",
+        "level": "warn",
+        "p_short": 25.8,
+        "threshold": 25,
+        "cause": null,
+        "reason": "start"
+      }
+    },
+    {
+      "seq": 1,
+      "at": "2026-12-02T13:21:12+03:00",
+      "role": null,
+      "hospital": null,
+      "event": "server_start",
+      "action_ar": "بدء تشغيل خادم تبيان",
+      "action_en": "Tebyan server started",
+      "detail": {
+        "event": "server_start",
+        "node": "v22.23.0"
+      }
+    }
+  ],
+  "health": {
+    "service": {
+      "ok": true
+    },
+    "data": {
+      "fresh": false,
+      "data_at": "2026-12-02T13:21:12+03:00",
+      "feed_connected": false
+    },
+    "engine": {
+      "ok": false,
+      "ms": 29,
+      "futures": 2000,
+      "run_at": null
+    },
+    "app_version": "0.1.0",
+    "model_version": "appendix-a.838d2878",
+    "last_check": {
+      "at": "2026-12-02T12:30:39+03:00",
+      "build_id": "20261202-1230-fix-s2",
+      "tests": 150,
+      "pass": 142,
+      "fail": 8,
+      "report": "test-report.txt"
+    }
+  },
+  "hospitals": [
+    {
+      "id": "A",
+      "name_ar": "مستشفى أ",
+      "name_en": "Hospital A",
+      "self": true,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 20,
+          "ratio": 2,
+          "roster": {
+            "day": 9,
+            "eve": 8,
+            "night": 8
+          },
+          "census_now": 14
+        }
+      ],
+      "data": {
+        "kind": "live",
+        "fresh": false,
+        "data_at": "2026-12-02T13:21:12+03:00"
+      },
+      "integration": {
+        "status": "cut",
+        "status_ar": "مقطوع · لا تصل رسائل حكيم",
+        "status_en": "Cut · no Hakeem messages arrive",
+        "message_at": "2026-12-02T13:21:12+03:00"
+      }
+    },
+    {
+      "id": "B",
+      "name_ar": "مستشفى ب",
+      "name_en": "Hospital B",
+      "self": false,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 12,
+          "ratio": 2,
+          "roster": {
+            "day": 5,
+            "eve": 5,
+            "night": 5
+          },
+          "census_now": 10
+        }
+      ],
+      "data": {
+        "kind": "assumption",
+        "fresh": null,
+        "data_at": null
+      },
+      "integration": {
+        "status": "demo",
+        "status_ar": "مستشفى وهمي للعرض: لا تكامل حقيقي، وكل أرقامه افتراض",
+        "status_en": "A fictional hospital for the demo: no real integration; every number is an assumption",
+        "message_at": null
+      }
+    },
+    {
+      "id": "C",
+      "name_ar": "مستشفى ج",
+      "name_en": "Hospital C",
+      "self": false,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 24,
+          "ratio": 2,
+          "roster": {
+            "day": 11,
+            "eve": 10,
+            "night": 10
+          },
+          "census_now": 15
+        }
+      ],
+      "data": {
+        "kind": "assumption",
+        "fresh": null,
+        "data_at": null
+      },
+      "integration": {
+        "status": "demo",
+        "status_ar": "مستشفى وهمي للعرض: لا تكامل حقيقي، وكل أرقامه افتراض",
+        "status_en": "A fictional hospital for the demo: no real integration; every number is an assumption",
+        "message_at": null
+      }
+    },
+    {
+      "id": "D",
+      "name_ar": "مستشفى د",
+      "name_en": "Hospital D",
+      "self": false,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 10,
+          "ratio": 2,
+          "roster": {
+            "day": 4,
+            "eve": 4,
+            "night": 4
+          },
+          "census_now": 8
+        }
+      ],
+      "data": {
+        "kind": "assumption",
+        "fresh": null,
+        "data_at": null
+      },
+      "integration": {
+        "status": "demo",
+        "status_ar": "مستشفى وهمي للعرض: لا تكامل حقيقي، وكل أرقامه افتراض",
+        "status_en": "A fictional hospital for the demo: no real integration; every number is an assumption",
+        "message_at": null
+      }
+    },
+    {
+      "id": "E",
+      "name_ar": "مستشفى هـ",
+      "name_en": "Hospital E",
+      "self": false,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 16,
+          "ratio": 2,
+          "roster": {
+            "day": 8,
+            "eve": 7,
+            "night": 7
+          },
+          "census_now": 11
+        }
+      ],
+      "data": {
+        "kind": "assumption",
+        "fresh": null,
+        "data_at": null
+      },
+      "integration": {
+        "status": "demo",
+        "status_ar": "مستشفى وهمي للعرض: لا تكامل حقيقي، وكل أرقامه افتراض",
+        "status_en": "A fictional hospital for the demo: no real integration; every number is an assumption",
+        "message_at": null
+      }
+    },
+    {
+      "id": "F",
+      "name_ar": "مستشفى و",
+      "name_en": "Hospital F",
+      "self": false,
+      "units": [
+        {
+          "id": "icu",
+          "name_ar": "العناية المركزة",
+          "name_en": "ICU",
+          "capacity": 8,
+          "ratio": 2,
+          "roster": {
+            "day": 4,
+            "eve": 3,
+            "night": 3
+          },
+          "census_now": 5
+        }
+      ],
+      "data": {
+        "kind": "assumption",
+        "fresh": null,
+        "data_at": null
+      },
+      "integration": {
+        "status": "demo",
+        "status_ar": "مستشفى وهمي للعرض: لا تكامل حقيقي، وكل أرقامه افتراض",
+        "status_en": "A fictional hospital for the demo: no real integration; every number is an assumption",
+        "message_at": null
+      }
+    }
+  ],
+  "role": null,
+  "receiver": {
+    "accepting": false
+  }
+}
