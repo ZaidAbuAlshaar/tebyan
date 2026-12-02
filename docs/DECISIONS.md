@@ -786,4 +786,4 @@ The team said the v1 film's voice was dead and robotic, there was no music to fe
     - **GitHub:** https://github.com/kurdim12/tebyan (private), branch main.
       - Build output, backups, rendered films, graded clips and unused media candidates are left out (`.gitignore`).
       - A secret scan of the committed files found no credentials.
-    - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime).
+    - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime). The hosted copy was redeployed at the user's word («Redeploy it») as version 724364b0; its console files match this PC's.

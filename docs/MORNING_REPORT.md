@@ -111,6 +111,7 @@ You said the UI, the UX and the roles were not arranged. I reviewed all six role
 - **Checks:** 186 of 186 tests; I walked the flow in the app (call → request → the request at the top of nursing).
 - **GitHub:** https://github.com/kurdim12/tebyan (private). Build output, backups, renders and unused media are left out; a scan found no keys or passwords in what was pushed.
 - **The tech stack, the models and the AI used:** `docs/TECH_STACK.md`. The product uses no AI at runtime.
+- **Hosted link:** redeployed with the new UI (version 724364b0); its files match this PC byte for byte.
 - **Decision:** 137.
 
 ## Still open
