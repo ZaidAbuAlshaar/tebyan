@@ -1,0 +1,549 @@
+{
+ "lang": "en",
+ "fps": 30,
+ "total": 3073,
+ "audio": "audio/explain-en.wav",
+ "drop": 1520,
+ "stop": 3025,
+ "downbeats": [
+  14,
+  80,
+  145,
+  211,
+  276,
+  342,
+  407,
+  473,
+  538,
+  604,
+  669,
+  734,
+  800,
+  865,
+  931,
+  996,
+  1062,
+  1127,
+  1193,
+  1258,
+  1324,
+  1389,
+  1454,
+  1520,
+  1585,
+  1651,
+  1716,
+  1782,
+  1847,
+  1913,
+  1978,
+  2044,
+  2109,
+  2174,
+  2240,
+  2305,
+  2371,
+  2436,
+  2502,
+  2567,
+  2633,
+  2698,
+  2764,
+  2829,
+  2894,
+  2960,
+  3025
+ ],
+ "lines": [
+  {
+   "block": 0,
+   "start": 36,
+   "end": 270,
+   "beats": [
+    {
+     "at": 36,
+     "kind": "a",
+     "text": "Before every shift, Tebyan knows",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 107,
+     "kind": "a",
+     "text": "how many beds… and how many nurses.",
+     "detail": "the ICU will need",
+     "chips": []
+    },
+    {
+     "at": 198,
+     "kind": "a",
+     "text": "Our business model… in nine questions.",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 1,
+   "start": 292,
+   "end": 665,
+   "beats": [
+    {
+     "at": 292,
+     "kind": "q",
+     "text": "Who pays?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 316,
+     "kind": "a",
+     "text": "The Ministry of Health",
+     "detail": "through EHS, then private hospitals",
+     "chips": []
+    },
+    {
+     "at": 437,
+     "kind": "q",
+     "text": "Who uses it?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 479,
+     "kind": "a",
+     "text": "Charge nurses + bed managers",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 543,
+     "kind": "a",
+     "text": "First: 4 public hospitals",
+     "detail": "above 90% occupancy",
+     "chips": [
+      "data 2024"
+     ]
+    }
+   ]
+  },
+  {
+   "block": 2,
+   "start": 674,
+   "end": 908,
+   "beats": [
+    {
+     "at": 674,
+     "kind": "q",
+     "text": "Why would they choose us?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 718,
+     "kind": "a",
+     "text": "The gap shows up… while it can still be filled.",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 809,
+     "kind": "a",
+     "text": "33% fewer extra shifts",
+     "detail": null,
+     "chips": [
+      "simulation, P50"
+     ]
+    }
+   ]
+  },
+  {
+   "block": 3,
+   "start": 936,
+   "end": 1113,
+   "beats": [
+    {
+     "at": 936,
+     "kind": "q",
+     "text": "How do we reach them?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 965,
+     "kind": "a",
+     "text": "EHS: pilot → contract",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1039,
+     "kind": "a",
+     "text": "Then private hospitals → the Gulf",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 4,
+   "start": 1131,
+   "end": 1468,
+   "beats": [
+    {
+     "at": 1131,
+     "kind": "q",
+     "text": "How do we earn their trust?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1177,
+     "kind": "a",
+     "text": "A 90-day pilot… free",
+     "detail": "grant-funded",
+     "chips": []
+    },
+    {
+     "at": 1259,
+     "kind": "a",
+     "text": "Targets sealed on day one",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1330,
+     "kind": "a",
+     "text": "Met? An annual contract.",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1394,
+     "kind": "a",
+     "text": "Missed? We stop… and publish.",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 5,
+   "start": 1530,
+   "end": 1843,
+   "beats": [
+    {
+     "at": 1530,
+     "kind": "q",
+     "text": "How much?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1562,
+     "kind": "a",
+     "text": "JOD 3 per bed per month",
+     "detail": null,
+     "chips": [
+      "proposed"
+     ]
+    },
+    {
+     "at": 1659,
+     "kind": "a",
+     "text": "A 200-bed hospital = JOD 7,200 a year",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1785,
+     "kind": "a",
+     "text": "Break-even: about 7 hospitals",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 6,
+   "start": 1860,
+   "end": 2119,
+   "beats": [
+    {
+     "at": 1860,
+     "kind": "q",
+     "text": "What do we build on?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1901,
+     "kind": "a",
+     "text": "A forecasting engine → Hakeem over HL7",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 1989,
+     "kind": "a",
+     "text": "A validation protocol, tested",
+     "detail": "on about 90 NHS trusts in England",
+     "chips": [
+      "tested"
+     ]
+    }
+   ]
+  },
+  {
+   "block": 7,
+   "start": 2132,
+   "end": 2283,
+   "beats": [
+    {
+     "at": 2132,
+     "kind": "q",
+     "text": "What do we do every day?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2180,
+     "kind": "a",
+     "text": "Forecast…",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2202,
+     "kind": "a",
+     "text": "measure our accuracy…",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2241,
+     "kind": "a",
+     "text": "and set up each new hospital.",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 8,
+   "start": 2300,
+   "end": 2557,
+   "beats": [
+    {
+     "at": 2300,
+     "kind": "q",
+     "text": "Who's with us?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2333,
+     "kind": "a",
+     "text": "EHS · MoH Digital Health Centre · Private Hospitals Association",
+     "detail": null,
+     "chips": [
+      "targets"
+     ]
+    },
+    {
+     "at": 2492,
+     "kind": "a",
+     "text": "On Jordanian Nursing Council standards",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 9,
+   "start": 2573,
+   "end": 2778,
+   "beats": [
+    {
+     "at": 2573,
+     "kind": "q",
+     "text": "What does it cost?",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2616,
+     "kind": "a",
+     "text": "About JOD 44,000 a year",
+     "detail": "a team of 3 + hosting and accounting",
+     "chips": [
+      "our plan"
+     ]
+    },
+    {
+     "at": 2706,
+     "kind": "a",
+     "text": "The pilot: JOD 15,000",
+     "detail": "grant-funded",
+     "chips": []
+    }
+   ]
+  },
+  {
+   "block": 10,
+   "start": 2793,
+   "end": 2949,
+   "beats": [
+    {
+     "at": 2793,
+     "kind": "t",
+     "text": "Sold to hospitals.",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2829,
+     "kind": "t",
+     "text": "Used at the nurses' station.",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2871,
+     "kind": "t",
+     "text": "Priced per bed.",
+     "detail": null,
+     "chips": []
+    },
+    {
+     "at": 2909,
+     "kind": "n",
+     "text": "Tebyan",
+     "detail": null,
+     "chips": []
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  "",
+  "Customer segments",
+  "Value proposition",
+  "Channels",
+  "Customer relationships",
+  "Revenue streams",
+  "Key resources",
+  "Key activities",
+  "Key partners",
+  "Cost structure"
+ ],
+ "icons": [
+  "",
+  "target",
+  "gem",
+  "share",
+  "people",
+  "chart",
+  "layers",
+  "gear",
+  "link",
+  "stack"
+ ],
+ "cards": [
+  null,
+  {
+   "head": "MoH pays · nurses use it",
+   "sub": "First: 4 MoH hospitals above 90% occupancy"
+  },
+  {
+   "head": "Gaps found while they can still be filled",
+   "sub": "33% fewer extra shifts (simulation, P50)"
+  },
+  {
+   "head": "EHS: pilot → contract",
+   "sub": "Then private hospitals direct, then the GCC"
+  },
+  {
+   "head": "90-day pilot, free (grant)",
+   "sub": "Sealed targets: contract, or we stop and publish"
+  },
+  {
+   "head": "JOD 3 per bed per month",
+   "sub": "Break-even: about 7 hospitals (proposed)"
+  },
+  {
+   "head": "Forecasting engine + HL7 (Hakeem)",
+   "sub": "Validation tested on about 90 NHS trusts"
+  },
+  {
+   "head": "Daily forecasts, accuracy measured",
+   "sub": "And each new hospital set up"
+  },
+  {
+   "head": "EHS · MoH Digital Health · private hospitals",
+   "sub": "Targets · on Nursing Council standards"
+  },
+  {
+   "head": "About JOD 44,000 a year",
+   "sub": "Pilot: JOD 15,000 (grant)"
+  }
+ ],
+ "clips": [
+  {
+   "file": "video/canvas-icu.mp4",
+   "rate": 1.0,
+   "loop": 271
+  },
+  {
+   "file": "video/canvas-station.mp4",
+   "rate": 1.0,
+   "loop": 150
+  },
+  {
+   "file": "video/canvas-icu.mp4",
+   "rate": 1.0,
+   "loop": 271
+  },
+  {
+   "file": "video/canvas-hospital.mp4",
+   "rate": 0.8,
+   "loop": 188
+  },
+  {
+   "file": "video/canvas-training.mp4",
+   "rate": 1.0,
+   "loop": 138
+  },
+  {
+   "file": "video/canvas-beds.mp4",
+   "rate": 0.62,
+   "loop": 242
+  },
+  {
+   "file": "video/canvas-servers.mp4",
+   "rate": 0.9,
+   "loop": 167,
+   "flip": true
+  },
+  {
+   "file": "video/canvas-setup.mp4",
+   "rate": 1.0,
+   "loop": 150
+  },
+  {
+   "file": "video/canvas-partners.mp4",
+   "rate": 1.0,
+   "loop": 150
+  },
+  {
+   "file": "video/canvas-desk.mp4",
+   "rate": 1.0,
+   "loop": 150,
+   "flip": true
+  }
+ ],
+ "name": "Tebyan",
+ "label": "BUSINESS MODEL CANVAS",
+ "ai": "AI-generated footage",
+ "note": "AI-generated voice and footage · proposed prices · Music: \"Epic Trailer\" by The_Mountain (Pixabay)"
+}

@@ -103,6 +103,16 @@ You asked for a better Arabic voice in «نداء جديد», the one from the v
 
 **The first canvas film («الكانفس الحي»)** is kept as a backup: `dist/video/tebyan-canvas-ar.mp4` (52.8 s). Its English render timed out and was not redone. The new canvas film «الجولة» is being made in its own session.
 
+## Roles arranged around the demo, and GitHub (Wed 2/12, about midnight)
+You said the UI, the UX and the roles were not arranged. I reviewed all six roles in the app: the split is right, the presentation was not. What changed (no number, engine or behaviour changed):
+- **«اختر دورك» is now the demo path:** four numbered steps in order (الإسعاف ← مشرف/ة التمريض ← إدارة التمريض ← إدارة الأسرّة), each with one line on what that role does. The two admin roles sit below, apart and smaller. **Rehearse it once in the morning.**
+- **ICU «الليلة»:** the decision card («ليش تغيّر الرقم؟» and «اطلب ممرض تاسع») is now at the top, right under the question; it used to be at the bottom of the side column.
+- **Nursing «نظرة الخطر»:** the nurse request (approve / reject, 31% → 9%) is now at the top, above the chart.
+- **Checks:** 186 of 186 tests; I walked the flow in the app (call → request → the request at the top of nursing).
+- **GitHub:** https://github.com/kurdim12/tebyan (private). Build output, backups, renders and unused media are left out; a scan found no keys or passwords in what was pushed.
+- **The tech stack, the models and the AI used:** `docs/TECH_STACK.md`. The product uses no AI at runtime.
+- **Decision:** 137.
+
 ## Still open
 - `Desktop\tebyan-fallback.mp4` is the screen recording from before the restyles. Either re-record it, or play `dist/video/tebyan-film-ar-novo.mp4` as the fallback.
 - `/video` has not been tried on an iPhone.

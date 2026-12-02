@@ -772,3 +772,18 @@ The team said the v1 film's voice was dead and robotic, there was no music to fe
     - **Build:** `node tools/audio/build.js takes` puts the takes through the same radio chain, seeds, −16 LUFS loudness and MP3 settings as before and patches only the Arabic entries of `console/audio/calls.json` and `docs/AUDIO.md`. The calls are shorter now (9.7–10.5 s, were 13.9–15.1 s): the delivery is a real radio's pace.
     - **On screen:** the voice chip reads «دارو · صوت مولّد (Gemini)» / "Daro · AI voice (Gemini)", and the page note «الأصوات مولّدة بالذكاء الاصطناعي (Gemini بالعربي، Piper بالإنجليزي)، والنداءات محاكاة.»
     - **Unchanged:** the English calls (Piper), the parser, the engine, the lock (acc2e14212bd); 186 of 186 tests pass. Deployed to the hosted copy at the user's word («Redeploy it») as version 275fb245 (Wed 2/12, 23:34); the live audio files match this PC's.
+
+137. **The roles are arranged around the demo, and the project is on GitHub (private).**
+    - **The ask:** "the ui and ux and the roles are not arranged at all do you agree", then "PUSH IT TO GITHUB AFTER YOU ARE DONE" and "push it for github now".
+    - **The review (all six roles, in the app):** the role split is sound, and the server enforces it. The presentation was not:
+      - six equal cards with long texts;
+      - no sign of the demo's order;
+      - crowded home pages whose one decision sat at the bottom of a side column.
+    - **Role picker («اختر دورك»):** the four story roles are a numbered path («مسار العرض»: الإسعاف ← مشرف/ة التمريض ← إدارة التمريض ← إدارة الأسرّة), with arrows in the reading direction and one line each saying what that role does in the demo. The two admin roles sit apart and smaller («الإعداد والمنصّة»). The per-card page lists and the "first page" line are gone: the sidebar shows them.
+    - **ICU «الليلة»:** the decision card («ليش تغيّر الرقم؟» with «اطلب ممرض تاسع», its effect and status) moved from the bottom of the side column to the top of the main column, right under the question. The alerts and the 2,000 futures stay in the side column.
+    - **Nursing «نظرة الخطر»:** the open nurse requests (approve / reject, with the effect 31% → 9%) moved to the top of the main column, above the chart.
+    - **Unchanged:** every element, behaviour, hook, number and the lock. 186 of 186 tests pass, and the demo flow was walked in the app (call → request → the request at the top of nursing).
+    - **GitHub:** https://github.com/kurdim12/tebyan (private), branch main.
+      - Build output, backups, rendered films, graded clips and unused media candidates are left out (`.gitignore`).
+      - A secret scan of the committed files found no credentials.
+    - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime).
