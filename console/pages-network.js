@@ -607,8 +607,8 @@
       var p1 = el('span', 'v8n-pill is-real'); p1.append(h.icon('check'), el('span', null, c.T('v8.network.real')));
       // r3: the hospitals' places on the map are approximate (each pin is moved the same small distance off the real
       // building, map-data.js), said between the real map and the simulated numbers
-      var p3 = el('span', 'v8n-pill is-approx'); p3.append(h.icon('info'), el('span', null, c.T('v8.network.approx')));
-      var p2 = el('span', 'v8n-pill is-sim'); p2.append(h.icon('flask-conical'), el('span', null, c.T('v8.network.sim')));
+      var p3 = el('span', 'v8n-pill is-approx'); p3.append(h.icon('info'), el('span', null, c.T(SHOW_REAL_NAMES ? 'v8.network.approx.real' : 'v8.network.approx')));
+      var p2 = el('span', 'v8n-pill is-sim'); p2.append(h.icon('flask-conical'), el('span', null, c.T(SHOW_REAL_NAMES ? 'v8.network.sim.real' : 'v8.network.sim')));
       refs.pills.append(p1, p3, p2);
       // the server's simulated names become the real ones; drive times are the real ones from map-data
       mx.rows.forEach(function (r) {

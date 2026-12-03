@@ -68,5 +68,19 @@
  "nb.net.charts": "Bed balance per hospital (simulated), on one axis",
  "nb.net.chartsSub": "The axis: staffed bed balance; below zero is a shortfall. The number above each point is P50.",
  "nb.net.lg.zero": "0 = at the limit",
- "nb.net.key": "Big number: staffed bed balance at P80 (negative is a shortfall). «No bed»: the odds that no staffed bed is left."
+ "nb.net.key": "Big number: staffed bed balance at P80 (negative is a shortfall). «No bed»: the odds that no staffed bed is left.",
+  "v8.hosp.bashir": "Al Bashir Hospital",
+  "v8.hosp.redcres": "Jordan Red Crescent Hospital",
+  "v8.hosp.hamza": "Prince Hamzah Hospital",
+  "v8.hosp.jordan": "The Jordan Hospital",
+  "v8.hosp.juh": "Jordan University Hospital",
+  "v8.hosp.khmc": "King Hussein Medical City",
+  "v8.hosp.bashir.short": "Al Bashir",
+  "v8.hosp.redcres.short": "Red Crescent",
+  "v8.hosp.hamza.short": "Prince Hamzah",
+  "v8.hosp.jordan.short": "Jordan Hospital",
+  "v8.hosp.juh.short": "University Hospital",
+  "v8.hosp.khmc.short": "King Hussein Med. City",
+  "v8.network.approx.real": "Real hospital locations (slightly offset)",
+  "v8.network.sim.real": "Bed counts are simulated, not the hospitals' own"
 }
