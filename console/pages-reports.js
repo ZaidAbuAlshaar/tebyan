@@ -104,12 +104,13 @@
       sec5.append(el('h3', 'ap-h3', T('ap.br.open')));
       var qs = (st.requests || []).filter(function (q) { return q.shift_key === sh.shift_key; });
       var al = (st.alerts || []).filter(function (a) { return a.shift_key === sh.shift_key && a.status !== 'closed'; });
-      var r2 = qs.map(function (q) { return [ap.ltr(q.id, 'mono'), T('ap.br.req', { n: q.extra || 1 }), word('ap.br.st.', q.status)]; })
+      // r2: what it is leads the row; the internal number (R003, N038) is the last, quiet column
+      var r2 = qs.map(function (q) { return [T('ap.br.req', { n: q.extra || 1 }), word('ap.br.st.', q.status), ap.ltr(q.id, 'mono ap-id')]; })
         .concat(al.map(function (a) {
           var p = typeof a.p_now === 'number' ? a.p_now : a.p_short;
-          return [ap.ltr(a.id, 'mono'), T('ap.br.alert', { pct: ap.pct(p) }), word('ap.br.al.', a.status || 'new')];
+          return [T('ap.br.alert', { pct: ap.pct(p) }), word('ap.br.al.', a.status || 'new'), ap.ltr(a.id, 'mono ap-id')];
         }));
-      sec5.append(ap.table([T('ap.br.id'), T('ap.br.item'), T('ap.br.status')], r2, { caption: T('ap.br.open'), empty: T('ap.br.noOpen') }));
+      sec5.append(ap.table([T('ap.br.item'), T('ap.br.status'), T('ap.br.id')], r2, { caption: T('ap.br.open'), empty: T('ap.br.noOpen') }));
       // one handover line
       var hand = el('p', 'ap-hand');
       var last = qs[qs.length - 1];
@@ -174,7 +175,8 @@
       txt(b.top.lastChild, T('ap.lg.accuracy'));
       clear(b.two);
       if (!st.ledger || !st.ledger_priors) { b.two.append(el('p', 'empty', T('state.notYet'))); return; }
-      var asOf = T('ap.lg.asOf', { t: ap.iso(ap.when(times.engine_run_at)) || '—' });
+      // the engine run is stamped with the real clock, not the scenario clock in the top bar: say so (QA 3/12)
+      var asOf = T('ap.lg.asOf', { t: ap.iso(ap.when(times.engine_run_at)) || '—' }) + ' · ' + T('v9.t.device');
       var a = st.ledger;
       b.two.append(curve(T('lg.amb'), a, st.ledger_priors.amb, T('lg.ambFacts', { pct: '⁦' + a.mean_pct + '%⁩', calls: a.calls, rep: a.reported, arr: a.arrived }), T('ap.lg.axAmb'), asOf));
       var o = st.or_ledger;

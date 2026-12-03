@@ -2,7 +2,7 @@
    from style.css; data colours are levels (stable, warning, critical, info), never the brand teal or petrol; tables
    at a reading width instead of single-paragraph cards; 44px targets; no gradients, no coloured left borders. */
 
-.ap-page { display: flex; flex-direction: column; gap: var(--sp-4); width: 100%; max-width: 1180px; }
+.ap-page { display: flex; flex-direction: column; gap: var(--sp-4); width: 100%; max-width: none; }
 .ap-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .ap-card > .card-t { margin-bottom: 0; }
 .ap-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
@@ -14,7 +14,7 @@
 .ap-ctx { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ap-state { color: var(--ink-2); }
 .ap-alert { padding: 10px 14px; border-radius: 6px; background: var(--critical); color: var(--white); font-weight: 500; }
-.ap-note { display: flex; align-items: flex-start; gap: 8px; padding: 12px var(--sp-3); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink-2); max-width: 1180px; }
+.ap-note { display: flex; align-items: flex-start; gap: 8px; padding: 12px var(--sp-3); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink-2); max-width: none; }
 .ap-note .ic { margin-top: 3px; flex: none; color: var(--info); }
 .ap-note-strong { color: var(--petrol); font-weight: 500; }
 .ap-note-sim { border-style: dashed; border-color: var(--ink-2); }
@@ -149,3 +149,5 @@
   .ap-brief { border: 0; box-shadow: none; padding: 0; }
   .ap-hand { border: 1px solid var(--rule); }
 }
+/* r2: an internal number (R003, N038) is secondary: small and quiet, never the lead of a row */
+.ap-id { font-size: 14px; font-weight: 500; color: var(--ink-2); }

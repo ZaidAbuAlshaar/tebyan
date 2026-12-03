@@ -37,3 +37,6 @@ desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# runtime state written by the local server
+data/

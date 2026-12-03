@@ -75,7 +75,7 @@
       txt(b.wait, T('ap.h.notYet'));
       var feedOk = !!(st.feed && st.feed.connected);
       b.svc.set(svcOk ? 'stable' : 'critical', T(svcOk ? 'ap.h.svc.ok' : 'ap.h.svc.bad'), T(svcOk ? 'ap.h.ok' : 'ap.h.down'),
-        T(svcOk ? 'ap.h.svc.okD' : 'ap.h.svc.badD') + ' · ' + T(feedOk ? 'feed.ok' : 'feed.cut'));
+        T(svcOk ? 'ap.h.svc.okD' : 'ap.h.svc.badD') + ' · ' + T(feedOk ? 'v9.ap.feed.ok' : 'v9.ap.feed.cut'));
       b.data.set(fresh ? 'stable' : 'warning', T(fresh ? 'ap.h.data.ok' : 'ap.h.data.bad'), T(fresh ? 'ap.h.ok' : 'ap.h.stale'),
         dataAt ? T('ap.h.data.at', { t: ap.iso(ap.when(dataAt)) }) : T(fresh ? 'ap.h.data.none' : 'ap.h.data.cutNone'));
       b.eng.set(engOk ? 'stable' : 'critical', T(engOk ? 'ap.h.eng.ok' : 'ap.h.eng.bad'), T(engOk ? 'ap.h.ok' : 'ap.h.down'),
@@ -88,8 +88,8 @@
         [T('ap.h.futures'), ap.ltr(futures === null ? null : num(futures))],
         [T('ap.h.app'), ap.ltr(hl && hl.app_version, 'mono')],
         [T('ap.h.model'), ap.ltr(hl && hl.model_version, 'mono')],
-        [T('ap.h.engineAt'), ap.ltr(ap.when((hl && hl.engine && hl.engine.run_at) || times.engine_run_at))],
-        [T('ap.h.dataAt'), dataAt ? ap.ltr(ap.when(dataAt)) : T('ap.h.data.noneShort')],
+        [T('ap.br.engineAt'), ap.ltr(ap.when((hl && hl.engine && hl.engine.run_at) || times.engine_run_at))],
+        [T('ap.br.dataAt'), dataAt ? ap.ltr(ap.when(dataAt)) : T('ap.h.data.noneShort')],
         [T('ap.h.mode'), T('ap.h.sim')]
       ], T('ap.h.info')));
       // the last check, linked to its report
@@ -102,7 +102,7 @@
         res.append(AP().pill(lc.fail ? 'critical' : 'stable', lc.fail ? T('ap.h.failN', { n: lc.fail }, lc.fail) : T('ap.h.allPass')),
           el('span', null, T('ap.h.passOf', { pass: num(lc.pass), tests: num(lc.tests) })));
         b.checkBox.append(ap.facts([
-          [T('ap.h.checkAt'), ap.ltr(ap.when(lc.at))],
+          [T('v9.t.devAt'), ap.ltr(ap.when(lc.at))],
           [T('ap.h.build'), ap.ltr(lc.build_id, 'mono')],
           [T('ap.h.result'), res]
         ], T('ap.h.check')));
@@ -119,7 +119,7 @@
       clear(b.runsBox);
       var runs = (st.log_recent || []).filter(function (e) { return e.event === 'forecast'; }).slice(0, 8);
       b.runs.root.hidden = !st.log_recent;
-      b.runsBox.append(ap.table([T('ap.h.runAt'), T('ap.h.runWhy'), T('ap.h.ms')], runs.map(function (e) {
+      b.runsBox.append(ap.table([T('v9.t.devAt'), T('ap.h.runWhy'), T('ap.h.ms')], runs.map(function (e) {
         return [ap.ltr(ap.when(e.at)), T('ap.why.' + e.reason) === 'ap.why.' + e.reason ? String(e.reason || '') : T('ap.why.' + e.reason), ap.ltr(ap.ms(e.ms))];
       }), { caption: T('ap.h.runs'), empty: T('ap.h.noRuns') }));
     }
@@ -246,7 +246,7 @@
       var rows = log.filter(function (e) { return refs.show === 'all' || e.event === refs.show; });
       ap.keepFocus(b.box, function () {
         clear(b.box);
-        b.box.append(ap.table([T('pl.time'), T('ap.au.who'), T('ap.au.hospital'), T('ap.au.what'), T('ap.au.more')], rows.map(function (e) {
+        b.box.append(ap.table([T('v9.t.devAt'), T('ap.au.who'), T('ap.au.hospital'), T('ap.au.what'), T('ap.au.more')], rows.map(function (e) {
           var k = String(e.seq !== undefined ? e.seq : e.id);
           var open = !!refs.open[k];
           var tg = btn('btn-sm btn-quiet ap-tg', T(open ? 'ap.au.less' : 'ap.au.detail'), function () { refs.open[k] = !open; H().render(); }, 'chevron-down');
@@ -308,8 +308,11 @@
       txt(b.feed.title, T('ap.hk.feed'));
       clear(b.feedBox);
       b.feedBox.append(ap.facts([
-        [T('pl.feed'), ap.pill(feed.connected ? 'stable' : 'critical', T(feed.connected ? 'feed.ok' : 'feed.cut'))],
+        [T('pl.feed'), ap.pill(feed.connected ? 'stable' : 'critical', T(feed.connected ? 'v9.ap.feed.ok' : 'v9.ap.feed.cut'))],
+        // r2: two different clocks, said so: any HL7 message since the server started, and the last figures that
+        // entered the forecast since the scenario started (what «صحة النظام» and «المستشفيات» show)
         [T('ap.hk.lastMsg'), feed.last_message_at ? ap.ltr(ap.when(feed.last_message_at)) : T('ap.hk.noMsg')],
+        [T('ap.br.dataAt'), (st.times || {}).data_at ? ap.ltr(ap.when(st.times.data_at)) : T('ap.h.data.noneShort')],
         [T('ap.hk.link'), T('ap.hk.linkV')]
       ], T('ap.hk.feed')));
       // the simulated sends
@@ -345,12 +348,12 @@
       (st.census_updates || []).slice().reverse().forEach(function (u) {
         sent.push([ap.ltr(u.id, 'mono'), T('ap.hk.kind.census'), T('ap.hk.csLine', { a: u.admitted, d: u.discharged }), ap.ltr(ap.when(u.received_at)), ap.ltr(u.acks_aa + ' / ' + (u.total === undefined ? u.admitted + u.discharged : u.total) + ' AA'), '—']);
       });
-      b.sentBox.append(ap.table([T('ap.hk.batch'), T('ap.hk.kind'), T('ap.hk.content'), T('pl.time'), T('ap.hk.acks'), T('ap.hk.icu')], sent, { caption: T('ap.hk.sent'), empty: T('ap.hk.noneSent') }));
+      b.sentBox.append(ap.table([T('ap.hk.batch'), T('ap.hk.kind'), T('ap.hk.content'), T('v9.t.devAt'), T('ap.hk.acks'), T('ap.hk.icu')], sent, { caption: T('ap.hk.sent'), empty: T('ap.hk.noneSent') }));
       // the HL7 traffic: «نوع الرسالة» and «تصنيف الحدث» are two different things, named so
       txt(b.msgs.title, T('pl.hl7'));
       txt(b.msgsSub, T('ap.hk.msgsSub'));
       clear(b.msgsBox);
-      b.msgsBox.append(ap.table([T('pl.control'), T('ap.hk.msgType'), T('ap.hk.event'), T('pl.time'), T('pl.ack')], (st.hl7_recent || []).map(function (m) {
+      b.msgsBox.append(ap.table([T('pl.control'), T('ap.hk.msgType'), T('ap.hk.event'), T('v9.t.devTime'), T('pl.ack')], (st.hl7_recent || []).map(function (m) {
         var ack = el('span', 'ap-inline');
         ack.append(ap.pill(m.ack === 'AA' ? 'stable' : 'critical', m.ack === 'AA' ? T('ap.hk.aa') : T('ap.hk.ar')));
         if (m.duplicate) ack.append(el('span', 'ap-tag', T('ap.hk.dup')));
@@ -445,7 +448,7 @@
         var fs = el('section');
         fs.append(el('h3', 'ap-h3', T('ap.ho.data')), ap.facts([
           [T('ap.ho.state'), freshCell(f)],
-          [T('ap.ho.lastData'), f.at ? ap.ltr(ap.when(f.at)) : T('ap.ho.noData')],
+          [T('ap.br.dataAt'), f.at ? ap.ltr(ap.when(f.at)) : T('ap.ho.noData')],
           [T('ap.ho.kind'), T(f.kind === 'assumption' ? 'ap.ho.kind.assumption' : 'ap.ho.kind.live')]
         ], T('ap.ho.data')));
         var is = el('section');

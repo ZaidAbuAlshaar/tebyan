@@ -1,12 +1,16 @@
 'use strict';
-/* إدارة الأسرّة (night build §5.7, fix plan of Wed 2/12 §5 and §7; work contract §4 B2; v8 calm redesign 3/12): الشبكة and النقلات.
-   - الشبكة (network, the beds home): v8 opens on the real map of Amman (map-data.js, media/amman.webp): a pin per
-     hospital with its free staffed beds at P80 at the chosen time (now, +24, +48, +72 h), coloured by band; the chosen
-     or proposed hospital's real road route from Al Bashir with its drive time; beside it the transfer proposal
+/* إدارة الأسرّة (night build §5.7, fix plan of Wed 2/12 §5 and §7; work contract §4 B2; v8 calm redesign 3/12): مستشفيات قريبة (the network page) and النقلات.
+   - مستشفيات قريبة (network, the beds home): v8 opens on the real map of Amman (map-data.js, media/amman.webp): a pin
+     per hospital with its free staffed beds at P80 at the chosen time (now, +24, +48, +72 h), coloured by band; the
+     chosen or proposed hospital's real road route from this unit with its drive time; beside it the transfer proposal
      (موافقة/رفض, «لا نقل بدون موافقة · الاقتراح ليس حجزًا») and the hospitals by real drive time. Locations, roads and
-     drive times are real; bed numbers are the server's simulation, and the page says both. Under the map, the full
-     table (each hospital × now, +24, +48, +72 h, sortable, with the arrow between the proposal's two cells), then the
-     same hospitals as small charts, folded.
+     drive times are real; bed numbers are the server's simulation, and the page says both. Round 2 (3/12): every
+     hospital carries the server's neutral simulated name («مستشفى أ» … «مستشفى و»), never a real hospital's name next
+     to a simulated number (SHOW_REAL_NAMES below); the nearest free bed (the answer) comes first, the proposal under
+     it. v9 (3/12): one screen at
+     1440×900 (the list and the proposal at the start, the map beside them); the full table (each hospital × now, +24,
+     +48, +72 h, sortable, with the arrow between the proposal's two cells) and the small charts sit in one native
+     <details> «كل الأرقام» under it, closed until asked for.
    - النقلات (transfers): each transfer with its stages (مقترح ← بانتظار قبول المستشفى المستقبل ← مقبول ومحجوز ←
      بانتظار النقل ← غادر ← وصل ← مكتمل / ملغى), its history and its next action; the receiving hospital's steps are
      simulated and say so; the census changes only at «غادر», before that the effect is «مشروط بالتنفيذ».
@@ -19,6 +23,11 @@
   function C() { return root.TebyanAdapter.ctx(H().dict()); }
   function f(n) { return n.toFixed(1); }
   var sortBy = { key: 'list', dir: 1 };     // the server's order (this ICU first); a column header sorts by it
+  /* Round 2 (3/12, the coordinator's decision): no real hospital name beside a simulated number. With false, every
+     hospital shows the server's neutral name (مستشفى أ … و / Hospital A … F) on the pins, the list, the proposal, the
+     strips, the table, the charts and every label; the real map, roads, drive times and districts stay. The real-name
+     path (realOf names, swapper, the v8.hosp.* words) is kept behind this one switch so it can be turned on later. */
+  var SHOW_REAL_NAMES = false;
 
   /* The bed manager's /state has no forecast (contract §3.3): the network page is ready when the feed runs. */
   function netGate(vm, st) { return vm && vm.cut && st && st.feed && st.feed.connected ? { ready: true } : vm; }
@@ -60,6 +69,7 @@
 
   function sortHead(key, text, c, rerender) {
     var b = el('button', 'nb-sort', text); b.type = 'button';
+    b.setAttribute('aria-label', c.T('v8.network.sortAria', { col: String(text).replace(/[⁦-⁩]/g, '') }));
     b.setAttribute('data-k', 'sort:' + key);
     if (sortBy.key === key) b.append(el('span', 'nb-sort-i', sortBy.dir > 0 ? '▾' : '▴'));
     b.addEventListener('click', function () { sortBy = { key: key, dir: sortBy.key === key ? -sortBy.dir : 1 }; rerender(); });
@@ -140,6 +150,8 @@
   var lastInner = null;
   var lastMap = null;
   root.addEventListener && root.addEventListener('resize', function () { drawArrow(lastInner); tidyMap(lastMap); });
+  // the map frame can change size without a window resize (the list beside it grows, the page zooms): place again
+  var frameWatch = root.ResizeObserver ? new root.ResizeObserver(function () { tidyMap(lastMap); }) : null;
 
   function netKey(c) {
     var box = el('div', 'nb-netkey');
@@ -157,31 +169,36 @@
 
   // The transfer proposal (screen 4): what moves where, how far and within when, why; yes or no. Not a booking.
   // After a yes the card says what was decided, the stage now and the next step (pages-beds.js proposal()).
+  // v9 (3/12): the same card made short enough to sit above the list on one screen; the reason keeps its label inline.
   var recentId = null;                        // the transfer decided on this card in this session
   function proposalCard(m, c) {
     var U = NB().ui;
-    var box = card('nb-np decide' + (m.kind === 'decided' ? ' is-decided' : ''));   // «.decide .acts .btn-go» presses yes (the film)
+    var box = card('nb-np decide v8n-np is-' + (m.kind || 'none'));   // «.decide .acts .btn-go» presses yes (the film)
     box.setAttribute('data-film', 'net-proposal');
     var hh = el('div', 'nb-np-h');
-    hh.append(h.icon('arrow-left-right', 'nb-hic'), el('h2', 'card-t', m.kind === 'none' ? c.T('nb.np.empty') : m.title));
+    hh.append(h.icon('arrow-left-right', 'nb-hic'), el('h2', 'card-t', m.kind === 'proposal' || m.kind === 'decided' ? m.title : (m.none || c.T('nb.np.empty'))));
     box.append(hh);
     var follow = function () { return btn('btn-quiet btn-sm nb-all', c.T('nb.np.follow'), function () { H().nav('transfers'); }, 'arrow-left-right'); };
     if (m.kind === 'decided') {
       if (m.move) box.append(el('p', 'nb-np-move', m.move));
-      box.append(el('h3', 'nb-np-k', c.T('nb.np.stageNow')));
-      var sn = el('p', 'nb-np-when nb-np-stage'); sn.append(h.icon('hourglass'), el('span', null, m.stageText)); box.append(sn);
+      var sr = el('div', 'v8n-np-stage');
+      var sn = el('p', 'nb-np-when nb-np-stage'); sn.append(h.icon('hourglass'), el('span', null, c.T('nb.np.stageNow') + ': ' + m.stageText));
+      sr.append(sn, follow());
+      box.append(sr);
       if (m.next) box.append(el('p', 'nb-np-next', m.next));
-      box.append(follow(), el('p', 'nb-np-note tm', c.T('nb.np.note')));
+      box.append(el('p', 'nb-np-note tm', c.T('nb.np.note')));
       return box;
     }
     if (m.kind !== 'proposal') {
-      box.append(el('p', 'nb-np-none', m.none), el('p', 'tm', m.noneWhy));
-      if (m.last) box.append(el('p', 'nb-np-last', m.last), follow());
+      box.append(el('p', 'nb-np-why', m.noneWhy));
+      if (m.last) { var l = el('div', 'v8n-np-last'); l.append(el('p', 'nb-np-last', m.last), follow()); box.append(l); }
       return box;
     }
     box.append(el('p', 'nb-np-move', m.move));
     var w = el('p', 'nb-np-when'); w.append(h.icon('clock'), el('span', null, m.when)); box.append(w);
-    box.append(el('h3', 'nb-np-k', c.T('nb.np.why')), el('p', 'nb-np-why', m.reason));
+    var why = el('p', 'nb-np-why');
+    why.append(el('strong', 'nb-np-k', c.T(m.simWhy ? 'v8.network.whySim' : 'nb.np.why') + ': '), document.createTextNode(m.reason));
+    box.append(why);
     var acts = el('div', 'nb-acts acts');
     var yes = btn('btn-go', c.T('nb.act.approve'), function () { recentId = m.id; U.send(yes, '/transfers/decide', { transfer_id: m.id, decision: 'approve' }, c.T('dc.logged')); });
     yes.setAttribute('data-film', 'net-approve'); yes.setAttribute('data-k', 'np:yes');
@@ -193,13 +210,19 @@
     return box;
   }
   /* ---------- v8 (3/12): the real map of Amman ----------
-     The server's six simulated hospitals («مستشفى أ» … «مستشفى و») are shown as six real Amman hospitals, at display
-     level only: map-data.js names which one each stands for (replaces === name_ar, else the same position in the list).
+     The server's six simulated hospitals («مستشفى أ» … «مستشفى و») are placed at six real Amman locations, at display
+     level only: map-data.js says where each one sits (replaces === name_ar, else the same position in the list). They
+     keep their simulated names unless SHOW_REAL_NAMES is on.
      Pins, roads and drive times are real (OpenStreetMap, OSRM without traffic); the bed numbers stay the server's
-     simulation, and the page says both. Nothing here computes a figure: map units become % of the picture, no more. */
-  var CROP = { x: 370, y: 250, w: 940, h: 620 };        // the part of the 1310×1000 picture the card shows
+     simulation, and the page says both. Nothing here computes a figure: map units become % of the picture, no more.
+     v9 (3/12): the map fills the height the screen leaves it; the picture keeps its own proportions and stays centred
+     on the hospitals (more or less of the city shows above and below, nothing is stretched). */
+  var CROP = { x: 370, y: 250, w: 940, h: 620 };        // the part of the 1310×1000 picture the card is centred on
+  // QA 3/12: on a flat screen the top and bottom pins were cut. The picture now scales to whichever is tighter: the
+  // crop's width, or FIT_H map units of height around FIT_Y (every pin with its label, and the sources line below).
+  var FIT_H = 600, FIT_Y = 572;
   var SIDE = { bashir: 'e', redcres: 'w', hamza: 'w', jordan: 'w', juh: 'e', khmc: 'e' };   // where each label sits
-  var view = { hz: null, pick: null };                  // the time and the hospital chosen here (null = follow the proposal)
+  var view = { hz: null, pick: null, sid: null };       // the time and the hospital chosen here (null = follow the proposal)
   var drawn = null;                                     // the route last drawn on, so a live update does not redraw it
   function MD() { return root.TebyanMapData || { w: 1310, h: 1000, places: [], hospitals: [] }; }
   function realOf(net) {
@@ -211,8 +234,25 @@
     return out;
   }
   function realName(c, r, short) { return c.T('v8.hosp.' + r.key + (short ? '.short' : '')); }
+  // The name a hospital shows: the server's neutral simulated one (full, or its letter for a pin with no room for
+  // more); the real one only when SHOW_REAL_NAMES is on. x = the server's record (net.hospitals or a transfer).
+  function simName(c, x, letter) {
+    if (!x) return '';
+    var full = c.L(x, 'name') || x.name_ar || '';
+    if (!letter) return full;
+    // r3: a bare letter («و») read like a stray letter on the map: the short form keeps the word («م. و», «Hosp. F»)
+    return c.T('v8.network.pinShort', { l: c.lang === 'en' ? String(x.id || full) : full.replace(/^مستشفى\s+/, '') });
+  }
+  function nameOf(c, o, id, short) {
+    var m = o.real[id];
+    if (SHOW_REAL_NAMES && m) return realName(c, m, !!short);
+    return simName(c, o.sim[id], short === 'letter');
+  }
+  // this unit: «مستشفى أ · وحدتك», the same simulated name the tonight and ambulance pages use
+  function homeName(c, o, id) { return c.T('v8.network.homeName', { name: nameOf(c, o, id) }); }
   // Every simulated name in a server sentence becomes the real one, in one pass (no name is replaced twice).
   function swapper(net, real, c) {
+    if (!SHOW_REAL_NAMES) return function (s) { return s; };
     var pairs = [];
     net.hospitals.forEach(function (x) {
       var r = real[x.id];
@@ -244,10 +284,14 @@
     var frame = el('div', 'v8n-frame');
     frame.setAttribute('role', 'group');
     frame.setAttribute('aria-label', c.T('v8.network.mapAria'));
-    frame.style.aspectRatio = CROP.w + ' / ' + CROP.h;
+    frame.style.setProperty('--v8n-ar', CROP.w + ' / ' + CROP.h);
     var inner = el('div', 'v8n-inner');
-    inner.style.width = pct(md.w, CROP.w); inner.style.height = pct(md.h, CROP.h);
-    inner.style.left = pct(-CROP.x, CROP.w); inner.style.top = pct(-CROP.y, CROP.h);
+    // the picture at the crop's scale, its own proportions, the crop's middle at the frame's middle
+    var sc = 'min(' + (100 / CROP.w).toFixed(5) + 'cqw, ' + (100 / FIT_H).toFixed(5) + 'cqh)';
+    inner.style.width = 'calc(' + sc + ' * ' + md.w + ')';
+    inner.style.aspectRatio = md.w + ' / ' + md.h;
+    inner.style.left = 'calc(50cqw - ' + sc + ' * ' + (CROP.x + CROP.w / 2) + ')';
+    inner.style.top = 'calc(50cqh - ' + sc + ' * ' + FIT_Y + ')';
     var img = el('img', 'v8n-img'); img.src = 'media/amman.webp'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
     inner.append(img);
     var at = function (e, x, y) { e.style.left = pct(x, md.w); e.style.top = pct(y, md.h); return e; };
@@ -279,11 +323,18 @@
       b.type = 'button';
       b.setAttribute('data-k', 'net:pin:' + r.id);
       b.setAttribute('aria-pressed', String(r.id === o.sel));
-      b.setAttribute('aria-label', c.T(r.self ? 'v8.network.selfAria' : 'v8.network.pinAria', { name: realName(c, m), drive: driveText(c, m), n: cell.text, h: o.hzLabel, band: cell.bandText }));
+      b.setAttribute('aria-label', c.T(r.self ? 'v8.network.selfAria' : 'v8.network.pinAria', { name: r.self ? homeName(c, o, r.id) : nameOf(c, o, r.id), drive: driveText(c, m), n: cell.text, h: o.hzWords, band: bandWord(c, cell.band) }));
+      b.setAttribute('data-side', SIDE[m.key] || 'e');
       at(b, m.x, m.y);
       var chip = el('span', 'v8n-chip');
-      chip.append(el('span', 'v8n-chip-n', realName(c, m, true)));
-      if (!r.self && typeof m.min === 'number') chip.append(el('span', 'v8n-chip-m', c.T('nb.net.min', { m: m.min })));
+      // the name always shows: in full beside the pin, or its letter when only the number fits (is-mini)
+      // r3: this unit's card says «وحدتك» only (its simulated name is in the list and in the pin's label), so the
+      // wide home card no longer pushes a close neighbour's name off the map
+      if (r.self) chip.append(el('span', 'v8n-chip-s', c.T('v8.network.yourUnit')), el('span', 'v8n-chip-n', c.T('v8.network.yourUnit')));
+      else {
+        chip.append(el('span', 'v8n-chip-s', nameOf(c, o, r.id, 'letter')), el('span', 'v8n-chip-n', nameOf(c, o, r.id, true)));
+        if (typeof m.min === 'number') chip.append(el('span', 'v8n-chip-m', c.T('nb.net.min', { m: m.min })));
+      }
       chip.append(h.ltr(cell.text, 'v8n-v ' + lv));
       b.append(el('span', 'v8n-dot'), chip);
       b.addEventListener('click', function () { o.onSel(r.id); });
@@ -303,97 +354,167 @@
     return { root: fig, svg: svg, badge: badge, inner: inner };
   }
   // After layout (pixels only): the drive-time badge goes on the chosen route where it covers no label card, as near
-  // the route's middle as it can; then a neighbourhood name that would sit under a card, a pin, the badge or an
-  // earlier name is hidden.
+  // the route's middle as it can; then a neighbourhood name that would sit under a card, a pin, the badge, the sources
+  // line or an earlier name is hidden, and so is one the frame cuts.
   function overlap(a, b, m) { return a.left < b.right + m && b.left < a.right + m && a.top < b.bottom + m && b.top < a.bottom + m; }
   function rects(root0, sel) { return Array.prototype.map.call(root0.querySelectorAll(sel), function (e) { return e.getBoundingClientRect(); }); }
+  // QA 3/12 (labels over labels at 150% zoom, number-only pins on a phone): each label card goes on its own side of
+  // its pin, or the other side, where it covers no other card or pin and the frame does not cut it; if neither side
+  // is free it shows its number only. This unit, the chosen hospital and the proposed one are placed first, so their
+  // names always stay. Pixels only: no figure is computed.
+  function placeChips(mv) {
+    var fr = mv.root.querySelector('.v8n-frame');
+    if (!fr) return;
+    var fb = fr.getBoundingClientRect();
+    if (!fb.width) return;
+    var pins = Array.prototype.slice.call(mv.root.querySelectorAll('.v8n-hosp'));
+    var rank = function (p) { return p.classList.contains('is-self') ? 0 : p.classList.contains('is-sel') ? 1 : p.classList.contains('is-target') ? 2 : 3; };
+    pins.forEach(function (p, i) { p.nbOrder = i; p.classList.remove('side-e', 'side-w', 'side-n', 'side-s', 'is-mini'); p.classList.add('side-' + (p.getAttribute('data-side') || 'e')); });
+    pins.sort(function (a, b) { return (rank(a) - rank(b)) || (a.nbOrder - b.nbOrder); });
+    var kept = rects(mv.root, '.v8n-attr').map(function (r) { return { r: r, own: null }; });
+    pins.forEach(function (p) { var d = p.querySelector('.v8n-dot'); if (d) kept.push({ r: d.getBoundingClientRect(), own: p }); });
+    var fits = function (p, r) {
+      var inside = r.left >= fb.left + 2 && r.right <= fb.right - 2 && r.top >= fb.top + 2 && r.bottom <= fb.bottom - 2;
+      return inside && !kept.some(function (k) { return k.own !== p && overlap(r, k.r, 3); });
+    };
+    pins.forEach(function (p) {
+      var chip = p.querySelector('.v8n-chip');
+      if (!chip) return;
+      var mine = p.getAttribute('data-side') || 'e';
+      // beside the pin on its own side, then the other side, then above, then below; with its name, else number only
+      var order = [mine, mine === 'e' ? 'w' : 'e', 'n', 's'];
+      var setSide = function (sd) { p.classList.remove('side-e', 'side-w', 'side-n', 'side-s'); p.classList.add('side-' + sd); };
+      var r = null;
+      [false, true].some(function (mini) {
+        p.classList.toggle('is-mini', mini);
+        return order.some(function (sd) { setSide(sd); var q = chip.getBoundingClientRect(); if (fits(p, q)) { r = q; return true; } return false; });
+      });
+      if (!r) { setSide(mine); r = chip.getBoundingClientRect(); }
+      kept.push({ r: r, own: p });
+    });
+  }
   function tidyMap(mv) {
     if (!mv || !mv.root.isConnected) return;
+    placeChips(mv);
     var md = MD(), cards = rects(mv.root, '.v8n-chip, .v8n-dot');
     var p = mv.badge ? mv.svg.querySelector('.v8n-rs') : null;
     if (p && p.getTotalLength) {
-      var L = p.getTotalLength(), box = mv.inner.getBoundingClientRect(), bw = mv.badge.offsetWidth, bh = mv.badge.offsetHeight, best = null;
+      var L = p.getTotalLength(), box = mv.inner.getBoundingClientRect(), bw = mv.badge.offsetWidth, bh = mv.badge.offsetHeight, best = null, near = null, clean = false;
+      var fr0 = mv.root.querySelector('.v8n-frame').getBoundingClientRect();
       for (var i = 0; i <= 12; i++) {
         var t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.05;                    // 0.5, 0.45, 0.55, 0.4, … 0.2, 0.8
         var pt = p.getPointAtLength(L * t);
         var cx = box.left + pt.x / md.w * box.width, cy = box.top + pt.y / md.h * box.height;
         var r = { left: cx - bw / 2, right: cx + bw / 2, top: cy - bh / 2, bottom: cy + bh / 2 };
-        if (!best) best = pt;
-        if (!cards.some(function (k) { return overlap(r, k, 6); })) { best = pt; break; }
+        var inside = r.left >= fr0.left + 4 && r.right <= fr0.right - 4 && r.top >= fr0.top + 4 && r.bottom <= fr0.bottom - 4;
+        if (!near) near = pt;
+        if (inside && !best) best = pt;                                           // the frame never cuts the badge
+        if (inside && !cards.some(function (k) { return overlap(r, k, 6); })) { best = pt; clean = true; break; }
       }
-      mv.badge.style.left = pct(best.x, md.w); mv.badge.style.top = pct(best.y, md.h);
-      mv.badge.classList.add('is-on');
+      // QA 3/12: on a very short route every spot covers a pin; then the badge stays off (the drive time is on the
+      // hospital's own label and in the list) rather than hide a pin
+      mv.badge.classList.remove('is-on');
+      if (best && clean) {
+        mv.badge.style.left = pct(best.x, md.w); mv.badge.style.top = pct(best.y, md.h);
+        mv.badge.classList.add('is-on');
+      }
     }
-    var keep = cards.concat(rects(mv.root, '.v8n-badge.is-on'));
+    var fr = mv.root.querySelector('.v8n-frame'), fb = fr ? fr.getBoundingClientRect() : null;
+    var keep = cards.concat(rects(mv.root, '.v8n-badge.is-on, .v8n-attr'));
     Array.prototype.forEach.call(mv.root.querySelectorAll('.v8n-place'), function (e) {
       e.style.visibility = '';
       var r = e.getBoundingClientRect();
-      if (keep.some(function (k) { return overlap(r, k, 4); })) { e.style.visibility = 'hidden'; return; }
+      var cut = fb && (r.top < fb.top + 4 || r.bottom > fb.bottom - 4 || r.left < fb.left + 4 || r.right > fb.right - 4);
+      if (cut || keep.some(function (k) { return overlap(r, k, 4); })) { e.style.visibility = 'hidden'; return; }
       keep.push(r);
     });
   }
 
-  // Below the map: the time scrubber (now, +24, +48, +72 h) and what the colours mean.
+  // Above the map: the time (now, +24, +48, +72 h), what the colours mean, and the way to every number.
   function mapBar(o) {
     var c = o.c, U = NB().ui;
     var bar = el('div', 'v8n-bar');
     var t = el('div', 'v8n-time-w');
     t.append(el('span', 'v8n-time-l', c.T('v8.network.time')));
-    t.append(U.radioGroup(c.T('v8.network.time'), o.cols.map(function (k) { return { value: k.key, text: k.label, aria: k.label + (k.shift ? ' · ' + k.shift.replace(/[⁦-⁩]/g, '') : '') }; }), o.hz, o.onHz, 'v8n-time'));
+    t.append(U.radioGroup(c.T('v8.network.time'), o.cols.map(function (k) { var w = hzWord(c, k.key, k.label); return { value: k.key, text: w, aria: w + (k.shift ? ' · ' + k.shift.replace(/[⁦-⁩]/g, '') : '') }; }), o.hz, o.onHz, 'v8n-time'));
     var lg = el('p', 'v8n-leg');
-    ['room', 'tight', 'short'].forEach(function (k) { var i = el('span', 'v8n-li'); i.append(el('i', 'v8n-sw ' + levelOf(k)), el('span', null, c.T('nb.net.band.' + k))); lg.append(i); });
-    bar.append(t, lg);
+    ['room', 'tight', 'short'].forEach(function (k) { var i = el('span', 'v8n-li'); i.append(el('i', 'v8n-sw ' + levelOf(k)), el('span', null, bandWord(c, k))); lg.append(i); });
+    // the numbers on the pins and in the list are the server's simulation, said where the colours are explained
+    lg.append(el('span', 'v8n-leg-sim', c.T('v8.network.legSim')));
+    var all = btn('btn-quiet btn-sm v8n-allbtn', c.T('v8.network.allBtn'), o.onAll, 'rows-3');
+    all.setAttribute('data-k', 'net:all');
+    all.setAttribute('data-film', 'net-allbtn');
+    bar.append(t, lg, all);
     return bar;
   }
 
-  // The side list: this unit first, then the others by real drive time; the chosen one opens its four times.
+  // The side list (QA 3/12: the heading promised «a free bed» while its first rows had none). Now the hospitals with
+  // room at the chosen time come first, by real drive time, and the nearest one is tagged; the ones at the limit or
+  // short follow in a quieter group; this unit (where the patient is now) closes the list. The time is in words.
+  function bandWord(c, band) { return band === 'room' || band === 'tight' || band === 'short' ? c.T('v8.network.band.' + band) : ''; }
+  function hzWord(c, key, fallback) { return { now: 1, h24: 1, h48: 1, h72: 1 }[key] ? c.T('v8.network.hz.' + key) : (fallback || ''); }
   function nearList(o) {
     var c = o.c;
     var box = card('v8n-list');
     box.setAttribute('data-film', 'net-list');
     var hd = el('div', 'v8n-list-h');
-    hd.append(el('h2', 'card-t', c.T('v8.network.listT')), el('p', 'v8n-sub', c.T('v8.network.listS', { h: o.hzLabel })));
+    hd.append(el('h2', 'card-t', c.T('v8.network.listT')), el('p', 'v8n-sub', c.T('v8.network.listS')));
     box.append(hd);
-    var rows = o.rows.slice().sort(function (a, b) {
+    var cellOf = function (r) { return r.cells.filter(function (x) { return x.key === o.hz; })[0] || r.cells[0]; };
+    var rows = o.rows.filter(function (r) { return !!o.real[r.id]; }).sort(function (a, b) {
       var ra = o.real[a.id] || {}, rb = o.real[b.id] || {};
-      if (a.self !== b.self) return a.self ? -1 : 1;
       return ((ra.min || 0) - (rb.min || 0)) || ((ra.km || 0) - (rb.km || 0)) || (a.order - b.order);
     });
-    var ul = el('ul', 'v8n-rows');
-    rows.forEach(function (r) {
-      var m = o.real[r.id];
-      if (!m) return;
-      var cell = r.cells.filter(function (x) { return x.key === o.hz; })[0] || r.cells[0];
-      var on = r.id === o.sel;
-      var li = el('li', 'v8n-li-row' + (on ? ' is-sel' : '') + (r.self ? ' is-self' : ''));
+    var others = rows.filter(function (r) { return !r.self; });
+    var free = others.filter(function (r) { return cellOf(r).band === 'room'; });
+    var rest = others.filter(function (r) { return cellOf(r).band !== 'room'; });
+    var self = rows.filter(function (r) { return r.self; });
+    function item(r, kind, first) {
+      var m = o.real[r.id], cell = cellOf(r), on = r.id === o.sel;
+      var li = el('li', 'v8n-li-row is-' + kind + (on ? ' is-sel' : '') + (first ? ' is-best' : ''));
       var b = el('button', 'v8n-row'); b.type = 'button';
       b.setAttribute('data-k', 'net:row:' + r.id);
       b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', c.T(r.self ? 'v8.network.selfAria' : 'v8.network.pinAria', { name: realName(c, m), drive: driveText(c, m), n: cell.text, h: o.hzLabel, band: cell.bandText }));
+      var nmText = r.self ? homeName(c, o, r.id) : nameOf(c, o, r.id);
+      b.setAttribute('aria-label', c.T(r.self ? 'v8.network.selfAria' : 'v8.network.pinAria', { name: nmText, drive: driveText(c, m), n: cell.text, h: o.hzWords, band: bandWord(c, cell.band) }) + (first ? ' · ' + c.T('v8.network.best') : ''));
       var nm = el('span', 'v8n-row-t');
-      nm.append(el('span', 'v8n-row-n', realName(c, m)), el('span', 'v8n-row-m', r.self ? c.T('v8.network.here') : driveText(c, m)));
+      var top = el('span', 'v8n-row-n', nmText);
+      if (first) top.append(el('span', 'v8n-best', c.T('v8.network.best')));
+      nm.append(top, el('span', 'v8n-row-m', r.self ? c.T('v8.network.homeMeta') : driveText(c, m)));
       var v = el('span', 'v8n-row-v');
-      v.append(h.ltr(cell.text, 'v8n-v ' + levelOf(cell.band)), el('span', 'v8n-row-b', cell.bandText));
+      v.append(el('span', 'v8n-row-b', bandWord(c, cell.band)), h.ltr(cell.text, 'v8n-v ' + levelOf(cell.band)));
       b.append(nm, v);
       b.addEventListener('click', function () { o.onSel(r.id); });
       li.append(b);
       if (on) {
-        var d = el('div', 'v8n-detail');
+        // the chosen hospital's four times (each cell's full sentence is its label), the time in words
         var strip = el('div', 'v8n-strip');
         r.cells.forEach(function (x, k) {
           var s = el('div', 'v8n-cell ' + levelOf(x.band) + (x.key === o.hz ? ' is-hz' : ''));
           s.setAttribute('aria-label', x.aria);
-          s.append(h.ltr(x.text, 'v8n-cell-v'), el('span', 'v8n-cell-k', (o.cols[k] || {}).label || ''));
+          s.append(el('span', 'v8n-cell-k', hzWord(c, x.key, (o.cols[k] || {}).label)), h.ltr(x.text, 'v8n-cell-v'));
           strip.append(s);
         });
-        var raw = o.raw[r.id] || {};
-        d.append(strip, el('p', 'v8n-detail-p', cell.nobed));
-        if (typeof raw.capacity === 'number') d.append(el('p', 'v8n-detail-p', c.T('v8.network.cap', { cap: c.ltr(String(raw.capacity)), census: c.ltr(String(raw.census_now)) })));
-        li.append(d);
+        li.append(strip);
       }
-      ul.append(li);
-    });
-    box.append(ul);
+      return li;
+    }
+    function group(cls, title, list, kind, tag) {
+      var sec = el('div', 'v8n-grp ' + cls);
+      var gh = el('h3', 'v8n-grp-h');
+      gh.append(el('span', null, title));
+      if (tag) gh.append(el('span', 'v8n-grp-tag', tag));
+      var ul = el('ul', 'v8n-rows');
+      list.forEach(function (r, i) { ul.append(item(r, kind, kind === 'free' && i === 0)); });
+      sec.append(gh, ul);
+      return sec;
+    }
+    var gFree = group('is-free', c.T('v8.network.grpFree', { h: o.hzWords }), free, 'free');
+    if (!free.length) gFree.append(el('p', 'v8n-none', c.T('v8.network.noneFree', { h: o.hzWords })));
+    box.append(gFree);
+    if (rest.length) box.append(group('is-rest', c.T('v8.network.grpRest', { h: o.hzWords }), rest, 'rest', c.T('v8.network.simTag')));
+    // this unit: one quiet line at the end, under its own small heading so it never reads as part of the group above
+    if (self.length) box.append(group('is-home', c.T('v8.network.grpHome'), self, 'self'));
     if (!o.sel) box.append(el('p', 'v8n-pick', c.T('v8.network.pick')));
     return box;
   }
@@ -401,6 +522,7 @@
   V.page('network', {
     build: function (main) {
       var head = h.pageHead(main, 'network');
+      head.classList.add('v8n-head');
       var pills = el('div', 'v8n-pills');
       (head.firstChild || head).append(pills);
       var b = el('div'); b.style.display = 'contents'; main.append(b);
@@ -409,13 +531,23 @@
     render: function (refs, vm) {
       var b = h.guard(refs, netGate(vm, H().state()), function (bx) {
         var x = {};
+        // one screen: the list (and the proposal) beside the map
         var row = el('div', 'v8n-top nb-s4');
-        x.map = card('v8n-mapcard');
-        x.mapIn = el('div', 'v8n-map-w');
-        x.bar = el('div');
-        x.map.append(x.mapIn, x.bar);
         x.side = el('div', 'stack nb-side v8n-side');
-        x.tbl = card('nb-netcard v8n-tablecard');
+        x.map = card('v8n-mapcard');
+        x.bar = el('div');
+        x.mapIn = el('div', 'v8n-map-w');
+        x.map.append(x.bar, x.mapIn);
+        row.append(x.side, x.map);
+        // everything else, folded: the full table and the small charts
+        x.all = el('details', 'card v8n-all');
+        x.all.setAttribute('data-film', 'net-all');
+        x.alls = el('summary', 'v8n-all-s');
+        x.allt = el('span', 'card-t');
+        x.allsub = el('span', 'v8n-sub');
+        var st0 = el('span', 'v8n-all-st'); st0.append(x.allt, x.allsub);
+        x.alls.append(h.icon('rows-3', 'v8n-all-ic'), st0, h.icon('chevron-down', 'v8n-chev'));
+        x.tbl = el('section', 'nb-netcard v8n-tablecard');
         x.tblh = h.cardHead('', '');
         x.tt = el('div');
         x.key = el('div');
@@ -423,85 +555,123 @@
         x.kr = el('div', 'nb-net-row');
         x.kr.append(x.key, x.foot);
         x.tbl.append(x.tblh.root, x.tt, x.kr);
-        row.append(x.map, x.side, x.tbl);             // the table under the map, beside the list
-        x.ch = el('details', 'card nb-netcharts v8n-charts');
+        x.ch = el('section', 'nb-netcharts v8n-charts');
         x.ch.setAttribute('data-film', 'net-charts');
-        x.chs = el('summary', 'v8n-charts-s');
-        x.cht = el('span', 'card-t');
-        x.chsub = el('span', 'v8n-sub');
-        x.chs.append(h.icon('chevron-down', 'v8n-chev'), x.cht, x.chsub);
+        x.cht = el('h2', 'card-t');
+        x.chsub = el('p', 'v8n-sub');
         x.leg = el('div', 'legend nb-leg');
         x.grid = el('div', 'nb-chartgrid');
         x.alt = el('p', 'tm small-note');
-        x.ch.append(x.chs, x.leg, x.grid, x.alt);
+        x.ch.append(x.cht, x.chsub, x.leg, x.grid, x.alt);
         x.ems = el('p', 'note-dashed');
-        bx.append(row, x.ch, x.ems);
+        x.all.append(x.alls, x.tbl, x.ch, x.ems);
+        // the table's arrow is measured, so it is drawn when the fold opens
+        x.all.addEventListener('toggle', function () { if (x.all.open) setTimeout(function () { drawArrow(lastInner); }, 30); });
+        x.wait = el('p', 'note-dashed');
+        x.wait.hidden = true;
+        bx.append(x.wait, row, x.all);
         return x;
       });
       if (!b) return;
       var st = H().state(), net = st.network, c = C(), N = NB(), U = N.ui;
-      if (!net) { txt(b.ems, c.T('state.notYet')); return; }
+      b.wait.hidden = !!net;
+      if (!net) { txt(b.wait, c.T('state.notYet')); return; }
       var real = realOf(net), swap = swapper(net, real, c);
+      var sim = {}; net.hospitals.forEach(function (x) { sim[x.id] = x; });
       var mx = N.netMatrix(st, c, sortBy);
       var sugg = net.suggestion || null;
-      var hz = view.hz || (sugg && sugg.horizon) || 'now';
+      // a new proposal takes the map back: its hospital and its time, whatever was picked before
+      var sid = sugg ? sugg.id : null;
+      if (sid !== view.sid) { view.sid = sid; if (sid) { view.pick = null; view.hz = null; } }
+      // the map follows the proposal, or the transfer just decided on this card, until the person picks something
+      var pm = N.proposal(st, H().session(), c, recentId);
+      var dt = pm && pm.kind === 'decided' ? (st.transfers || []).filter(function (x) { return x.id === pm.tid; })[0] || null : null;
+      var lead = sugg || dt;
+      var hz = view.hz || (lead && lead.horizon) || 'now';
       if (!mx.cols.some(function (k) { return k.key === hz; })) hz = mx.cols[0].key;
-      var sel = view.pick === null ? (sugg ? sugg.to : '') : view.pick;
+      var sel = view.pick === null ? (lead ? lead.to : '') : view.pick;
       if (refs.h1) txt(refs.h1, c.T('v8.network.h1'));
       if (refs.purpose) txt(refs.purpose, c.T('v8.network.purpose', { n: c.num(mx.count) }));
+      txt(b.allt, c.T('v8.network.allT'));
+      txt(b.allsub, c.T('v8.network.allS'));
       txt(b.tblh.title, c.T('v8.network.tableT'));
       txt(b.tblh.sub, c.T('v8.network.tableS'));
       txt(b.cht, c.T('nb.net.charts'));
       txt(b.chsub, c.T('nb.net.chartsSub'));
       txt(b.alt, c.T('nb.net.alt'));
       txt(b.ems, c.T('net.ems'));
-      var pm = N.proposal(st, H().session(), c, recentId);
       var rerender = function () { refs.sig = null; H().render(); };
       if (U.same(refs, 'sig', [mx, pm, c.lang, sortBy, st.times, document.documentElement.dir, hz, sel])) { drawArrow(lastInner); return; }
-      // the honesty pills under the title
+      // the honesty pills beside the title
       clear(refs.pills);
       var p1 = el('span', 'v8n-pill is-real'); p1.append(h.icon('check'), el('span', null, c.T('v8.network.real')));
+      // r3: the hospitals' places on the map are approximate (each pin is moved the same small distance off the real
+      // building, map-data.js), said between the real map and the simulated numbers
+      var p3 = el('span', 'v8n-pill is-approx'); p3.append(h.icon('info'), el('span', null, c.T('v8.network.approx')));
       var p2 = el('span', 'v8n-pill is-sim'); p2.append(h.icon('flask-conical'), el('span', null, c.T('v8.network.sim')));
-      refs.pills.append(p1, p2);
+      refs.pills.append(p1, p3, p2);
       // the server's simulated names become the real ones; drive times are the real ones from map-data
       mx.rows.forEach(function (r) {
         var m = real[r.id];
         if (!m) return;
-        r.name = realName(c, m);
+        r.name = SHOW_REAL_NAMES ? realName(c, m) : simName(c, sim[r.id]) || r.name;
         r.travelText = r.self || typeof m.min !== 'number' ? '—' : c.T('nb.net.min', { m: m.min });
       });
       var hzCol = mx.cols.filter(function (k) { return k.key === hz; })[0] || mx.cols[0];
-      var raw = {}; net.hospitals.forEach(function (x) { raw[x.id] = x; });
       var onSel = function (id) { view.pick = sel === id ? '' : id; rerender(); };
       var onHz = function (k) { view.hz = k; rerender(); };
-      var o = { c: c, rows: mx.rows, real: real, raw: raw, sel: sel, hz: hz, hzLabel: hzCol.label, cols: mx.cols, onSel: onSel, onHz: onHz };
+      // «كل الأرقام» above the map opens the fold and brings it into view
+      var onAll = function () {
+        b.all.open = true;
+        var calm = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        b.all.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        b.alls.focus({ preventScroll: true });
+      };
+      var o = { c: c, rows: mx.rows, real: real, sim: sim, sel: sel, hz: hz, hzLabel: hzCol.label, hzWords: hzWord(c, hz, hzCol.label), cols: mx.cols, onSel: onSel, onHz: onHz, onAll: onAll };
       var mv = null;
       U.keepFocus(b.map, function () {
         clear(b.mapIn); clear(b.bar);
         mv = mapView(o);
-        b.mapIn.append(mv.root);
         b.bar.append(mapBar(o));
+        b.mapIn.append(mv.root);
       });
       // the proposal card, with the real names and the real drive time
       var pv = pm ? Object.assign({}, pm) : pm;
       if (pv) {
         ['title', 'move', 'reason', 'next', 'last'].forEach(function (k) { if (pv[k]) pv[k] = swap(pv[k]); });
         pv.reason = dropSimTravel(pv.reason);
+        pv.simWhy = true;     // the reason quotes the simulated bed counts: its label says so
         var tm = sugg ? real[sugg.to] : null;
         if (pv.kind === 'proposal' && tm && typeof tm.min === 'number') {
           var within = c.T('nb.np.within.' + ({ now: 1, h24: 1, h48: 1, h72: 1 }[sugg.horizon] ? sugg.horizon : 'h24'));
           pv.when = c.T('v8.network.when', { min: c.ltr(String(tm.min)), km: c.ltr(tm.km.toFixed(1)), within: within });
         }
+        // a decided transfer: the server's line carries its simulated minutes; the real drive time replaces them
+        var tr = pv.kind === 'decided' ? dt : null;
+        if (tr && real[tr.to] && typeof real[tr.to].min === 'number') {
+          pv.move = c.T('v8.network.movedShort', { n: c.T('n.patients', { n: tr.count }, tr.count), drive: driveText(c, real[tr.to]) });
+        }
       }
-      U.keepFocus(b.side, function () { clear(b.side); b.side.append(proposalCard(pv, c), nearList(o)); });
+      // the answer first (the nearest free bed), the transfer proposal under it
+      U.keepFocus(b.side, function () { clear(b.side); b.side.append(nearList(o), proposalCard(pv, c)); });
       var t = null;
       U.keepFocus(b.tt, function () { clear(b.tt); t = netMatrixTable(mx, c, rerender); b.tt.append(t.root); });
       lastInner = t ? t.inner : null;
       clear(b.key); b.key.append(netKey(c));
       clear(b.foot); b.foot.append(U.footnote(st));
+      // the sources link inside the fold keeps its name while the fold is closed (QA 3/12: «control without a name»)
+      Array.prototype.forEach.call(b.foot.querySelectorAll('.src-link'), function (e) { if (!e.getAttribute('aria-label') && e.textContent.trim()) e.setAttribute('aria-label', e.textContent.trim()); });
       var later = root.requestAnimationFrame || function (fn) { setTimeout(fn, 16); };
       lastMap = mv;
+      // r3: watch the frame only when it is there (a missing element would throw and stop the page)
+      if (frameWatch) {
+        frameWatch.disconnect();
+        var fw = mv && mv.root ? mv.root.querySelector('.v8n-frame') : null;
+        if (fw) frameWatch.observe(fw);
+      }
       later(function () { drawArrow(lastInner); tidyMap(mv); });
+      // the label cards are measured: once more when the fonts are in
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (lastMap === mv) tidyMap(mv); });
       clear(b.leg);
       b.leg.append(h.legendItem('lg-band', c.T('nb.net.lg.band')), h.legendItem('lg-p80', c.T('nb.net.lg.p50')), h.legendItem('lg-cap', c.T('nb.net.lg.zero')));
       clear(b.grid);
@@ -509,10 +679,10 @@
       var scale = N.netScale(rows);
       rows.forEach(function (r) {
         var m = real[r.id];
-        if (m) r.name = realName(c, m);
+        r.name = SHOW_REAL_NAMES && m ? realName(c, m) : simName(c, sim[r.id]) || r.name;
         var fig = el('figure', 'nb-fig' + (r.self ? ' is-self' : ''));
         var cap = el('figcaption');
-        cap.append(el('strong', null, r.name), el('span', 'tm', r.self ? c.T('net.here') : (m && typeof m.min === 'number' ? c.T('net.far', { min: m.min }) : r.where)));
+        cap.append(el('strong', null, r.name), el('span', 'tm', r.self ? c.T('v8.network.yourUnit') : (m && typeof m.min === 'number' ? c.T('net.far', { min: m.min }) : r.where)));
         fig.append(cap, chart(r, scale, c));
         b.grid.append(fig);
       });
@@ -568,6 +738,13 @@
       if (!b) return;
       var st = H().state(), c = C(), N = NB(), U = N.ui;
       var rows = N.transferRows(st, H().session(), c);
+      // the same names and real drive times as the nearby-hospitals page (the server's minutes are simulated)
+      rows.forEach(function (r) {
+        var t = (st.transfers || []).filter(function (x) { return x.id === r.id; })[0];
+        var m = t && MD().hospitals.filter(function (x) { return x.replaces === t.to_name_ar; })[0];
+        var to = t && (SHOW_REAL_NAMES && m ? realName(c, m) : simName(c, { id: t.to, name_ar: t.to_name_ar, name_en: t.to_name_en }));
+        if (m && typeof m.min === 'number') r.title = c.T('v8.network.moved', { n: c.T('n.patients', { n: t.count }, t.count), to: to, drive: driveText(c, m) });
+      });
       var cen = st.census || {};
       if (U.same(refs, 'sig', [rows, cen, c.lang])) return;
       clear(b.sum);

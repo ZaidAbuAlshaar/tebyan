@@ -110,6 +110,7 @@
 
   var H = null;        // handlers from app.js
   var R = {};          // the frame
+  var shownId = null;  // the page last put on screen (a new one starts at the top of the window)
   var P = null;        // the page on screen: { id, refs, hold, err }
   var PAGES = {};
   var ROLE_ICON = { ems: 'ambulance', icu: 'bed-double', nursing: 'users', beds: 'arrow-left-right', admin: 'settings', super: 'server', visitor: 'eye' };
@@ -187,7 +188,9 @@
     var stale = el('span', 'stale'); stale.setAttribute('role', 'status'); stale.append(icon('hourglass', 'ic-sm'), el('span'));
     var lang = langButton('lang tb-btn', s);
     var search = buildSearch();
-    row.append(feed, times, offline, stale, search.root, lang);
+    // QA r3: the demo tools live in the status row as one small quiet button; they open as a popover under the top
+    // bar, so nothing floats over the page any more (they still come after the four features in the tab order)
+    row.append(feed, times, offline, stale, search.root, lang, demo.root);
     // v9 (3/12): the top bar leads with the brand and the four features; everything else sits under «المزيد».
     var v9 = buildV9();
     var bar = el('div', 'v9-bar');
@@ -218,20 +221,40 @@
     var sh = el('dialog', 'sheet');
     sh.addEventListener('click', function (e) { if (e.target === sh) sheet(false); });
     var toasts = el('div', 'toasts'); toasts.setAttribute('aria-live', 'polite');
-    shell.append(skip, demo.root, body, phone);
+    shell.append(skip, body, phone);
     app.append(shell, toasts, sh);
     R = { app: app, lang: s.lang, shell: shell, demo: demo, top: top, word: word, sub: sub, search: search, orgH: orgH, orgU: orgU, feed: feed, feedTxt: feedTxt,
       badge: badge, langBtn: lang, acct: acct, acctIc: acctIc, acctTxt: acctTxt, acctRole: null, pop: pop, acctOpen: false, pill: pill,
       shift: shift, times: times, side: side, nav: nav, list: list, main: main, note: note, transport: transport, compute: compute,
       phone: phone, phoneTxt: phoneTxt, sheet: sh, toasts: toasts, panel: null, stale: stale, offline: offline, menuSig: null, timesSig: null,
       v9: v9, v9Sig: null, moreOpen: false };
+    measure();
+  }
+  /* QA r3: nothing floats over the page. The demo tools open under the top bar; a view that fills the screen (the bed
+     layout) sizes itself under the top bar from its real height (--v9-top: one line or two, a zoomed page). */
+  var sizer = null;
+  function setSizes() {
+    if (!R.top) return;
+    doc.documentElement.style.setProperty('--v9-top', Math.ceil(R.top.getBoundingClientRect().height) + 'px');
+  }
+  function measure() {
+    if (sizer) sizer.disconnect();
+    sizer = null;
+    if (root.ResizeObserver) {
+      sizer = new root.ResizeObserver(setSizes);
+      sizer.observe(R.top);
+    }
+    setSizes();
   }
 
   /* ---------- v9: the four features and «المزيد» ---------- */
   function buildV9() {
     var brand = el('a', 'v9-brand');
     brand.href = '#/start';
-    brand.append(logo('v9-logo'), el('span', 'v9-word'));
+    // the logo, the name, and under it in words where it leads (QA 3/12: a visible way back to the front door)
+    var names = el('span', 'v9-names');
+    names.append(el('span', 'v9-word'), el('span', 'v9-home'));
+    brand.append(logo('v9-logo'), names);
     brand.addEventListener('click', function (e) { e.preventDefault(); closeMenus(); H.door(); });
     var nav = el('nav', 'v9-nav');
     nav.setAttribute('data-film', 'menu');
@@ -244,7 +267,7 @@
     pop.addEventListener('click', function (e) { e.stopPropagation(); });
     var li = el('li', 'v9-li-more'); li.append(more, pop);
     nav.append(list);
-    return { brand: brand, nav: nav, list: list, more: more, pop: pop, moreLi: li };
+    return { brand: brand, word: names.firstChild, home: names.lastChild, nav: nav, list: list, more: more, pop: pop, moreLi: li };
   }
   function moreMenu(open) {
     var X = R.v9;
@@ -253,6 +276,8 @@
     X.pop.hidden = !open;
     X.more.setAttribute('aria-expanded', String(!!open));
     if (!open) return;
+    // one popover at a time: «المزيد» closes the demo tools (its click stops before the outside-click check)
+    if (R.demoOpen && !(R.demoModel && R.demoModel.film) && H.drawer) H.drawer(false);
     var V9 = root.TebyanV9, first = null;
     clear(X.pop);
     V9.MORE.forEach(function (g) {
@@ -274,8 +299,10 @@
     var X = R.v9, V9 = root.TebyanV9;
     if (!X || !V9) return;
     R.v9Cur = id;
-    txt(X.brand.lastChild, s.app);
+    txt(X.word, s.app);
+    txt(X.home, H.t('v9.home'));
     X.brand.setAttribute('aria-label', H.t('v9.door.back'));
+    X.brand.title = H.t('v9.door.back');
     var inMore = !V9.mainOf(id);
     var sig = s.lang + '|' + id + '|' + (counts || '');
     if (R.v9Sig === sig) return;
@@ -363,7 +390,10 @@
 
   /* The demo bar (fix plan §2.3): role switch, reset, the feed cut and the story mode, apart from the product. It
      replaces the drawer «أدوات المحاكاة»; the buttons keep the drawer's words (drawer.reset, drawer.feedCut, …) so the
-     film tooling still finds them. In film mode (?film=1) it shows only when TebyanApp.drawer(true) opens it. */
+     film tooling still finds them. In film mode (?film=1) it shows only when TebyanApp.drawer(true) opens it.
+     QA r3: it sits in the top bar's status row as one small quiet button (its words show from 1280px up and are always
+     its name and tooltip) that opens the tools as a popover under the top bar. Escape, a click outside it and a page
+     change close it; the film opens and closes it itself. Nothing of it floats over the page. */
   function buildDemo() {
     var bar = el('div', 'demo');
     bar.setAttribute('data-film', 'demo-bar');
@@ -372,8 +402,11 @@
     var note = el('span', 'demo-note');
     var toggle = el('button', 'demo-toggle'); toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.append(el('span'), icon('chevron-down', 'ic-sm'));
+    toggle.setAttribute('aria-controls', 'v9-demo-panel');
+    var toggleT = el('span', 'demo-toggle-t');
+    toggle.append(icon('flask-conical', 'ic-sm'), toggleT, icon('chevron-down', 'ic-sm'));
     toggle.addEventListener('click', function () { H.drawer(!R.demoOpen); });
+    var panel = el('div', 'demo-panel'); panel.id = 'v9-demo-panel'; panel.hidden = true;
     var acts = el('div', 'demo-acts');
     function act(film, ic, on) {
       var b = btn('demo-btn', '', on, ic);
@@ -389,26 +422,39 @@
       var after = function () { d(); if (R.demo && R.demoModel) renderDemo(R.demoModel, R.shellModel); };
       Promise.resolve(fn()).then(after, after);
     }
-    var reset = act('demo-reset', 'refresh-cw', function () { run(reset, 'save', function () { return H.reset(); }); });
+    // reset wipes what this session sent (calls, requests): ask first when there is something to lose
+    var reset = act('demo-reset', 'refresh-cw', function () {
+      var go = function () { run(reset, 'save', function () { return H.reset(); }); };
+      if (!H.dirty || !H.dirty()) return go();
+      ask({ title: H.t('v9.ask.reset.t'), text: H.t('v9.ask.reset.s'), ok: H.t('v9.ask.reset.ok'), back: reset }).then(function (yes) { if (yes) go(); });
+    });
     var feed = act('demo-feed', 'wifi-off', function () { run(feed, 'send', function () { return H.feed(!R.demoFeedOk); }); });
     var story = act('demo-story', 'play', function () { H.story(); });
     acts.append(role, reset, feed, story);
     var pop = el('div', 'menu-pop demo-pop'); pop.hidden = true; pop.setAttribute('role', 'menu');
     pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    bar.append(tag, note, toggle, acts, pop);
-    return { root: bar, tag: tag, note: note, toggle: toggle, acts: acts, role: role, reset: reset, feed: feed, story: story, pop: pop };
+    panel.append(note, acts, pop);
+    bar.append(tag, toggle, panel);
+    return { root: bar, tag: tag, note: note, toggle: toggle, toggleT: toggleT, panel: panel, acts: acts, role: role, reset: reset, feed: feed, story: story, pop: pop };
   }
   function renderDemo(m, s) {
-    var D = R.demo, x = s.demo;
+    var D = R.demo, x = s.demo, was = R.demoOpen;
     R.demoModel = m;
     R.demoOpen = !!m.open;
     R.demoFeedOk = m.feedOk !== false;
     D.root.hidden = !!m.film && !m.open;
     D.root.classList.toggle('open', !!m.open);
+    D.panel.hidden = !m.open;
+    // closed while the keyboard was inside it (Escape, a tool): focus goes back to its button, never to <body>
+    if (was && !m.open && !m.film && D.panel.contains(doc.activeElement)) D.toggle.focus();
+    if (!m.open && R.roleOpen) roleMenu(false);
     D.root.setAttribute('aria-label', x.title);
     txt(D.tag.lastChild, x.title);
-    txt(D.note, x.note);
-    txt(D.toggle.firstChild, x.tools);
+    // open, the popover says in one line what its tools do (they are for the presenter, not part of Tebyan)
+    txt(D.note, H.t('v9.tools.hint'));
+    txt(D.toggleT, x.tools);
+    D.toggle.title = x.tools;
+    D.toggle.setAttribute('aria-label', x.tools);
     D.toggle.setAttribute('aria-expanded', String(!!m.open));
     label(D.role, x.role);
     // the dock shows the short words; each button keeps the full words as its name and its tooltip
@@ -488,6 +534,13 @@
   }
   function closeMenus() { if (R.acctOpen) account(false); if (R.roleOpen) roleMenu(false); if (R.moreOpen) moreMenu(false); }
   doc.addEventListener('click', closeMenus);
+  // QA r3: a click outside the demo tools closes them (not one inside the «متأكد؟» box they opened, not in film mode)
+  doc.addEventListener('click', function (e) {
+    var D = R.demo, t = e.target;
+    if (!D || !R.demoOpen || (R.demoModel && R.demoModel.film) || !t || !t.isConnected || D.root.contains(t)) return;
+    if (t.closest && t.closest('dialog')) return;
+    if (H && H.drawer) H.drawer(false);
+  });
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (R.acctOpen) { account(false); R.acct.focus(); }
@@ -563,8 +616,11 @@
     R.orgU.hidden = !s.org.small;
     R.feed.classList.toggle('cut', !!s.feed && !s.feed.ok);
     R.feed.classList.toggle('unknown', !s.feed);
+    // QA r2: the chip says «بيانات محاكاة» (or that the line is cut); the HL7 detail is its tooltip and its name only
     txt(R.feedTxt, s.feedPill);
-    R.feed.title = s.feed ? s.feed.text : '';
+    var feedTip = H.t(s.feed && !s.feed.ok ? 'v9.feed.tip.cut' : 'v9.feed.tip.ok');
+    R.feed.title = feedTip;
+    R.feed.setAttribute('aria-label', s.feedPill + ' · ' + feedTip);
     R.stale.hidden = !s.stale; txt(R.stale.lastChild, s.stale);
     R.offline.hidden = !s.offline; txt(R.offline.lastChild, s.offline);
     txt(R.badge, s.footPill);
@@ -729,7 +785,9 @@
     clear(app);
     R = { app: app, gate: true };
     P = null;
+    painted = true;
     doc.documentElement.lang = s.lang; doc.documentElement.dir = s.dir;
+    shownId = null;
     var g = el('div', 'gate' + (signature ? ' gate-signin' : ''));
     var top = el('div', 'gate-top');
     var brand = el('span', 'brand');
@@ -759,18 +817,27 @@
     var head = el('div', 'v9-door-head');
     var id = el('div', 'v9-door-id');
     id.append(logo('v9-door-logo'), el('h1', 'v9-door-name', H.t('app.name')));
-    var q = el('p', 'v9-door-q', H.t('v9.door.q'));
+    // QA r3: the main question is the door's h2 and each feature title an h3 (screen-reader headings; the look is unchanged)
+    var q = el('h2', 'v9-door-q', H.t('v9.door.q'));
     var line = el('p', 'v9-door-line', H.t('v9.door.line'));
     var acts = el('div', 'v9-door-acts');
     var go = btn('btn-go btn-lg', H.t('v9.door.start'), function () { H.open('tonight'); }, 'bed-double');
     go.setAttribute('data-film', 'door-start');
     var story = btn('btn-lg v9-door-story', H.t('signin.story'), function () { H.story(); }, 'play');
     story.setAttribute('data-film', 'door-story');
-    acts.append(go, story);
+    // QA r2: the story starts the demo over, so it says so beside it (and in its tooltip)
+    var storyNote = el('span', 'v9-door-note', H.t('v9.door.storyNote'));
+    storyNote.id = 'v9-door-note';
+    story.title = H.t('v9.door.storyNote');
+    story.setAttribute('aria-describedby', storyNote.id);
+    acts.append(go, story, storyNote);
     head.append(id, q, line, acts);
     var list = el('ol', 'v9-doors');
     V9.MAIN.forEach(function (f, i) {
       var li = el('li', 'v9-d v9-d-' + f.key + (i === 0 ? ' v9-d-main' : ''));
+      // the heading holds the card's button (a heading inside a button would be flattened away); the button is named
+      // by the feature's title and described by its tag and line, so the heading list reads the four titles
+      var hd = el('h3', 'v9-d-h');
       var b = el('button', 'v9-d-btn'); b.type = 'button';
       b.setAttribute('data-page', f.id);
       b.addEventListener('click', function () { H.open(f.id); });
@@ -778,10 +845,16 @@
       var body = el('span', 'v9-d-body');
       var tag = el('span', 'v9-d-tag', H.t(i === 0 ? 'v9.door.main' : 'v9.door.tag.' + f.key));
       var t = el('span', 'v9-d-t');
-      t.append(icon(f.icon, 'v9-d-ic'), el('span', null, H.t('v9.f.' + f.key)));
-      body.append(tag, t, el('span', 'v9-d-s', H.t('v9.d.' + f.key)), el('span', 'v9-d-go', H.t('v9.door.open')));
+      var name = el('span', null, H.t('v9.f.' + f.key));
+      t.append(icon(f.icon, 'v9-d-ic'), name);
+      var sub = el('span', 'v9-d-s', H.t('v9.d.' + f.key));
+      name.id = 'v9-d-n-' + f.key; tag.id = 'v9-d-g-' + f.key; sub.id = 'v9-d-s-' + f.key;
+      b.setAttribute('aria-labelledby', name.id);
+      b.setAttribute('aria-describedby', tag.id + ' ' + sub.id);
+      body.append(tag, t, sub, el('span', 'v9-d-go', H.t('v9.door.open')));
       b.append(ph, body);
-      li.append(b);
+      hd.append(b);
+      li.append(hd);
       list.append(li);
     });
     var foot = el('p', 'v9-door-foot');
@@ -857,6 +930,37 @@
   }
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && R.panel) panel(null); });
 
+  /* «متأكد؟» (QA 3/12): a small modal before a tool wipes this session's work (reset, the story). Resolves true on the
+     go button, false on «إلغاء», Escape or the backdrop. Focus starts on «إلغاء» (the safe choice) and goes back to
+     the control that asked. m: { title, text, ok, back } */
+  function ask(m) {
+    return new Promise(function (res) {
+      var d = el('dialog', 'v9-ask');
+      d.setAttribute('aria-labelledby', 'v9-ask-t');
+      var h = el('h2', null, m.title); h.id = 'v9-ask-t';
+      var row = el('div', 'v9-ask-acts');
+      var done = false;
+      function end(v) {
+        if (done) return;
+        done = true;
+        if (d.open) d.close();
+        d.remove();
+        if (m.back && m.back.isConnected) m.back.focus();
+        res(v);
+      }
+      var yes = btn('btn-go', m.ok, function () { end(true); }, 'check');
+      var no = btn('', H.t('v9.ask.cancel'), function () { end(false); }, 'x');
+      yes.setAttribute('data-k', 'ask-ok');
+      no.setAttribute('data-k', 'ask-cancel');
+      row.append(yes, no);
+      d.append(h, el('p', null, m.text), row);
+      d.addEventListener('cancel', function (e) { e.preventDefault(); end(false); });
+      doc.body.append(d);
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      no.focus();
+    });
+  }
+
   /* ---------- toasts ---------- */
   function toasts(list) {
     if (!R.toasts) return;
@@ -930,7 +1034,8 @@
       R.main.removeAttribute('aria-busy');
       // a page that failed stays on its error block until «أعد المحاولة», another page or another language
       if (!P || P.id !== model.id || P.hold) {
-        var moved = !P || P.id !== model.id;
+        // QA r2: a page first drawn in the hold state (the skeleton) also counts as just opened, so it starts at the top
+        var moved = !P || P.id !== model.id || !!P.hold;
         clear(R.main);
         if (R.panel) panel(null);
         var def = PAGES[model.id];
@@ -942,6 +1047,35 @@
       if (!P.err && P.refs && PAGES[model.id]) { try { PAGES[model.id].render(P.refs, model.page); } catch (e) { failPage(e); } }
     }
     restoreFocus(focus);
+    // QA 3/12: a page opened from further down another page (the door on a phone) starts at the top, and when the
+    // control that opened it is gone, focus lands on the page, not on <body> (the next Tab goes on from there)
+    if (shownId !== model.id) {
+      shownId = model.id;
+      if (root.scrollTo) root.scrollTo(0, 0);
+      // QA r2: after a route change the keyboard lands on the page's heading (once the page is on screen). The very
+      // first page of a visit keeps the focus where the browser put it, so the first Tab reaches the skip link, the
+      // brand and the four features before the demo tools.
+      R.wantFocus = painted;
+    }
+    painted = true;
+    if (R.wantFocus) {
+      if (!hold) { R.wantFocus = false; focusPage(); }
+      else if (doc.activeElement === doc.body || !doc.activeElement) focusOn(R.main);
+    }
+  }
+  var painted = false;   // a page or the front door was already on screen in this visit
+  function focusOn(e) { try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); } }
+  // The page's main heading (an h1 that shows), else the main area. Focus that sits in an open dialog, a side panel,
+  // the demo tools or the story bar stays where it is; so does focus the render already put back (restoreFocus) on
+  // a control outside the top bar and the page.
+  function focusPage() {
+    var a = doc.activeElement;
+    if (doc.querySelector('dialog[open]') || R.panel) return;
+    if (a && a !== doc.body && a.isConnected && !R.top.contains(a) && !R.main.contains(a)) return;
+    var h = null;
+    Array.prototype.some.call(R.main.querySelectorAll('h1'), function (x) { if (x.getClientRects().length) { h = x; return true; } return false; });
+    if (h && !h.hasAttribute('tabindex')) h.tabIndex = -1;
+    focusOn(h || R.main);
   }
   // «أعد المحاولة»: the next render builds the page anew.
   function reset() { P = null; }
@@ -951,7 +1085,7 @@
   function resized() { if (P && P.refs && P.refs.body && P.refs.body.fan) P.refs.body.fan.refresh(); }
 
   root.TebyanView = {
-    app: null, mount: mount, render: render, signin: signin, roles: roles, drawer: drawer, panel: panel, toasts: toasts, resized: resized,
+    app: null, mount: mount, render: render, signin: signin, roles: roles, drawer: drawer, panel: panel, ask: ask, toasts: toasts, resized: resized,
     reset: reset, failed: failed,
     page: page, has: function (id) { return !!PAGES[id]; },
     h: { el: el, txt: txt, clear: clear, segs: segs, segsText: segsText, roll: roll, btn: btn, label: label, disable: disable, icon: icon, card: card, cardHead: cardHead,

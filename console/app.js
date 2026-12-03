@@ -35,7 +35,19 @@
     return fetch(url, {
       method: 'POST', credentials: 'same-origin', cache: 'no-store',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {})
-    }).then(asJson, function () { return { status: 0, json: null }; });
+    }).then(asJson, function () { return { status: 0, json: null }; }).then(function (r) {
+      // QA 3/12: remember that this session did something a reset would wipe (a call sent, a request, a decision)
+      var ok = r.status >= 200 && r.status < 300;
+      if (ok && /^\/reset/.test(url)) worked = false;
+      else if (ok && !/^\/(session|feed|whatif|ems\/parse)|\/preview$/.test(url)) worked = true;   // not the reads
+      return r;
+    });
+  }
+  var worked = false;
+  // Is there work in this session that a reset (or the story, which starts with one) would wipe?
+  function dirty() {
+    if (worked) return true;
+    return !!(state && ((state.requests && state.requests.length) || (state.signals && state.signals.length)));
   }
   function reasonOf(r) {
     var j = r && r.json;
@@ -51,7 +63,7 @@
       var n = ui.toasts.length;
       ui.toasts = ui.toasts.filter(function (x) { return x.id !== id; });
       if (n !== ui.toasts.length) V.toasts(ui.toasts);
-    }, 7000);
+    }, 4000);   // QA r3: small, at the bottom, gone within 4 s
   }
 
   /* ---------- the state belongs to one role (fix plan §1.1) ---------- */
@@ -120,10 +132,17 @@
   var crossing = null;
   function route() {
     if (!ses) return;
+    var was = mode + '|' + ui.page;
     var h = hashPage();
     var V9 = window.TebyanV9;
-    if (h === 'roles') mode = 'roles';
-    else if (!ses.signed_in || h === 'start') mode = 'signin';
+    // v9 (QA 3/12): roles stay behind the scenes, so #/roles (the story's first stop) shows the front door; a shared
+    // link to a feature opens that feature for a fresh visitor too (signed in as the role that owns it)
+    if (h === 'roles' && !V9) mode = 'roles';
+    else if (!ses.signed_in && V9 && V9.known(h) && crossing !== h) {
+      crossing = h;
+      H.become(V9.roleOf(h, ses), h).then(function () { crossing = null; }, function () { crossing = null; });
+      return;
+    } else if (!ses.signed_in || h === 'start' || h === 'roles') mode = 'signin';
     else if (V9 && !(ses.pages && ses.pages[h]) && V9.known(h) && V9.roleOf(h, ses) !== ses.role && crossing !== h) {
       crossing = h;
       H.become(V9.roleOf(h, ses), h).then(function () { crossing = null; }, function () { crossing = null; });
@@ -135,6 +154,8 @@
       ui.page = p;
       if (h !== p) history.replaceState(null, '', '#/' + p);
     }
+    // QA r2: the demo tools close on every page change (the film opens and closes them itself)
+    if (!film && was !== mode + '|' + ui.page) ui.demo = false;
     render();
   }
   function homeOf() { return (ses.menu && ses.menu[0]) || ses.home; }
@@ -221,7 +242,15 @@
     // «أعد المحاولة»: load this role's state again and build the page anew
     retry: function () { loadErr = null; V.reset(); render(); return fetchState(); },
     hold: function () { if (!ses || mode !== 'app') return null; var x = holdOf(); return x ? x.kind : V.failed() ? 'error' : null; },
-    story: function () { if (window.TebyanStory) window.TebyanStory.play(); },
+    // the story starts with a reset: when this session has work to lose, ask first (never in film mode)
+    story: function () {
+      var S = window.TebyanStory;
+      if (!S || S.playing()) return;
+      if (film || !dirty()) return S.play();
+      V.ask({ title: t('v9.ask.story.t'), text: t('v9.ask.story.s'), ok: t('v9.ask.story.ok'), back: document.activeElement })
+        .then(function (yes) { if (yes) S.play(); });
+    },
+    dirty: dirty,
     // kept for the film tooling: opens (or closes) the demo bar's controls
     drawer: function (open) { ui.demo = !!open; if (ses && mode === 'app') render(); },
     reset: function () {
@@ -260,7 +289,7 @@
   window.TebyanApp = H;
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && ui.demo && film) H.drawer(false);
+    if (e.key === 'Escape' && ui.demo && !document.querySelector('dialog[open]')) H.drawer(false);
   });
   var rt = null;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(V.resized, 150); });

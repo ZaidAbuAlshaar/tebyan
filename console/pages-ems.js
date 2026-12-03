@@ -103,6 +103,13 @@
   // What this page remembers while the person moves between the two EMS pages (this tab only).
   var MEM = { sel: null, form: null, parsed: null, unsure: [], checked: {}, ticked: false, parseErr: null, started: null,
     sentId: null, seen: false, mode: 'compose', acks: null, acksFor: null, error: null, cancelAsk: false, from: {} };
+  // r3: every change of the interface language counts, also one made on another page and switched back before this
+  // page shows again (followLang below compares the generations, not only the language)
+  var langWatch = !NODE && root.MutationObserver && root.document && root.document.documentElement ? new root.MutationObserver(function () {
+    var l = root.document.documentElement.lang;
+    if (l && l !== MEM.uiLang) { MEM.uiLang = l; MEM.uiGen = (MEM.uiGen || 0) + 1; }
+  }) : null;
+  if (langWatch) langWatch.observe(root.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   function setIcon(b, name) {
     var old = b.querySelector('svg.ic');
@@ -233,7 +240,9 @@
       x.words = el('p', 'em-words'); x.words.setAttribute('data-film', 'ems-words');
       x.desk = el('p', 'em-desk'); x.desk.hidden = true;
       x.quote.append(x.words, x.desk);
-      c1.append(x.h1.root, x.active, x.player, x.voiceChip, x.quote);
+      // v9: the honesty line about the voices and the calls sits under the words it is about
+      x.libNote = el('p', 'em-libnote');
+      c1.append(x.h1.root, x.player, x.active, x.voiceChip, x.quote, x.libNote);
       // ---- 2 «يطلع: أعداد فقط»: the counts as triage tags, checked by a person, then sent ----
       var c2 = el('section', 'em-col em-col2 em-panel'); c2.setAttribute('data-film', 'ems-col2');
       x.h2 = colHead();
@@ -264,7 +273,11 @@
       x.send.setAttribute('data-film', 'ems-send');
       x.updBack = btn('btn-quiet', '', function () { x.m.mode = 'sent'; x.m.error = null; x.m.ticked = false; V.render.again(); });
       x.sendRow.append(x.send, x.updBack);
-      x.gate.append(x.priv, x.checkRow, x.sendRow);
+      // v9 QA: why the send waits, said under it in words (not only as a hover tooltip)
+      x.why = el('p', 'em-why'); x.why.id = 'em-send-why'; x.why.hidden = true;
+      // v9: the privacy line is the counts' sub line (it said the same as «بلا أسماء ولا نص ولا صوت»)
+      x.h2.root.replaceChild(x.priv, x.h2.sub);
+      x.gate.append(x.checkRow, x.sendRow, x.why);
       x.err = el('p', 'err em-err'); x.err.setAttribute('role', 'alert'); x.err.hidden = true;
       x.after = el('div', 'em-after');
       x.sentLine = el('p', 'em-sl');
@@ -289,23 +302,39 @@
       x.rows = el('ol', 'em-hl7'); x.rows.setAttribute('data-film', 'ems-hl7');
       x.ack = el('div', 'em-ack'); x.ack.setAttribute('data-film', 'ems-ack'); x.ack.setAttribute('role', 'status'); x.ack.tabIndex = -1;
       x.ackT = el('p', 'em-ack-t'); x.ackS = el('p', 'em-ack-s');
-      var ackTx = el('div', 'em-ack-x'); ackTx.append(x.ackT, x.ackS);
+      // v9 QA: the receipt's time is the device's clock, said so (the top bar shows the scenario's clock)
+      x.ackW = el('p', 'em-ack-w');
+      var ackTx = el('div', 'em-ack-x'); ackTx.append(x.ackT, x.ackW, x.ackS);
       x.ack.append(h.icon('check', 'em-ack-ic'), ackTx);
       x.wait = el('p', 'em-wait'); x.wait.setAttribute('role', 'status'); x.wait.tabIndex = -1;
       x.gone = el('p', 'em-gone'); x.gone.setAttribute('role', 'status'); x.gone.tabIndex = -1;
-      c3.append(x.h3.root, x.rows, x.ack, x.wait, x.gone);
-      // ---- the call library: 4 calls, 2 languages ----
+      // before anything is sent: one plain line of what will show here
+      x.idle = el('p', 'em-idle');
+      // v9: the HL7 rows are the technical proof; they fold under one plain summary (open while filming)
+      x.tech = el('details', 'em-tech');
+      x.techS = el('summary', 'em-tech-s');
+      x.techD = el('p', 'em-tech-d');
+      x.tech.append(x.techS, x.techD, x.rows);
+      if (filming()) x.tech.open = true;
+      // v9 QA: once the hospital has the call, one step to see what it changed in tonight's forecast
+      x.next = btn('btn-go em-next', '', function () { H().open('tonight'); }, 'bed-double');
+      x.next.setAttribute('data-film', 'ems-tonight'); x.next.hidden = true;
+      c3.append(x.h3.root, x.idle, x.ack, x.next, x.wait, x.gone, x.tech);
+      // ---- the call library: 4 calls, 2 languages (v9: in the page head, beside the call's state) ----
       var lb = el('section', 'em-lib'); lb.setAttribute('data-film', 'ems-library');
       var lh = el('div', 'em-libh');
       x.libT = el('h2', 'em-libt'); x.libN = el('span', 'em-libn');
-      lh.append(h.icon('layers'), x.libT, x.libN);
+      lh.append(x.libT, x.libN);
       x.pick = el('div', 'em-pick');
       x.pickCalls = el('div', 'em-seg em-calls'); x.pickCalls.setAttribute('role', 'group'); x.pickCalls.setAttribute('data-film', 'ems-pick');
       x.pickLang = el('div', 'em-seg em-langs'); x.pickLang.setAttribute('role', 'group');
-      x.pick.append(x.pickCalls, x.pickLang);
-      x.libNote = el('p', 'em-libnote');
-      lb.append(lh, x.pick, x.libNote);
-      page.append(c1, c2, c3, lb);
+      // v9 QA: the language switch is the call's language, not the app's: it says so beside it
+      x.langL = el('span', 'em-libt em-langl');
+      var langBox = el('div', 'em-langbox'); langBox.append(x.langL, x.pickLang);
+      x.pick.append(x.pickCalls, langBox);
+      lb.append(lh, x.pick);
+      x.hero.side.append(lb);
+      page.append(c1, c2, c3);
       main.append(page);
       x.root = page;
       x.audio = new Audio();
@@ -321,6 +350,7 @@
         var stage = L.calls.filter(function (k) { return k.stage; })[0] || L.calls[0];
         m.sel = { n: stage.n, lang: c.lang === 'en' ? 'en' : 'ar' };
       }
+      followLang(x, c);
       syncSent(m, st);
       var k = current(m), v = k[m.sel.lang], ul = c.lang;
       var sig = findSig(st, m.sentId);
@@ -329,8 +359,12 @@
       // 1 the call: the active call and its start time, play, pause, replay, the transcript
       txt(x.h1.t, c.T('em.c1'));
       txt(x.h1.sub, c.T('v8.ems.c1.sub'));
-      txt(x.title, c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) }) + (sig ? ' · ' + c.ltr(sig.id) : ''));
-      h.segs(x.start, m.started ? c.R('em.start.at', { time: m.started }) : [[c.T('em.start.ready'), 0]]);
+      // r2: the call says it is a simulated one; its internal code (S009…) follows, small and quiet, never first
+      clear(x.title);
+      x.title.append(root.document.createTextNode(c.T('v8.ems.call.sim', { n: k.n, cause: c.T('cause.' + k.cause) })));
+      // r3: a space between the title and the code, so the text and its name read «… حريق S012», never «حريقS012»
+      if (sig) x.title.append(' ', h.ltr(sig.id, 'em-id'));
+      h.segs(x.start, m.started ? c.R('v8.ems.start.at', { time: m.started }) : [[c.T('em.start.ready'), 0]]);
       h.label(x.play, x.playing ? c.T('em.pause') : (x.pos > 0 && !x.ended ? c.T('em.resume') : c.T('ems.play')));
       if (x.playIc !== x.playing) { setIcon(x.play, x.playing ? 'pause' : 'play'); x.playIc = x.playing; }
       x.play.setAttribute('aria-pressed', String(x.playing));
@@ -355,7 +389,8 @@
       // the hero: the call's state in one line
       heroState(x, c, st, sig, chk);
       // the library
-      txt(x.libT, c.T('em.lib'));
+      txt(x.libT, c.T('em.pick.call'));
+      txt(x.langL, c.T('em.pick.lang'));
       txt(x.libN, c.T('em.lib.n', { n: L.calls.length }, L.calls.length));
       txt(x.libNote, c.T('ems.voices'));
     }
@@ -370,9 +405,11 @@
     if (sent) {
       var status = statusOf(sent), ack = ackAt(sent);
       s.s = callLine(c, sent);
+      var ack0 = ackAt(sent);
+      if (ack0 && statusOf(sent) === 'active') s.s += ' · ' + c.T('v8.ems.ack.at', { time: hhmm(ack0) });
       if (status === 'cancelled') s.t = c.T('em.cancelled.line', { id: c.ltr(sent.id) });
       else if (status === 'replaced') s.t = c.T('em.status.replaced', { id: c.ltr(sent.replaced_by || '') });
-      else if (ack) { s.tone = 'ok'; s.t = c.T('em.ack', { time: hhmm(ack) }); }
+      else if (ack) { s.tone = 'ok'; s.t = c.T('v8.ems.ack.t'); }
       else s.t = c.T('em.ack.wait');
     } else if (st && !st.accepting) {
       s.tone = 'bad'; s.t = c.T('em.why.receiver'); s.s = call;
@@ -426,7 +463,7 @@
         var b = el('button', 'em-opt em-langopt'); b.type = 'button';
         b.setAttribute('data-lang', l);
         b.setAttribute('data-film', 'ems-lang');
-        b.addEventListener('click', function () { select(x, x.m.sel.n, l); });
+        b.addEventListener('click', function () { x.m.langPickGen = x.m.uiGen; select(x, x.m.sel.n, l); });
         x.pickLang.append(b);
         x.langBtns.push({ b: b, l: l });
       });
@@ -434,7 +471,9 @@
     x.pickCalls.setAttribute('aria-label', c.T('em.pick.call'));
     x.pickLang.setAttribute('aria-label', c.T('em.pick.lang'));
     x.callBtns.forEach(function (o) {
-      txt(o.b, c.T('ems.call', { n: o.k.n, cause: c.T('cause.' + o.k.cause) }));
+      // v9: the button shows «1 · حريق» under the visible label «اختر النداء»; its name stays the full «نداء 1 · حريق»
+      txt(o.b, c.T('v8.ems.call.short', { n: o.k.n, cause: c.T('cause.' + o.k.cause) }));
+      o.b.setAttribute('aria-label', c.T('ems.call', { n: o.k.n, cause: c.T('cause.' + o.k.cause) }));
       o.b.setAttribute('aria-pressed', String(m.sel.n === o.k.n));
       h.disable(o.b, x.busy ? c.T('busy.send') : null);
     });
@@ -443,6 +482,20 @@
       o.b.setAttribute('aria-pressed', String(m.sel.lang === o.l));
       h.disable(o.b, x.busy ? c.T('busy.send') : null);
     });
+  }
+  // r3: the call's language follows the interface language each time that changes (here or on another page), unless
+  // the call's language was picked on this page after that change. A call in progress (playing, read, being sent or
+  // already sent) keeps its words; the change is followed once that call is over (a new call starts from the start).
+  function followLang(x, c) {
+    var m = x.m, want = c.lang === 'en' ? 'en' : 'ar';
+    if (m.uiLang !== c.lang) { m.uiLang = c.lang; m.uiGen = (m.uiGen || 0) + 1; }
+    if (m.followGen === m.uiGen) return;
+    if (m.langPickGen === m.uiGen || m.sel.lang === want) { m.followGen = m.uiGen; return; }
+    if (x.busy || x.playing || x.parsing || x.pos > 0 || m.sentId || m.form || m.parsed || m.started) return;
+    stop(x);
+    m.sel = { n: m.sel.n, lang: want };
+    fresh(x);
+    m.followGen = m.uiGen;
   }
   function select(x, n, lang) {
     if (x.busy) return;
@@ -610,8 +663,9 @@
     x.note.classList.toggle('em-note-err', !!(m.parseErr && !f));
     x.fields.classList.toggle('is-locked', !can);
     x.fields.classList.toggle('is-empty', !f);
-    // the band: «6 مصابين: 2 حرج · 3 متوسط · 1 بسيط», the counts as they stand
-    x.band.hidden = !f;
+    // the band: «6 مصابين: 2 حرج · 3 متوسط · 1 بسيط», the counts as they stand. v9: the page head already says
+    // the call's one line and the tags show the split, so the band stays in the page (its hook) but is not shown.
+    x.band.hidden = true;
     txt(x.band, f ? c.T('v8.ems.band', { injured: isCount(f.total) ? c.T('n.injured', { n: f.total }, f.total) : '—', red: f.red, yellow: f.yellow, green: f.green }) : '');
     // the cause
     var cr = x.f.cause, causes = st ? st.causes : CAUSES;
@@ -627,7 +681,7 @@
     cr.sel.setAttribute('aria-label', c.T('em.f.cause'));
     cr.root.classList.toggle('is-unsure', can && open.indexOf('cause') >= 0);
     txt(x.mf.cause.l, c.T('em.f.cause'));
-    txt(x.mf.total.l, c.T('em.f.total'));
+    txt(x.mf.total.l, c.T('v8.ems.f.total'));   // the short visible label; the stepper keeps the full name
     txt(x.mf.eta_min.l, c.T('em.f.eta_min'));
     // the counts: the total said on the radio, then each colour's stepper under its tags (the labels name them)
     COUNTS.concat(['total']).forEach(function (k) {
@@ -660,7 +714,8 @@
       clear(er.sel);
       var no = el('option', null, '—'); no.value = ''; er.sel.append(no);
       etas.forEach(function (e) {
-        var o = el('option', null, c.T('em.eta.in', { eta: e.label_ar ? c.L(e, 'label') : c.T('n.min', { n: e.min }, e.min) }));
+        // v9: the field's label already says «الوصول خلال», so the option is the time alone («30 دقيقة»)
+        var o = el('option', null, e.label_ar ? c.L(e, 'label') : c.T('n.min', { n: e.min }, e.min));
         o.value = String(e.min);
         er.sel.append(o);
       });
@@ -701,7 +756,10 @@
       if (x.parsing) why = c.T('em.review.reading');
       if (!why && !m.ticked) why = c.T('em.why.check');
       h.disable(x.send, show ? why : null);
-    }
+      x.why.hidden = !(show && why);
+      txt(x.why, show && why ? why : '');
+      if (show && why) x.send.setAttribute('aria-describedby', 'em-send-why'); else x.send.removeAttribute('aria-describedby');
+    } else x.why.hidden = true;
     x.err.hidden = !m.error; txt(x.err, m.error || '');
   }
 
@@ -760,8 +818,9 @@
     clear(x.sentLine);
     var status = s ? statusOf(s) : 'active';
     if (s) {
-      x.sentLine.append(h.ltr(s.id, 'mono'));
+      // r2: the status first; the internal code after it, small (it is for the technical detail, not the reader)
       x.sentLine.append(statusPill(s, c));
+      x.sentLine.append(' ', h.ltr(s.id, 'em-id'));
       if (s.replaces) x.sentLine.append(el('span', 'em-small', c.T('em.replaces', { id: c.ltr(s.replaces) })));
     }
     var live = !!s && status === 'active';
@@ -789,7 +848,9 @@
     var total = sent ? sent.total : (f ? f.total : 0);
     var hosp = st && st.hospital ? c.L(st.hospital, 'name') : c.T('em.hospital.demo');
     txt(x.h3.t, c.T('em.c3'));
-    txt(x.h3.sub, total > 0 ? c.T('em.c3.sub', { n: total, hospital: hosp }, total) : c.T('em.c3.sub0', { hospital: hosp }));
+    txt(x.h3.sub, c.T('v8.ems.c3.sub', { hospital: hosp }));
+    txt(x.techS, c.T('v8.ems.tech'));
+    txt(x.techD, total > 0 ? c.T('em.c3.sub', { n: total, hospital: hosp }, total) : c.T('em.c3.sub0', { hospital: hosp }));
     var acks = sent && m.acks && m.acksFor === sent.id ? m.acks : null;
     var list = counts && total > 0 ? hl7Rows(counts, total, acks, sent ? sent.acks_aa : 0) : [];
     var key = JSON.stringify(list) + c.lang;
@@ -808,15 +869,21 @@
     var status = sent ? statusOf(sent) : null, ack = sent ? ackAt(sent) : null;
     x.ack.hidden = !(sent && ack && status !== 'cancelled');
     if (!x.ack.hidden) {
-      h.segs(x.ackT, c.R('em.ack', { time: hhmm(ack) }));
+      txt(x.ackT, c.T('v8.ems.ack.t'));
+      h.segs(x.ackW, c.R('v8.ems.ack.at', { time: hhmm(ack) }));
       var aa = acks ? acks.filter(function (a) { return a.code === 'AA'; }).length : sent.acks_aa;
       var ar = acks ? acks.filter(function (a) { return a.code !== 'AA'; }).length : 0;
-      txt(x.ackS, ar ? c.T('em.arrived.ar', { aa: aa, ar: ar }) : c.T('em.arrived', { aa: aa }));
+      // v9: the plain words here; the AA/AR codes stay in the technical detail under it
+      txt(x.ackS, ar ? c.T('em.arrived.ar', { aa: aa, ar: ar }) : c.T('v8.ems.arrived'));
     }
+    x.next.hidden = !(sent && ack && status === 'active');
+    h.label(x.next, c.T('v8.ems.see.tonight'));
     x.wait.hidden = !(sent && !ack && status === 'active');
     txt(x.wait, c.T('em.ack.wait'));
     x.gone.hidden = !(sent && status === 'cancelled');
     txt(x.gone, sent ? c.T('em.cancelled.line', { id: c.ltr(sent.id) }) : '');
+    x.idle.hidden = !!sent;
+    txt(x.idle, c.T(m.mode === 'update' && m.sentId ? 'v8.ems.c3.update' : 'v8.ems.c3.idle'));
   }
 
   // النداءات المرسلة → «حدّث»: open the sent call on نداء جديد, its counts ready to change.

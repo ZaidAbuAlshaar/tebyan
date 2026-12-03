@@ -50,47 +50,42 @@ Tebyan runs on one laptop and needs no internet. The screens are in Arabic; thes
    ```
    It prints `http://127.0.0.1:8080`. Leave this window open the whole time.
 6. Open Edge at `http://127.0.0.1:8080` and press F11 for full screen.
-7. Run the demo path (section 4) once, from start to end, then click «إعادة ضبط العرض».
+7. Run the demo path (section 4) once, from start to end, then open «أدوات التجربة» (top bar, flask icon) → «إعادة الضبط».
 8. Fill one line of the log (section 7).
 
 Then repeat steps 2 to 8 a second time.
 
 ## 3. Before each judge (30 seconds)
-1. Click «إعادة ضبط العرض» at the bottom of the sidebar.
-2. Press `0` for the start page and check:
-   - it reads «8 ممرضين مطلوبين · على الجدول 8 · العدد يكفي»;
-   - the status bar says «خط حكيم يعمل».
-3. **Keys:**
-   - `1`–`5` open the accounts and `0` is the start page;
-   - the arrow keys move along the shift timeline;
-   - **D** shows or hides the presenter's checklist «مسار العرض» in the sidebar.
-   - The checklist is hidden by default and after every reset. Keep it hidden while judges are looking.
+The server keeps ONE shared scenario for every browser: whatever the last visitor did (a call, a request, a cut line) is still there until you reset.
+1. Top bar → «أدوات التجربة» → «إعادة الضبط» → confirm.
+2. Click the logo «تبيان · الرئيسية». The front door shows the question «هل يكفي عدد الممرضين الليلة؟» and the four features. Check:
+   - the top bar chip says «بيانات محاكاة» (not «الخط مقطوع»);
+   - «توقع الليلة» shows «العدد يكفي الليلة», risk 12%, 8 scheduled · 8 needed.
+3. Never leave the line cut. «إعادة الضبط» also reconnects it. Leaving «شاهد العرض» early (Esc or «خروج») reconnects it too.
+4. There are no number-key shortcuts any more. Everything is one click from the top bar: «توقع الليلة», «نداء إسعاف», «ماذا لو؟», «مستشفيات قريبة», and «المزيد» for the 18 other pages. The roles switch by themselves.
 
 ## 4. The demo path (about 2 minutes)
-If you need a reminder, press D: the checklist ticks each step off by itself and rings the next one. Press D again to hide it.
+Or press «شاهد العرض (أقل من دقيقتين)» on the front door and talk over it (≈94 s, it walks the same path and returns to the door).
 
 | # | Do | The judges see | Say |
 |---|---|---|---|
-| 0 | Start page (`0`) | «كم ممرضًا تحتاج العناية المركزة الليلة؟» and tonight's 8 of 8 | "A weather forecast for ICU beds and nurses, 9 shifts ahead." |
-| 1 | `1` الإسعاف → «حاكِ مكالمة الإسعاف» | The six HL7 messages fill in, one per casualty, each «قُبلت (AA)» | "Civil Defence pre-alert: a fire, 6 casualties, counts only. No names, no free text." |
-| 2 | «شاهد أثرها في العناية المركزة» (or `2`) | Tonight goes from 8 to **9** against a roster of 8, with «ينقص ممرض واحد» and «ارتفعت الحاجة من 8 إلى 9 بعد تنبيه الإسعاف…». On the timeline the dots move up, and a ring stays where each one was. | "2,000 possible futures, recomputed in milliseconds." Hover two or three shifts: the bar under the chart reads each one. |
-| 3 | «اطلب ممرضًا إضافيًا لهذه المناوبة» | A pill: «طُلب R001 · بانتظار موافقة إدارة التمريض» | "One action, one click." |
-| 4 | `3` إدارة التمريض → «وافق» | Tonight's roster becomes 9 and the shift turns «العدد يكفي» | "Nursing management approves; the plan updates everywhere." |
-| 5 | `5` التكامل → «حاكِ قائمة العمليات» | Four heart and brain operations for tomorrow arrive as SIU^S12. In `2` العناية: «+2.7 سرير متوقع عند الجمعة 27/11 · 15:00», and Friday afternoon rises on the timeline. | "Cancellations start at 9.3% (Jordan University Hospital, 2012–16), and the ledger learns." |
-| 6 | `4` إدارة الأسرّة → «وافق على النقل» | Six hospitals (A is ours) with free ICU beds with a nurse: now, +24, +48 and +72 h. The suggestion moves one patient to مستشفى ج, 18 minutes away. The decision is logged under «قرارات النقل». | "No transfer without a yes. Telling the ambulance where to go before it leaves the scene needs Civil Defence: a goal, not built." |
-| 7 | The switch at the top: «خط حكيم يعمل» → off | An amber strip on every account and no numbers anywhere. A new call would be refused. | "If the feed stops, Tebyan stops and says so. It never guesses." |
-| 8 | The switch again | The numbers come back. | |
-| 9 | Optional: `2` → «سجّل ما حدث فعلًا», 4 of 6 arrived → «سجّل الوصول» | Ambulance reliability goes from 80% to 75% (Beta(12,4)) | "Every recorded outcome teaches the next forecast." |
-| + | Optional, any time: `5` → «حاكِ تحديث الإشغال» | Hakeem's ADT messages: 2 admitted, 1 discharged, no identities. The census goes from 14 to 15, and the forecast follows. | "The census comes from counts-only ADT, not from a name list." |
+| 0 | Front door → «ابدأ بتوقع الليلة» | «العدد يكفي الليلة», risk 12%, the 2,000-nights chart | "Before the shift starts: are there enough nurses tonight? 2,000 possible nights, one answer." |
+| 1 | Top bar «نداء إسعاف» → «شغّل النداء» → tick «تأكد من الأعداد» → «أرسل الأعداد» | The simulated radio call plays, the words light up, the counts 2 / 3 / 1 appear, «استلم المستشفى النداء» | "A simulated ambulance call. Counts only: no names, no free text." |
+| 2 | «شوف أثره على توقع الليلة» | Red: «تحتاج مناوبة الليلة ممرضًا إضافيًا», why: the call raised the risk from 12% to 31%; one extra nurse brings it to 9% | "The answer changed, and it says why." |
+| 3 | «اطلب ممرضًا إضافيًا» | The headline turns amber «طلبت ممرضًا إضافيًا», pill «بانتظار موافقة إدارة التمريض» | "One action, one click. Nursing management decides." |
+| 4 | Top bar «ماذا لو؟» → «غائب −1» | «لو غاب ممرض الليلة… خطر النقص الليلة يصير 68% بدل 31%» | "Try a decision before taking it." |
+| 5 | Top bar «مستشفيات قريبة» | The real Amman map and roads, illustrative hospitals أ–و with simulated counts; «أقرب سرير متاح» = مستشفى ج, about 10 min; a transfer suggestion with «موافقة / رفض» | "Locations are illustrative, names and bed counts are simulated; the map and drive times are real. No transfer without a yes." |
+| 6 | Optional: «أدوات التجربة» → «قطع الخط», then again to restore | «بلا بيانات، بلا توقع» and «انقطع خط حكيم (محاكاة)»; the numbers come back after restore | "If the feed stops, Tebyan stops and says so. It never guesses." |
 
-Then click «إعادة ضبط العرض» before the next judge.
+Then «أدوات التجربة» → «إعادة الضبط» before the next judge.
 
 ## 5. If something goes wrong
 - **The page says it lost the server, or is blank:** the PowerShell window was closed or stopped. Run `npm start` again, then press F5 in Edge.
 - **The server says «المنفذ 8080 مستخدم» (port in use):** Tebyan is already running in another window. Use that one, or close it and start again.
-- **Any number differs from the path above:** click «إعادة ضبط العرض» and start again from step 0.
-- **The feed won't come back:** click the switch once more. «إعادة ضبط العرض» also reconnects it.
+- **Any number differs from the path above:** «أدوات التجربة» → «إعادة الضبط» and start again from step 0.
+- **«بلا بيانات، بلا توقع» everywhere:** the line is cut. «أدوات التجربة» → «قطع الخط» toggles it back, or «إعادة الضبط».
 - **Anything else, or less than a minute left:** play `tebyan-fallback.mp4` full screen and talk over it.
+- **Two clocks:** the top bar shows the scenario clock («وقت السيناريو 26/11 · 09:30»); receipts say «بتوقيت الجهاز» (the laptop's real time). That is expected; say so if asked.
 
 ## 6. What the numbers are
 - **The clock:** the simulation clock is fixed at Thu 26/11 09:30. Tonight is Thu 26/11 23:00–07:00.

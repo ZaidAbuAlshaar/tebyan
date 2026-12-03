@@ -84,7 +84,8 @@
   }
   function callHead(e, s, c) {
     clear(e);
-    e.append(h.ltr(s.id, 'mono'), el('span', null, c.T('em.sent.title', { cause: c.T('cause.' + s.cause), injured: c.T('n.injured', { n: s.total }, s.total), eta: c.T('n.min', { n: s.eta_min }, s.eta_min) })), statusPill(s, c));
+    // r2: what happened leads the line; the internal code (S009…) closes it, small
+    e.append(el('span', null, c.T('v8.ems.sent.sim', { cause: c.T('cause.' + s.cause), injured: c.T('n.injured', { n: s.total }, s.total), eta: c.T('n.min', { n: s.eta_min }, s.eta_min) })), statusPill(s, c), h.ltr(s.id, 'em-id'));
   }
   function stepper(onDec, onInc) {
     var r = { root: el('div', 'sg-step') };
@@ -259,7 +260,7 @@
   }
   function orUpdate(x, r, l, c, can) {
     clear(r.t);
-    r.t.append(h.ltr(l.id, 'mono'), el('span', null, c.T('em.or.booked', { n: l.total }, l.total)));
+    r.t.append(el('span', null, c.T('em.or.booked', { n: l.total }, l.total)), h.ltr(l.id, 'em-id'));
     txt(r.ops, (l.ops || []).map(function (o) { return L(o, 'type') + ' · ' + L(o, 'start_label'); }).join(' — '));
     clear(r.when);
     if (l.received_at) h.segs(r.when, c.R('em.or.recv', { time: c.hhmm(l.received_at) }));

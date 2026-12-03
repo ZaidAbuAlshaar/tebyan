@@ -1,8 +1,8 @@
 'use strict';
 /* الليلة and الـ 72 ساعة (stream C; fix contract §7: the owner's screens 1 and 2).
    Tonight has two views, switched by two tabs at the top and kept in the UI state (ui.tnView), no page id of its own:
-   «لوحة الليلة» (screen 1) — the question and its answer, the KPI row, the 2,000 futures, the 72 hours, the alerts,
-   «ليش تغيّر الرقم؟» with the one primary button, the demand sources, the shift heatmap; «توزيع الأسرّة» (screen 2) —
+   «لوحة الليلة» (screen 1) — the answer with its reason and its one button (the hero), the 2,000 futures beside the
+   four key numbers, and the rest (shifts, alerts, 72 hours, demand sources) in one closed «تفاصيل أكثر»; «توزيع الأسرّة» (screen 2) —
    the floor plan with its decision panel and key, or the same beds as a table.
    Every number is the adapter's, copied from the server; this file only lays it out. Numbers never fade in: a value
    changes at once and only the change highlight (an info outline for 1.5 s) animates. Elements are built once and
@@ -28,12 +28,84 @@
     e.textContent = v;
     if (!first) flash(box || e);
   }
+  // a bare «80%» inside an Arabic line flips to «%80»: keep each number with its percent sign in one left-to-right
+  // run (the same isolates the adapter puts around its own figures); text only, no figure changes
+  function isoPct(s) { return String(s).replace(/(^|[^⁦\d.,])(\d[\d.,]*%)(?!⁩)/g, '$1⁦$2⁩'); }
+  /* r2 bidi: a line of text with its numbers held together. Each isolated run (⁦…⁩, the adapter's own marks) becomes
+     a left-to-right span, glued in one no-wrap piece to its closing full stop and, for a percent, to the word before
+     it («إلى 29%.»); a bare count keeps its word («20 سريرًا»). Text only: no figure is changed or worked out. */
+  // r3: no lookbehind (an older iPad Safari cannot parse one, and the whole file would fail): a bare count must start
+  // the text or follow a space, which the loop checks on the character before the match (the same matches as before)
+  var BIDI = /(?:([^\s⁦⁩]+)\s+)?⁦([^⁩]*)⁩([.,،؛:؟!)]*)|(\d+(?:[,.]\d+)*)(?=$|[\s.،,؛:](?!\d))([.،,؛:]*)((?:\s+[^\s⁦⁩·.,،؛:\d]+)?)/g;
+  function bidi(e, s, key) {
+    s = isoPct(s === null || s === undefined ? '' : String(s));
+    var k = key === undefined ? s : key;
+    if (e._bk === k) return;
+    e._bk = k;
+    clear(e);
+    var at = 0, m;
+    BIDI.lastIndex = 0;
+    while ((m = BIDI.exec(s))) {
+      if (!m[0]) { BIDI.lastIndex++; continue; }
+      if (m[2] === undefined && m.index > 0 && !/\s/.test(s.charAt(m.index - 1))) { BIDI.lastIndex = m.index + 1; continue; }
+      var start = m.index, nw = el('span', 'tn-nw'), n;
+      if (m[2] !== undefined) {
+        var pctRun = /%$/.test(m[2]);
+        if (m[1] && !pctRun) { start += m[1].length; while (/\s/.test(s.charAt(start))) start++; }
+        if (start > at) e.append(s.slice(at, start));
+        if (m[1] && pctRun) nw.append(m[1] + ' ');
+        n = el('span', 'tn-iso', m[2]); n.dir = 'ltr';
+        nw.append(n, m[3]);
+      } else {
+        if (start > at) e.append(s.slice(at, start));
+        n = el('span', 'tn-iso', m[4]); n.dir = 'ltr';
+        nw.append(n, m[5] + m[6]);
+      }
+      e.append(nw);
+      at = m.index + m[0].length;
+    }
+    if (at < s.length) e.append(s.slice(at));
+  }
+  // THE rule (the server's gap: the nurses needed for the planning level's beds minus the roster): after the one nurse
+  // this page asks for (or already asked for), is the roster still short? Only the server's fields are compared.
+  function ruleLeft(sh, stage) {
+    if (!sh) return false;
+    var gap = typeof sh.gap === 'number' ? sh.gap : 0;
+    if (stage === 'ask' || stage === 'pending') return gap >= 2;
+    if (stage === 'planned') return typeof sh.roster_planned === 'number' && typeof sh.nurses_needed === 'number' && sh.roster_planned < sh.nurses_needed;
+    if (stage === 'confirmed') return gap > 0;
+    return false;
+  }
+  function tonightShift(vm) {
+    var st = H().state ? H().state() : null, fc = st && st.forecast ? st.forecast : null;
+    return fc && fc.shifts ? fc.shifts[vm.sel] || null : null;
+  }
   function head2(cls, ic, title) {
     var hd = el('div', 'tn-ch ' + (cls || ''));
     var t = el('h2', null, title || '');
     if (ic) hd.append(icon(ic, 'tn-ch-ic'));
     hd.append(t);
     return { root: hd, title: t };
+  }
+  // r3: the open alerts on the OTHER shifts of the next 24 hours, counted in the server's own alert list exactly as the
+  // alerts card filters it (open, a shift starting within a day of the scenario clock); tonight's own is not counted
+  function nearOthers() {
+    var st = H().state ? H().state() : null, fc = st && st.forecast ? st.forecast : null;
+    if (!fc || !fc.shifts || !st.alerts) return 0;
+    var soon = {}, tk = null;
+    fc.shifts.forEach(function (s) {
+      if (s.is_tonight) tk = s.shift_key;
+      if (typeof s.off_min === 'number' && s.off_min < 24 * 60) soon[s.shift_key] = true;
+    });
+    return st.alerts.filter(function (a) { return (a.status || 'new') !== 'closed' && soon[a.shift_key] && a.shift_key !== tk; }).length;
+  }
+  // the hero's alert line opens «تفاصيل أكثر» and brings its alerts card into view, focus on it
+  function openAlerts(x) {
+    x.more.open = true;
+    setTimeout(function () {
+      x.al.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+      x.al.focus({ preventScroll: true });
+    }, 0);
   }
 
   /* ---------- actions ---------- */
@@ -127,39 +199,95 @@
     t.append(thead, tb);
   }
 
-  /* ---------- «لوحة الليلة» (screen 1), v8 (3/12): one answer first, then the numbers behind it ----------
-     Top to bottom: the photo hero (the question small, the answer large in its level colour, the shift line, the risk
-     and the nurses as two chips; the two tabs at its top corner), the four key numbers on one calm row, the coming
-     shifts as a sky ribbon (the heatmap: one tinted column per shift, tonight dark), the decision («ليش تغيّر الرقم؟»,
-     its effect, the one primary button and the alerts of the next 24 hours) beside the 2,000 futures, then the 72
-     hours beside the demand sources. Every number is the adapter's. The hero has no number of its own, so nothing counts up. */
-  function chip(cls) {
-    var c = el('span', 'v8-chip tn8-chip' + (cls ? ' ' + cls : ''));
-    var dot = el('i', 'tn8-dot'); dot.setAttribute('aria-hidden', 'true');
-    var k = el('span', 'tn8-chip-k'), v = el('b', 'tn8-chip-v num'); v.dir = 'ltr';
-    c.append(dot, k, v);
-    return { root: c, k: k, v: v };
-  }
+  /* ---------- «لوحة الليلة» (screen 1), v9 (3/12): the answer in one glance ----------
+     Three parts, top to bottom, and nothing else on the first screen:
+       1. the photo hero: the question, the big answer in its level colour, the one reason line (the vm's why text),
+          and, when a decision is needed, the one primary button with its effect («مع ممرض إضافي يصير الخطر 9%»);
+          with nothing to decide, the calm «لا قرار مطلوب الليلة»; a request on its way shows its step instead;
+       2. one section: the 2,000 futures with a plain caption, beside the four key numbers;
+       3. one closed <details> «تفاصيل أكثر»: the coming shifts (sky ribbon), the alerts, the 72 hours, the demand
+          sources and the P80 plan line, all still live.
+     Every number is the adapter's. The hero has no number of its own, so nothing counts up. */
   function buildDash(x) {
-    var dash = el('div', 'tnd tn8');
-    // the hero: the page's one answer on the photo's dark side
+    var dash = el('div', 'tnd tn8 tn9');
+    // 1. the hero: the page's one answer and its one action on the photo's dark side
     x.hero = V8.hero(null, { photo: 'tonight', caption: H().t('v8.tonight.caption') });
-    x.hero.root.classList.add('tn8-hero');
+    x.hero.root.classList.add('tn8-hero', 'tn9-hero');
     x.title = x.hero.kicker; x.title.classList.add('tn-title');
     x.answer = film(x.hero.title, 'tn-answer'); x.answer.classList.add('tn-answer');
     x.answerT = el('span'); x.answer.append(x.answerT);
-    x.sub = film(x.hero.sub, 'tn-context'); x.sub.classList.add('tn-sub');
+    // the reason, the effect and the button: the decision («ليش تغيّر الرقم؟») in the hero itself
+    x.why = film(el('div', 'tn9-why'), 'why-panel');
+    x.wave = el('span', 'wave'); x.wave.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 5; i++) x.wave.append(el('i'));
+    x.wText = film(el('p', 'tn-why-t tn9-why-t'), 'tn-why');
+    // the reason's own heading, read first: «ليش تغيّر الرقم؟» after a change, «شو بنى الجواب؟» when nothing moved
+    x.wTitle = el('span', 'tn9-why-h');
+    x.wTextT = el('span');
+    x.wText.append(x.wTitle, x.wTextT);
+    // the secondary line under the reason: the rule behind the answer, and the call's details (its code) as a link
+    x.rule = el('p', 'tn9-rule');
+    x.ruleT = el('span', 'tn9-rule-t');
+    x.wSig = el('a', 'tn-sig tn9-sig');
+    x.rule.append(x.ruleT, x.wSig);
+    // r3: the other shifts of the next 24 hours that also have an open alert, one small line that opens the details
+    x.near = el('p', 'tn9-near');
+    x.nearT = el('span', 'tn9-near-t');
+    x.nearB = btn('tn9-near-b', '', function () { openAlerts(x); });
+    x.near.append(icon('bell', 'tn9-near-ic'), x.nearT, x.nearB);
+    x.near.hidden = true;
+    var reasonT = el('div', 'tn9-reason-t'); reasonT.append(x.wText, x.rule, x.near);
+    var reason = el('div', 'tn9-reason'); reason.append(x.wave, reasonT);
+    x.act = film(btn('btn-go btn-lg tn-go tn9-go', '', function () { askTonight(x.act); }), 'tn-action');
+    x.act.append(icon('arrow-right', 'tn-go-ic'));
+    x.eff = film(el('p', 'tn-eff tn9-eff'), 'tn-effect');
+    x.effK = el('span', 'tn-eff-k'); x.effJ = el('span', 'tn9-eff-j'); x.effV = el('b', 'tn-eff-v num'); x.effV.dir = 'ltr';
+    x.eff.append(x.effK, ' ', x.effJ, ' ', x.effV);
+    x.status = el('p', 'tn-status tn9-status'); x.status.setAttribute('role', 'status');
+    x.statusIc = icon('check', 'tn9-status-ic'); x.statusT = el('span');
+    x.status.append(x.statusIc, x.statusT);
+    x.note = el('p', 'tn-note tn9-note');
+    // when one nurse does not bring the risk under the threshold, the page says so in words
+    x.short = el('p', 'tn9-short');
+    // what one more nurse does, and where the request goes, stacked beside the button
+    var effBox = el('div', 'tn9-effbox'); effBox.append(x.eff, x.short, x.note);
+    var decide = el('div', 'tn9-decide'); decide.append(x.act, x.status, effBox);
+    x.why.append(reason, decide);
+    x.sub = film(el('p', 'v8-hero-s tn-sub tn9-sub'), 'tn-context');
     x.fresh = el('span', 'tn-fresh');
-    x.cRisk = chip('tn8-chip-risk'); x.cNurse = chip('tn8-chip-nurse');
-    x.hero.chips.append(x.cRisk.root, x.cNurse.root);
+    // the question and the shift it is about share one line over the answer
+    var top = el('div', 'tn9-top');
+    x.title.replaceWith(top); top.append(x.title, x.sub);
+    x.hero.title.after(x.why);
+    x.hero.chips.remove();
     x.tabSlot = el('div', 'tn-tabslot tn8-tabslot');
     x.hero.root.append(x.tabSlot);
 
-    // the four key numbers on one row, hairlines between them
-    x.kpis = film(el('div', 'tn-kpis tn8-kpis'), 'tn-kpis');
+    // 2. one section: the 2,000 futures (how the answer was reached) beside the four key numbers
+    var main = el('section', 'tn9-main');
+    x.hist = film(el('div', 'tn-hist-card tn9-hist'), 'dist');
+    x.histK = el('p', 'tn9-kick');
+    x.histH = head2('tn8-h', 'chart-line');
+    var src = h.sourcesLink();
+    if (src) { src.classList.add('tn-src'); x.histH.root.append(src); }
+    var hhead = el('div', 'tn9-hhead'); hhead.append(x.histK, x.histH.root);
+    x.histBox = film(el('div', 'tn-hist tn9-chart'), 'tn-hist');
+    // a wide, low drawing beside the numbers; a phone keeps the taller one so its labels stay readable
+    var narrow = root.matchMedia && root.matchMedia('(max-width: 767px)').matches;
+    x.histChart = F.Hist(x.histBox, narrow ? { w: 380, h: 240 } : { w: 1000, h: 164 });
+    // the plain caption: what a bar is, what the dashed line is, and the count that makes the answer
+    x.read = el('div', 'tn9-read');
+    x.readBar = el('p', 'tn9-read-i'); x.readLine = el('p', 'tn9-read-i');
+    x.histFoot = el('p', 'tn-pill tn-hist-foot tn9-foot');
+    var readT = el('div', 'tn9-read-t'); readT.append(x.readBar, x.readLine);
+    x.read.append(readT, x.histFoot);
+    x.hmeta = meta();
+    x.hist.append(hhead, x.histBox, x.read, x.hmeta);
+    // the four key numbers, the answer's own first: tonight's risk, the nurse balance, then the beds
+    x.kpis = film(el('div', 'tn-kpis tn9-kpis'), 'tn-kpis');
     x.kpi = {};
-    ['occ', 'free', 'nurses', 'risk'].forEach(function (id) {
-      var k = { root: el('section', 'tn-kpi tn8-kpi tn-kpi-' + id) };
+    ['risk', 'nurses', 'free', 'occ'].forEach(function (id) {
+      var k = { root: el('section', 'tn-kpi tn9-kpi tn-kpi-' + id) };
       k.ic = el('span', 'tn-kpi-ic');
       k.k = el('h2', 'tn-kpi-k');
       var top = el('div', 'tn-kpi-top'); top.append(k.ic, k.k);
@@ -169,13 +297,27 @@
       body.append(k.v);
       if (id === 'occ') { k.ringBox = el('span', 'tn-kpi-ring'); k.ring = F.Ring(k.ringBox); body.append(k.ringBox); }
       k.sub = el('p', 'tn-kpi-sub');
-      k.root.append(top, body, k.sub);
+      // a balance of exactly 0 on a night that is enough: its words beside the number, so «0» is not read as no nurses
+      if (id === 'nurses') {
+        k.w = el('p', 'tn-kpi-w'); k.w.hidden = true;
+        var side = el('div', 'tn-kpi-side'); side.append(k.w, k.sub);
+        k.root.append(top, body, side);
+      } else k.root.append(top, body, k.sub);
       x.kpi[id] = k;
       x.kpis.append(k.root);
     });
+    main.append(x.hist, x.kpis);
+
+    // 3. everything else, in one closed <details>
+    x.more = el('details', 'tn9-more');
+    var sum = el('summary', 'tn9-sum');
+    x.moreT = el('span', 'tn9-sum-t'); x.moreHint = el('span', 'tn9-sum-h');
+    var st = el('span', 'tn9-sum-tx'); st.append(x.moreT, x.moreHint);
+    sum.append(icon('chevron-down', 'tn9-sum-ic'), st);
+    var body2 = el('div', 'tn9-more-b');
 
     // the coming shifts as a sky ribbon (the heatmap's own table; a column opens the 72 hours at that shift)
-    x.heat = film(el('section', 'tn-heat-card tn8-sky'), 'strip');
+    x.heat = film(el('section', 'tn-heat-card tn8-sky tn8-panel'), 'strip');
     x.hh = head2('tn8-h', 'calendar');
     x.heatT = film(el('table', 'st tn-heat tn8-ribbon'), 'tn-heat');
     var heatWrap = el('div', 'st-wrap'); heatWrap.append(x.heatT);
@@ -184,46 +326,6 @@
     x.heatNote = el('p', 'tn-csub');
     heatFoot.append(x.heatLeg, x.heatNote);
     x.heat.append(x.hh.root, heatWrap, heatFoot);
-
-    // «ليش تغيّر الرقم؟» with its effect and the one primary button
-    x.why = film(el('section', 'tn-why-card tn8-why'), 'why-panel');
-    x.wh = head2('tn8-h', 'sparkles');
-    x.wave = el('span', 'wave'); x.wave.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 5; i++) x.wave.append(el('i'));
-    x.wText = film(el('p', 'tn-why-t'), 'tn-why');
-    x.wSig = el('a', 'tn-sig');
-    var wl = el('div', 'tn8-why-text'); wl.append(x.wh.root, x.wave, x.wText, x.wSig);
-    x.eff = film(el('div', 'tn-eff'), 'tn-effect');
-    x.effK = el('span', 'tn-eff-k'); x.effV = el('b', 'tn-eff-v num'); x.effV.dir = 'ltr';
-    x.eff.append(x.effK, x.effV);
-    x.act = film(btn('btn-go btn-lg tn-go', '', function () { askTonight(x.act); }), 'tn-action');
-    x.act.append(icon('arrow-right', 'tn-go-ic'));
-    x.status = el('p', 'tn-status'); x.status.setAttribute('role', 'status');
-    x.note = el('p', 'tn-note');
-    var go = el('div', 'tn8-why-go'); go.append(x.act, x.status, x.note);
-    var wr = el('div', 'tn8-why-act'); wr.append(x.eff, go);
-    // the alerts of the next 24 hours sit under the reason, the decision's own context
-    x.al = film(el('div', 'tn-al-card tn8-al'), 'tn-banner');
-    x.alh = head2('tn8-h tn8-h-sm', 'bell');
-    x.alList = el('ul', 'tn-al-list');
-    x.alEmpty = el('p', 'tn-csub');
-    x.alMore = el('a', 'tn-al-more');
-    x.al.append(x.alh.root, x.alList, x.alEmpty, x.alMore);
-    x.why.append(wl, wr, x.al);
-
-    // the 2,000 futures and the plain-word P80
-    x.hist = film(el('section', 'tn-hist-card tn8-panel'), 'dist');
-    x.histH = head2('tn8-h', null);
-    x.histBox = film(el('div', 'tn-hist'), 'tn-hist');
-    x.histChart = F.Hist(x.histBox);
-    x.histFoot = el('p', 'tn-pill tn-hist-foot');
-    var det = film(el('div', 'tn-hist-det'), 'tn-details');
-    x.p80 = el('p', 'tn-p80');
-    det.append(x.p80);
-    var src = h.sourcesLink();
-    if (src) { src.classList.add('tn-src'); x.histH.root.append(src); }
-    x.hmeta = meta();
-    x.hist.append(x.histH.root, x.histBox, x.histFoot, det, x.hmeta);
 
     // the 72 hours (a column opens the 72 hours at that shift)
     var fanCard = film(el('section', 'tn-fan-card tn8-panel'), 'tn-fan');
@@ -242,57 +344,166 @@
     x.skFoot = el('p', 'tn-pill tn-sk-foot');
     x.sk.append(x.skh.root, x.skBox, x.skEmpty, x.skFoot);
 
-    var rowA = el('div', 'tn8-row tn8-row-a'); rowA.append(x.why, x.hist);
+    // the alerts of the next 24 hours, and the P80 plan in plain words
+    x.al = film(el('section', 'tn-al-card tn8-al tn8-panel'), 'tn-banner');
+    x.al.id = 'tn-alerts'; x.al.tabIndex = -1;
+    x.alh = head2('tn8-h', 'bell');
+    x.alList = el('ul', 'tn-al-list');
+    x.alEmpty = el('p', 'tn-csub');
+    x.alMore = el('a', 'tn-al-more');
+    x.al.append(x.alh.root, x.alList, x.alEmpty, x.alMore);
+    var det = film(el('section', 'tn-hist-det tn8-panel tn9-plan'), 'tn-details');
+    x.planH = head2('tn8-h', 'users');
+    x.p80 = el('p', 'tn-p80');
+    det.append(x.planH.root, x.p80);
+
     var rowB = el('div', 'tn8-row tn8-row-b'); rowB.append(fanCard, x.sk);
-    dash.append(x.hero.root, x.kpis, x.heat, rowA, rowB);
+    var rowC = el('div', 'tn8-row tn9-row-c'); rowC.append(x.al, det);
+    body2.append(x.heat, rowB, rowC);
+    x.more.append(sum, body2);
+    // the 72 hours measure their box: draw them again once the details are open
+    x.more.addEventListener('toggle', function () { if (x.more.open) x.fan.refresh(); });
+
+    dash.append(x.hero.root, main, x.more);
     V8.stagger(dash);
     return dash;
   }
 
   function renderDash(x, vm) {
-    var hd = vm.head;
-    txt(x.hero.cap, H().t('v8.tonight.caption'));
+    var hd = vm.head, T = H().t;
+    txt(x.hero.cap, T('v8.tonight.caption'));
     // the answer in its level colour: red above the threshold, amber when a nurse is missing, teal when it is enough
-    var tone = hd.level === 'critical' ? 'bad' : hd.need ? 'warn' : 'ok';
+    // once the nurse is asked for, the answer says so in words (amber: on its way, not yet on the roster) instead of
+    // repeating the alarm; the request's code stays in the small status pill
+    var a2 = vm.action, stage = a2.stage;
+    var asked = hd.need && (stage === 'pending' || stage === 'planned');
+    var tone = asked ? 'wait' : hd.level === 'critical' ? 'bad' : hd.need ? 'warn' : 'ok';
     txt(x.title, hd.title);
     x.answer.setAttribute('data-level', hd.level);
+    x.answer.setAttribute('data-stage', stage);
     x.answerT.className = tone;
-    x.answer.className = 'v8-hero-t tn-answer ' + (hd.need ? 'is-need' : 'is-ok');
-    txt(x.answerT, hd.answer);
-    // the data's freshness lives in the top bar; a stale feed still says so here
-    txt(x.sub, hd.sub);
-    if (hd.stale) {
+    x.answer.className = 'v8-hero-t tn-answer ' + (asked ? 'is-asked' : hd.need ? 'is-need' : 'is-ok');
+    txt(x.answerT, asked ? T(stage === 'planned' ? 'v8.tonight.planned' : 'v8.tonight.pending') : hd.answer);
+    // the shift line; the data's freshness lives in the top bar, a stale feed still says so here
+    bidi(x.sub, hd.sub, hd.sub + '|' + (hd.stale ? hd.fresh : ''));
+    if (hd.stale && x.fresh.parentNode !== x.sub) {
       x.fresh.className = 'tn-fresh is-stale';
       txt(x.fresh, hd.fresh);
       x.sub.append(' · ', x.fresh);
     }
-    var kr = null, kn = null;
+    // tonight's shift as the server sent it (read only: its gap, roster and needed nurses are compared, never worked out)
+    var st = H().state ? H().state() : null, fc = st && st.forecast ? st.forecast : null;
+    var sh = fc && fc.shifts ? fc.shifts[vm.sel] : null;
+    var gap = sh && typeof sh.gap === 'number' ? sh.gap : 0;
+    var riskK = vm.kpis.filter(function (m) { return m.id === 'risk'; })[0];
+    var moved = !!(riskK && riskK.sub);
+    // the reason: its heading says what it is («ليش تغيّر الرقم؟» only when the number moved), the text as sent without
+    // the answer it would repeat (the headline already says it), then its signal, the effect and the button
+    var w = vm.why;
+    x.wTitle.className = w.sending ? 'tn9-sr' : 'tn9-why-h';
+    txt(x.wTitle, (moved || w.sending ? w.title : T('v8.tonight.why.base')) + ' ');
+    x.wave.hidden = !w.sending;
+    var wt = String(w.text || ''), okT = T('tn.answer.ok');
+    if (!w.sending && wt.length > okT.length && wt.slice(-okT.length) === okT) wt = wt.slice(0, -okT.length).replace(/\s+$/, '');
+    bidi(x.wTextT, wt);
+    x.wSig.hidden = !w.signal;
+    if (w.signal) { txt(x.wSig, w.signal.text); x.wSig.href = w.signal.href; x.wSig.setAttribute('aria-label', T('v8.tonight.sig.aria') + ' ' + w.signal.text); }
+    // THE rule, one for the whole page, as the server decides it: the nurses needed are the ones that cover the
+    // planning level's beds (P80: the beds 8 of every 10 possible nights need); a roster under that asks for a nurse.
+    // The 25% line is the alert threshold (the risk's colour and the alerts), not the decision.
+    var lvl = fc ? fc.level_label : null;
+    var share = lvl ? T('v8.tonight.share.' + lvl) : '';
+    if (!lvl || share === 'v8.tonight.share.' + lvl) share = T('v8.tonight.share.P80');
+    // r3: the planning rule and the alert level, two different lines, said once together: the plan decides «we need a
+    // nurse», the alert level (the admin's setting, read from the server's state) only colours and raises alerts
+    // (the ICU role reads it in alert_policy, the roles that see the settings in settings)
+    var sset = st && st.alert_policy && typeof st.alert_policy.warn === 'number' ? st.alert_policy : st && st.settings ? st.settings : null;
+    var warn = sset && typeof sset.warn === 'number' ? sset.warn : null;
+    bidi(x.ruleT, w.sending ? '' : warn === null ? T('v8.tonight.rule2.nowarn', { share: share }) : T('v8.tonight.rule2', { share: share, warn: warn + '%' }));
+    x.rule.hidden = w.sending;
+    var nn = w.sending ? 0 : nearOthers();
+    x.near.hidden = !nn;
+    if (nn) { txt(x.nearT, T(nn === 1 ? 'v8.tonight.near.one' : 'v8.tonight.near.many', { n: nn })); label(x.nearB, T('v8.tonight.near.open')); }
+    // by that same rule: is the roster still short after the nurse this page asks for (or already asked for)?
+    var left = ruleLeft(sh, stage);
+    var e = vm.effect;
+    x.eff.hidden = !e;
+    if (e) {
+      // the effect's number keeps the adapter's colour, but never reads as «fine» while the rule still says short
+      x.eff.setAttribute('data-level', left && e.level === 'stable' ? 'warning' : e.level); x.eff.setAttribute('data-kind', e.kind);
+      txt(x.effK, stage === 'pending' ? T('v8.tonight.eff.pending') : e.k); txt(x.effJ, T('v8.tonight.becomes')); setNum(x.effV, e.v, x.eff);
+    }
+    // the button asks for ONE nurse; when the rule needs two, the page says so plainly and names the real next step
+    // (the request carries the whole need to nursing management); no second action is offered that does not exist
+    x.short.hidden = !left;
+    if (left) bidi(x.short, stage === 'ask' ? T('v8.tonight.two.ask', { n: T('n.nurses', { n: gap }, gap) })
+      : stage === 'confirmed' ? T('v8.tonight.two.left', { n: T('n.nurses', { n: gap }, gap) }) : T('v8.tonight.two.wait'));
+    x.act.hidden = !a2.show;
+    if (a2.show && !x.act.classList.contains('is-busy')) { label(x.act, a2.label); h.disable(x.act, a2.why); }
+    x.status.hidden = !a2.status;
+    x.status.setAttribute('data-stage', a2.stage);
+    x.statusIc.style.display = a2.stage === 'none' || a2.stage === 'confirmed' ? '' : 'none';
+    bidi(x.statusT, a2.status);
+    // the two-nurse line already says where the request goes: the note would repeat it (a role's owner line stays)
+    x.note.hidden = !(a2.show && (a2.why || (a2.note && !(left && stage === 'ask'))));
+    txt(x.note, a2.why || a2.note);
+    x.why.classList.toggle('is-quiet', !e && !a2.show);
+
+    // the 2,000 futures and their plain caption
+    var hs = vm.hist;
+    txt(x.histK, T('v8.tonight.how'));
+    txt(x.histH.title, hs.title);
+    x.histChart.update(hs);
+    txt(x.readBar, T('v8.tonight.read.bar'));
+    txt(x.readLine, T('v8.tonight.read.line'));
+    x.histFoot.setAttribute('data-level', hs.level);
+    txt(x.histFoot, hs.foot);
+    setMeta(x.hmeta, vm.meta);
+    // the four key numbers
     vm.kpis.forEach(function (m) {
-      if (m.id === 'risk') kr = m; if (m.id === 'nurses') kn = m;
       var k = x.kpi[m.id];
+      if (!k) return;
       if (!k.ic.firstChild) k.ic.append(icon(m.icon));
       txt(k.k, m.k);
-      k.root.setAttribute('data-level', m.level);
+      // a balance of exactly 0 on a night that is enough is calm (neutral ink) with its words beside it; amber stays
+      // for the adapter's edge only when the answer is not «enough»
+      var calm = m.id === 'nurses' && m.level === 'warning' && !hd.need;
+      // the one rule again: a risk under the alert threshold is green only while the roster is enough; on a night that
+      // is short by the rule it reads amber, never «fine» (the number itself is the adapter's, unchanged)
+      var lvK = calm ? 'none' : m.id === 'risk' && hd.need && m.level === 'stable' ? 'warning' : m.level;
+      k.root.setAttribute('data-level', lvK);
+      k.root.classList.toggle('is-exact', calm);
       setNum(k.v, m.v, k.root);
+      if (k.w) { k.w.hidden = !calm; txt(k.w, calm ? T('v8.tonight.bal.exact') : ''); }
       if (k.ring) k.ring.update(m.ring);
-      k.sub.hidden = !m.sub; txt(k.sub, m.sub);
+      // the free staffed beds are counted on the shift on duty now (the server's unit.now), not tonight's roster:
+      // the line names that shift
+      var sub = m.sub;
+      if (m.id === 'nurses' && m.level === 'warning' && sub && !calm) sub += ' · ' + T('v8.tonight.bal0');
+      if (m.id === 'free' && !sub && m.v !== '—') {
+        var un = st && st.unit && st.unit.now ? st.unit.now : null, nk = un ? (un.start === '07:00' ? 'day' : un.start === '15:00' ? 'eve' : un.start === '23:00' ? 'night' : null) : null;
+        sub = nk ? T('v8.tonight.free.' + nk) : T('v8.tonight.free.sub');
+      }
+      k.sub.hidden = !sub; bidi(k.sub, sub);
     });
-    // the hero's two chips: tonight's risk and its nurses, the same values as the row under it
-    if (kr) { x.cRisk.root.setAttribute('data-level', kr.level); txt(x.cRisk.k, kr.k); txt(x.cRisk.v, kr.v); }
-    if (kn) { x.cNurse.root.setAttribute('data-level', kn.level); txt(x.cNurse.k, kn.k); txt(x.cNurse.v, kn.v); x.cNurse.root.title = kn.sub || ''; }
+
+    // the details: its summary names what is inside (the alerts with their count)
+    var al = vm.alerts;
+    txt(x.moreT, T('v8.tonight.more'));
+    txt(x.moreHint, [T('v8.tonight.more.shifts'), al.title, T('v8.tonight.more.h72'), T('v8.tonight.more.sources')].join(' · '));
     // the 72 hours
     txt(x.fh.title, vm.fanHead.title);
     var lsig = vm.line.legend.map(function (l) { return l.text; }).join('|');
     if (x.fleg._sig !== lsig) {
       x.fleg._sig = lsig;
       clear(x.fleg);
-      vm.line.legend.forEach(function (l) { var s = el('span', 'l72-lg-i'); s.append(el('i', 'l72-key l72-key-' + l.id), el('span', null, l.text)); x.fleg.append(s); });
+      vm.line.legend.forEach(function (l) { var s = el('span', 'l72-lg-i'); s.append(el('i', 'l72-key l72-key-' + l.id), el('span', null, isoPct(l.text))); x.fleg.append(s); });
     }
     x.fan.update(vm.line);
     // the sky ribbon (the heatmap)
     var ht = vm.heat;
     txt(x.hh.title, ht.title);
-    shiftTable(x.heatT, ht, { days: true, sky: true, now: H().t('v8.tonight.now'), title: ht.open, onPick: open72 });
+    shiftTable(x.heatT, ht, { days: true, sky: true, now: T('v8.tonight.now'), title: ht.open, onPick: open72 });
     clear(x.heatLeg);
     ht.legend.forEach(function (l) { var s = el('span'); var i = el('i', 'lg lg-lv'); i.setAttribute('data-level', l.level); s.append(i, el('span', null, l.text)); x.heatLeg.append(s); });
     x.heatNote.hidden = !ht.riskNote; txt(x.heatNote, ht.riskNote);
@@ -302,16 +513,10 @@
     x.skChart.update(sk);
     x.skBox.hidden = !sk.ok; x.skFoot.hidden = !sk.ok; x.skEmpty.hidden = sk.ok;
     txt(x.skEmpty, sk.empty); txt(x.skFoot, sk.foot || '');
-    // the 2,000 futures
-    var hs = vm.hist;
-    txt(x.histH.title, hs.title);
-    x.histChart.update(hs);
-    x.histFoot.setAttribute('data-level', hs.level);
-    txt(x.histFoot, hs.foot);
-    txt(x.p80, hs.p80);
-    setMeta(x.hmeta, vm.meta);
+    // the P80 plan in plain words
+    txt(x.planH.title, T('v8.tonight.plan'));
+    bidi(x.p80, hs.p80);
     // the alerts
-    var al = vm.alerts;
     txt(x.alh.title, al.title);
     clear(x.alList);
     al.rows.forEach(function (r) {
@@ -330,23 +535,7 @@
     x.alEmpty.hidden = !al.empty; txt(x.alEmpty, al.empty);
     x.alMore.hidden = !al.more;
     if (al.more) { txt(x.alMore, al.more.text); if (al.more.href) x.alMore.href = al.more.href; else x.alMore.removeAttribute('href'); }
-    // why, its effect and the button
-    var w = vm.why;
-    txt(x.wh.title, w.title);
-    x.wave.hidden = !w.sending;
-    txt(x.wText, w.text);
-    x.wSig.hidden = !w.signal;
-    if (w.signal) { txt(x.wSig, w.signal.text); x.wSig.href = w.signal.href; }
-    var e = vm.effect;
-    x.eff.hidden = !e;
-    if (e) { x.eff.setAttribute('data-level', e.level); x.eff.setAttribute('data-kind', e.kind); txt(x.effK, e.k); setNum(x.effV, e.v, x.eff); }
-    var a2 = vm.action;
-    x.act.hidden = !a2.show;
-    if (a2.show && !x.act.classList.contains('is-busy')) { label(x.act, a2.label); h.disable(x.act, a2.why); }
-    x.status.hidden = !a2.status; txt(x.status, a2.status);
-    x.note.hidden = !a2.note || !a2.show; txt(x.note, a2.note);
-    // with nothing to decide, the decision column is only the quiet status line
-    x.why.classList.toggle('is-quiet', !e && !a2.show);
+    x.alMore.setAttribute('aria-label', al.more ? al.more.text : T('v8.tonight.al.more.aria'));
   }
 
   /* ---------- «توزيع الأسرّة» (screen 2): the decision panel, the plan, the key ---------- */
@@ -434,12 +623,14 @@
     txt(x.ph, p.head); txt(x.pdate, p.date);
     txt(x.rosterK, p.roster.k); setNum(x.rosterV, p.roster.v, x.rosterV.parentNode);
     txt(x.needK, p.need.k); setNum(x.needV, p.need.v, x.needV.parentNode);
-    x.risk.setAttribute('data-level', p.risk.level);
+    // the same one rule as the board: a night short by the rule never shows a «fine» green risk or effect
+    var left = ruleLeft(tonightShift(vm), vm.action.stage);
+    x.risk.setAttribute('data-level', vm.head.need && p.risk.level === 'stable' ? 'warning' : p.risk.level);
     txt(x.riskK, p.risk.k); setNum(x.riskV, p.risk.v, x.risk);
-    x.riskLine.hidden = !p.risk.line; txt(x.riskLine, p.risk.line);
+    x.riskLine.hidden = !p.risk.line; bidi(x.riskLine, p.risk.line);
     var e = vm.effect;
     x.arrow.hidden = x.pEff.hidden = !e;
-    if (e) { x.pEff.setAttribute('data-level', e.level); x.pEff.setAttribute('data-kind', e.kind); txt(x.pEffK, e.k); setNum(x.pEffV, e.v, x.pEff); }
+    if (e) { x.pEff.setAttribute('data-level', left && e.level === 'stable' ? 'warning' : e.level); x.pEff.setAttribute('data-kind', e.kind); txt(x.pEffK, vm.action.stage === 'pending' ? H().t('v8.tonight.eff.pending') : e.k); setNum(x.pEffV, e.v, x.pEff); }
     var a = vm.action;
     x.pAct.hidden = !a.show;
     if (a.show && !x.pAct.classList.contains('is-busy')) { label(x.pAct, a.label); h.disable(x.pAct, a.why); }

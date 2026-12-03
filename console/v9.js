@@ -13,17 +13,15 @@
     { id: 'network', role: 'beds', icon: 'hospital', key: 'network' }
   ];
   var MORE = [
-    { key: 'decide', pages: [['requests', 'nursing'], ['incoming', 'icu'], ['transfers', 'beds']] },
+    { key: 'decide', pages: [['requests', 'nursing'], ['myrequests', 'icu'], ['incoming', 'icu'], ['transfers', 'beds']] },
     { key: 'ahead', pages: [['hours72', 'icu'], ['risk', 'nursing'], ['capacity', 'beds']] },
     { key: 'reports', pages: [['briefing', 'icu'], ['ledger', 'nursing'], ['ems-sent', 'ems']] },
     { key: 'setup', pages: [['units', 'admin'], ['planning', 'admin'], ['users', 'admin'], ['audit', 'admin'],
-      ['health', 'super'], ['hakeem', 'super'], ['assumptions', 'super']] }
+      ['health', 'super'], ['hospitals', 'super'], ['hakeem', 'super'], ['assumptions', 'super']] }
   ];
   var ROLE = {};
   MAIN.forEach(function (f) { ROLE[f.id] = f.role; });
   MORE.forEach(function (g) { g.pages.forEach(function (p) { ROLE[p[0]] = p[1]; }); });
-  ROLE.myrequests = 'icu';
-  ROLE.hospitals = 'super';
 
   // The role that opens a page: this session's own role when it already can, else the page's owner.
   function roleOf(page, ses) {

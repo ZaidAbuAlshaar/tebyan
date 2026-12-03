@@ -143,10 +143,16 @@
         b.g.classList.add('fp-changed');
         b.timer = setTimeout(function () {
           b.g.classList.remove('fp-changed');
-          b.pt.textContent = now; b.pt.removeAttribute('direction');
+          b.pt.textContent = short(now); b.pt.removeAttribute('direction');
           b.pr.setAttribute('x', X.pill); b.pr.setAttribute('width', 52);
         }, 1500);
-      } else if (!b.g.classList.contains('fp-changed')) b.pt.textContent = now;
+      } else if (!b.g.classList.contains('fp-changed')) b.pt.textContent = short(now);
+    }
+    // «أقل من 1%» does not fit the 52-unit pill: the pill shows it as «<1%»; the bed's name, the table and the
+    // before ← after keep the full words
+    function short(v) {
+      var app = root.TebyanApp && root.TebyanApp.t ? root.TebyanApp : null;
+      return app && v && v === app.t('tn.lt1') ? '<1%' : v;
     }
 
     return {
@@ -166,7 +172,11 @@
           x.hat.style.display = !b.occ && b.cover === 'short' ? '' : 'none';
           x.lab.textContent = b.label || '';
           x.pill.style.display = b.pill ? '' : 'none';
-          x.pill.setAttribute('class', 'fp-pill tone-' + b.tone);
+          // colour means coverage (QA 3/12, the clinician's read): a free bed with a nurse is covered (teal); a bed
+          // with no nurse is where the shortage would land, so its odds are never green (amber under the threshold,
+          // red over it); an occupied bed stays grey
+          var tone = b.tone === 'warning' && b.cover === 'covered' ? 'cov' : b.cover === 'short' && b.tone === 'stable' ? 'warning' : b.tone;
+          x.pill.setAttribute('class', 'fp-pill tone-' + tone);
           setPill(x, last.pills[b.n], b.pill, same);
           last.pills[b.n] = b.pill;
         });
@@ -254,8 +264,9 @@
 
   /* ---------- the 2,000 futures (screen 1): one bar per bed count with its count, the staffed beds as a dashed
      line; bars above it in tonight's level colour. Beds run low to high left to right in both languages. ---------- */
-  function Hist(host) {
-    var W = 380, Hh = 214, L = 30, R = 4, T = 24, B = 20;
+  function Hist(host, opts) {
+    opts = opts || {};
+    var W = opts.w || 380, Hh = opts.h || 214, L = 30, R = 4, T = 24, B = 20;
     var wrap = H('div', 'th-wrap');
     var svg = S('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', direction: 'ltr' }, 'th-svg');
     var grid = S('g', null, 'th-grid'), bars = S('g'), labels = S('g', null, 'th-labels');

@@ -14,10 +14,13 @@
   function H() { return h.H(); }
   function NB() { return root.TebyanNB; }
   function C() { return root.TebyanAdapter.ctx(H().dict()); }
-  // the data colour of a shift (art direction swap §2), the same mapping as every other page
-  function level(p, gap) { return root.TebyanAdapter.level(p, gap, (H().state() || {}).settings); }
-  var TONE = { stable: 'ok', warning: 'warn', critical: 'bad' };
-  function tone(p, gap) { return TONE[level(p, gap)] || ''; }
+  // The colour of a shift's risk (QA 3/12, one rule with «توقع الليلة»): red once the risk reaches the warning line
+  // (the adapter's riskLevel, as tonight colours it) or once the need is above the roster; otherwise teal.
+  function tone(p, gap) {
+    if (typeof p !== 'number') return '';
+    var crit = root.TebyanAdapter.riskLevel(p, (H().state() || {}).settings) === 'critical';
+    return crit || (typeof gap === 'number' && gap >= 1) ? 'bad' : 'ok';
+  }
   // the balance of a shift from the server's gap (needed − roster), as the shared balances colour it (adapter
   // balLevel): one or more short red, exactly enough amber (at the limit), a spare nurse teal
   function balTone(gap) { return typeof gap !== 'number' ? '' : gap >= 1 ? 'bad' : gap === 0 ? 'warn' : 'ok'; }
@@ -35,9 +38,19 @@
     return s.is_tonight ? c.T('v8.whatif.in.tonight') : c.T('v8.whatif.in.shift', { weekday: c.L(s, 'weekday'), time: c.ltr(s.start) });
   }
   // The trial as one question: «لو غاب ممرض الليلة، وزاد الإشغال مريضان…» (null when nothing is chosen)
-  function question(q, s, c) {
+  // r2: the call is named by what happened («لو وصل نداء حريق»), from the same call library the choices use
+  function callCause(q, calls, c) {
+    var k = (calls || []).filter(function (x) { return x.n === q.add_call; })[0];
+    if (!k) return null;
+    var w = c.T('cause.' + k.cause);
+    return c.lang === 'en' ? w.toLowerCase() : w;
+  }
+  function question(q, s, c, calls) {
     var parts = [];
-    if (q.add_call) parts.push(c.T('v8.whatif.part.call', { n: q.add_call }));
+    if (q.add_call) {
+      var cause = callCause(q, calls, c);
+      parts.push(cause ? c.T('v8.whatif.part.callNamed', { cause: cause }) : c.T('v8.whatif.part.call', { n: q.add_call }));
+    }
     if (q.delta && s) parts.push(c.T(q.delta < 0 ? 'v8.whatif.part.minus' : 'v8.whatif.part.plus', { 'in': inShift(s, c) }));
     if (q.census_delta) {
       var n = Math.abs(q.census_delta);
@@ -65,6 +78,8 @@
 
   V.page('whatif', {
     build: function (main) {
+      // the page opens at its top (QA 3/12: from the front door it kept the door's scroll and hid the question)
+      if (root.scrollTo) root.scrollTo(0, 0);
       var hero = V8.hero(main, {
         photo: 'whatif', kicker: H().t('page.whatif.name'), sub: H().t('page.whatif.purpose'),
         chips: [H().t('wi.label')], caption: H().t('v8.whatif.caption')
@@ -75,7 +90,7 @@
       ha.setAttribute('aria-live', 'polite');
       hero.title.append(hq, ha);
       var b = el('div'); b.style.display = 'contents'; main.append(b);
-      return { box: b, hero: { q: hq, a: ha }, q: { add_call: null, shift: null, delta: 0, census_delta: 0 }, result: null, key: null };
+      return { box: b, hero: { q: hq, a: ha }, q: { add_call: null, shift: null, delta: 0, census_delta: 0 }, result: null, key: null, all: false };
     },
     render: function (refs, vm) {
       var b = h.guard(refs, vm, function (bx) {
@@ -92,7 +107,7 @@
       if (!b) { heroWords(refs, C(), null); return; }
       var st = H().state(), fc = st.forecast, q = refs.q, c = C(), U = NB().ui;
       var run = canRun();
-      if (q.shift === null) q.shift = fc.shifts.filter(function (s) { return s.is_tonight; })[0].shift_key;
+      if (q.shift === null) { var tn = fc.shifts.filter(function (s) { return s.is_tonight; })[0] || fc.shifts[0]; q.shift = tn ? tn.shift_key : null; }
       var redo = function () { go(refs); };
       U.keepFocus(b.ctl, function () {
         clear(b.ctl);
@@ -101,18 +116,21 @@
         b.ctl.append(head);
         if (!run) b.ctl.append(el('p', 'tm wi8-view', c.T('wi.view')));
         var why = run ? null : c.T('wi.view');
-        var group = function (title, items, cur, on, cls) {
+        // v9: the nurse and the census share one row (two short choices), then the shifts, then the calls
+        var pair = el('div', 'wi8-pair');
+        var group = function (title, items, cur, on, cls, into) {
           var g = el('div', 'wi8-g');
           g.append(el('h3', 'wi-h wi8-gh', title));
           var rg = U.radioGroup(title, items.map(function (it) { return Object.assign({ why: why }, it); }), cur, on, 'wi-radios wi8-seg' + (cls ? ' ' + cls : ''));
           g.append(rg);
-          b.ctl.append(g);
+          (into || b.ctl).append(g);
           return rg;
         };
+        b.ctl.append(pair);
         var nurseGroup = group(c.T('wi.nurse'), [
           { value: -1, text: c.T('wi.minus'), aria: c.T('nb.wi.minus') },
           { value: 0, text: c.T('wi.zero') },
-          { value: 1, text: c.T('wi.plus'), aria: c.T('nb.wi.plus') }], q.delta, function (v) { q.delta = v; redo(); }, 'wi8-nurse');
+          { value: 1, text: c.T('wi.plus'), aria: c.T('nb.wi.plus') }], q.delta, function (v) { q.delta = v; redo(); }, 'wi8-nurse', pair);
         // «غائب −1»: the word, then the signed one as its own LTR run (so the minus never flips in Arabic)
         relabel(nurseGroup, [-1, 0, 1], function (rl, d) {
           if (!d) { rl.append(root.document.createTextNode(c.T('wi.zero'))); return; }
@@ -124,12 +142,23 @@
           var parts = NB().shiftParts(s, c);
           rl.append(el('span', 'wi8-day', parts.day), h.ltr(parts.time, 'wi8-time'));
         });
-        group(c.T('wi.census') + ' · ' + st.census.now, [-2, -1, 0, 1, 2].map(function (d) {
+        // r2: «عدد المرضى الآن · 14», and each choice says it in words («مريض أقل», «مريضان أكثر») instead of a bare
+        // −2…+2; the radio semantics, the names and the values sent are unchanged
+        var censusGroup = group(c.T('wi.census') + ' · ' + st.census.now, [-2, -1, 0, 1, 2].map(function (d) {
           return { value: d, ltr: d === 0 ? '0' : signed(d), aria: c.T('nb.wi.census.' + (d < 0 ? 'm' : d > 0 ? 'p' : 'z'), { n: c.T('n.patients', { n: Math.abs(d) }, Math.abs(d)) }) };
-        }), q.census_delta, function (v) { q.census_delta = v; redo(); }, 'wi8-census');
-        var calls = st.calls || [];
+        }), q.census_delta, function (v) { q.census_delta = v; redo(); }, 'wi8-census', pair);
+        relabel(censusGroup, [-2, -1, 0, 1, 2], function (rl, d) {
+          if (!d) { rl.append(root.document.createTextNode(c.T('wi.zero'))); return; }
+          rl.append(root.document.createTextNode(c.T('v8.whatif.census.' + (d < 0 ? 'm' : 'p') + Math.abs(d))));
+        });
+        // The four calls: /state carries them only for Civil Defence, so the nursing and ICU roles take their numbers
+        // and causes from the call library every page already loads (TebyanApp.calls()); the server adds the call's
+        // counts itself (POST /whatif add_call: 1..4), so only the labels come from here.
+        var calls = st.calls && st.calls.length ? st.calls : ((H().calls && H().calls()) || {}).calls || [];
+        refs.calls = calls;
         group(c.T('wi.call'), [{ value: null, text: c.T('wi.noCall') }].concat(calls.map(function (k) {
-          return { value: k.n, text: c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) }) };
+          // the visible «1 · حريق» under «أضف نداءً»; the radio keeps the full name «نداء 1 · حريق»
+          return { value: k.n, text: c.T('v8.whatif.call.short', { n: k.n, cause: c.T('cause.' + k.cause) }), aria: c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) }) };
         })), q.add_call, function (v) { q.add_call = v; redo(); }, 'wi8-calls');
       });
 
@@ -144,7 +173,7 @@
 
       heroWords(refs, c, { run: run, chosen: chosen, pending: pending, sh: sh, cur: cur, trial: trial });
       drawBalance(b.bal, c, sh, cur, trial);
-      drawTable(b.out, st, fc, q, c, U, fresh ? r : null, chosen, pending);
+      U.keepFocus(b.out, function () { drawTable(b.out, st, fc, q, c, U, fresh ? r : null, chosen, pending, refs); });
     }
   });
 
@@ -159,7 +188,7 @@
       txt(ha, c.T(m && !m.run ? 'v8.whatif.a.view' : 'v8.whatif.a.none'));
       return;
     }
-    txt(hq, question(refs.q, m.sh, c));
+    txt(hq, question(refs.q, m.sh, c, refs.calls));
     if (!m.trial || !m.cur) { ha.classList.add('is-hint'); txt(ha, c.T(m.pending ? 'v8.whatif.a.wait' : 'v8.whatif.a.none')); return; }
     var pr = c.pair(m.trial.p_short, m.cur.p_short);
     var t = tone(m.trial.p_short, m.trial.gap);
@@ -201,7 +230,8 @@
   function drawBalance(x, c, sh, cur, trial) {
     var s = trial || cur;
     txt(x.title, c.T('v8.whatif.bal.t'));
-    txt(x.shift, sh ? NB().shiftText(sh, c) : '');
+    clear(x.shift);
+    if (sh) { var sp = NB().shiftParts(sh, c); x.shift.append(root.document.createTextNode(sp.day + ' · '), h.ltr(sp.time, 'wi8-nowrap')); }
     txt(x.state, c.T(trial ? 'v8.whatif.bal.state.trial' : 'v8.whatif.bal.state.now'));
     x.state.classList.toggle('is-trial', !!trial);
     txt(x.on.k, c.T('v8.whatif.bal.on'));
@@ -210,7 +240,9 @@
     V8.count(x.on.n, s.roster);
     V8.count(x.need.n, s.nurses_needed);
     var bt = balTone(s.gap);
-    x.scale.className = 'wi8-scale tilt-' + (bt === 'bad' ? 'need' : bt === 'ok' ? 'on' : 'even');
+    // r2: the beam tips further the bigger the gap (1 short a little, 2 more, 3 or more the most), from the server's gap
+    var mag = Math.min(Math.abs(s.gap), 3);
+    x.scale.className = 'wi8-scale tilt-' + (bt === 'bad' ? 'need' : bt === 'ok' ? 'on' : 'even') + (mag ? ' mag-' + mag : '');
     clear(x.res);
     var tag = el('span', 'v8-tag wi8-tag ' + bt);
     var n = Math.abs(s.gap);
@@ -222,37 +254,57 @@
     else txt(x.before, '');
   }
 
-  // Now against the trial, one row per shift; before a trial the "now" column is the forecast on hand.
-  function drawTable(out, st, fc, q, c, U, r, chosen, pending) {
+  // Now against the trial (QA 3/12): by default only the chosen shift's row (the hero already says the answer), and
+  // «كل المناوبات» opens every shift. The change is a word («أعلى» / «أقل»), not a re-rounded number, so it never reads
+  // against the two percentages beside it; on shift and needed are two named columns, not «9 / 7».
+  function drawTable(out, st, fc, q, c, U, r, chosen, pending, refs) {
     clear(out);
     var head = el('div', 'wi8-head');
     var ht = el('div');
     ht.append(el('h2', 'v8-sec-t', c.T('wi.out')));
     if (!r) ht.append(el('p', 'v8-sec-s', c.T(pending ? 'v8.whatif.a.wait' : 'wi.pick')));
     head.append(ht);
+    var all = !!refs.all;
+    var tog = h.btn('wi8-all', all ? c.T('v8.whatif.all.hide') : c.T('v8.whatif.all.show', { n: fc.shifts.length }), function () {
+      refs.all = !refs.all;
+      H().render();
+    });
+    tog.setAttribute('data-k', 'wi-all');
+    tog.setAttribute('aria-expanded', String(all));
+    head.append(tog);
     out.append(head);
-    var tw = U.table('wi-tbl wi8-tbl', [{ text: c.T('nb.wi.h.shift') }, { text: c.T('wi.now'), cls: 'num' }, { text: c.T('wi.trial'), cls: 'num' }, { text: c.T('wi.change'), cls: 'num' }, { text: c.T('v8.whatif.h.nurses'), cls: 'num' }]);
+    var tw = U.table('wi-tbl wi8-tbl', [{ text: c.T('nb.wi.h.shift') }, { text: c.T('wi.now'), cls: 'num' }, { text: c.T('wi.trial'), cls: 'num' },
+      { text: c.T('v8.whatif.h.change'), cls: 'num' }, { text: c.T('v8.whatif.h.on'), cls: 'num' }, { text: c.T('v8.whatif.h.need'), cls: 'num' }]);
     if (pending) tw.table.setAttribute('aria-busy', 'true');
+    // a count that changed in the trial: «7 بدل 8» (both the server's)
+    var was = function (cell, now, before, cls) {
+      var sp = el('span', 'wi8-n' + (cls ? ' ' + cls : ''));
+      if (before === undefined || before === now) sp.append(h.ltr(String(now)));
+      else rich(sp, c.R('v8.whatif.was', { v: String(now), w: String(before) }));
+      cell.append(sp);
+    };
     fc.shifts.forEach(function (sh) {
+      if (!all && sh.shift_key !== q.shift) return;
       var cur = r ? byKey(r.current, sh.shift_key) : sh, s = r ? byKey(r.scenario, sh.shift_key) : null;
       if (!cur) return;
-      var tr = el('tr', (sh.is_tonight ? 'is-tonight' : '') + (sh.shift_key === q.shift ? ' is-focus' : ''));
+      var tr = el('tr', (sh.is_tonight ? 'is-tonight' : '') + (all && sh.shift_key === q.shift ? ' is-focus' : ''));
       var parts = NB().shiftParts(sh, c);
       var w = U.td(tw, 0); w.append(el('span', 'wi8-day' + (sh.is_tonight ? ' strong' : ''), parts.day), U.timeLine(parts.time));
       var a = U.td(tw, 1, 'num'); a.append(h.ltr(c.pct(cur.p_short), 'v8-tag wi8-p ' + tone(cur.p_short, cur.gap)));
-      var z = U.td(tw, 2, 'num'), d = U.td(tw, 3, 'num'), n = U.td(tw, 4, 'num');
+      var z = U.td(tw, 2, 'num'), d = U.td(tw, 3, 'num'), on = U.td(tw, 4, 'num'), n = U.td(tw, 5, 'num');
       if (s) {
         z.append(h.ltr(c.pct(s.p_short), 'v8-tag wi8-p ' + tone(s.p_short, s.gap)));
-        if (s.d_p_short === 0) d.append(h.ltr('—', 'wi8-flat'));
-        else { var dd = el('span', 'wi8-d ' + (s.d_p_short > 0 ? 'up' : 'down')); rich(dd, c.R('wi.points', { d: signed(s.d_p_short) })); d.append(dd); }
-        var need = cur.nurses_needed === s.nurses_needed ? String(s.nurses_needed) : cur.nurses_needed + ' → ' + s.nurses_needed;
-        n.append(h.ltr(need + ' / ' + s.roster, 'wi8-n ' + balTone(s.gap)));
+        if (!s.d_p_short) d.append(h.ltr('—', 'wi8-flat'));
+        else d.append(el('span', 'wi8-d ' + (s.d_p_short > 0 ? 'up' : 'down'), c.T(s.d_p_short > 0 ? 'v8.whatif.d.up' : 'v8.whatif.d.down')));
+        was(on, s.roster, cur.roster);
+        was(n, s.nurses_needed, cur.nurses_needed, balTone(s.gap));
       } else {
         z.append(h.ltr('—', 'wi8-flat'));
         d.append(h.ltr('—', 'wi8-flat'));
-        n.append(h.ltr(cur.nurses_needed + ' / ' + cur.roster, 'wi8-n ' + balTone(cur.gap)));
+        was(on, cur.roster);
+        was(n, cur.nurses_needed, undefined, balTone(cur.gap));
       }
-      tr.append(w, a, z, d, n);
+      tr.append(w, a, z, d, on, n);
       tw.body.append(tr);
     });
     out.append(tw.root, U.footnote(st));
