@@ -1,0 +1,262 @@
+/* v8 network: owned by the network redesign (3/12). Same rules as v8.css: no links, no imported sheets, no own fonts.
+   The real map of Amman large and calm; pins and the side list coloured by meaning only (teal = room, amber = at the
+   limit, red = short); the chosen route drawn on once (none under reduced motion). The map is geographic, so pins and
+   labels sit by physical left/right in both directions; the words around it follow the page direction.
+   v9 (3/12): one screen at 1440×900 without scrolling: a short head, then the nearest list (the answer) with the
+   proposal under it at the start and the map beside them, filling the height left; every other number in one fold «كل الأرقام» below. Text on
+   and around the map is 14px or more, for older eyes. */
+:root {
+  --v8n-land: #EEF1EE;          /* the map picture's own ground colour */
+  --v8n-amber-ink: #7A5410;     /* text on --v8-amber-soft (as .v8-tag.warn) */
+  --v8n-red-ink: #8E2A25;       /* text on --v8-red-soft (as .v8-tag.bad) */
+  --v8n-fit: calc(100vh - 176px);   /* the height the top bar, the page head and the gaps leave at desktop */
+}
+
+/* ---------- the page head: short; the two honesty pills beside the title ---------- */
+.main:has(> .v8n-head) { padding-top: 16px; gap: 14px; }
+.page-head.v8n-head { display: block; }
+.v8n-head > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; row-gap: 2px; }
+.v8n-head h1 { grid-column: 1; grid-row: 1; margin: 0; font-size: 26px; line-height: 1.3; }
+.v8n-head p { grid-column: 1; grid-row: 2; margin: 0; font-size: 15px; }
+.v8n-pills { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.v8n-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--v8-line); background: var(--v8-surface); color: var(--v8-ink-2); font-size: 14px; font-weight: 600; }
+.v8n-pill .ic { width: 16px; height: 16px; flex: none; }
+.v8n-pill.is-real { color: var(--v8-teal-deep); border-color: color-mix(in srgb, var(--v8-teal) 40%, var(--v8-surface)); }
+.v8n-pill.is-sim { border-style: dashed; border-color: var(--v8-muted); }
+/* r3: the hospitals' places are approximate: a plain pill between the real map and the simulated numbers */
+.v8n-pill.is-approx { border-color: var(--v8-line); }
+
+/* ---------- the layout: the list and the proposal at the start, the map beside them ---------- */
+.v8n-top { display: grid; grid-template-columns: minmax(360px, 33%) minmax(0, 1fr); grid-template-rows: minmax(min(var(--v8n-fit), 780px), auto); gap: 16px; align-items: stretch; }
+.v8n-top > * { min-width: 0; }
+.v8n-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+/* ---------- the map card: the bar on top, the map filling the rest ---------- */
+.card.v8n-mapcard { padding: 0; overflow: hidden; display: flex; flex-direction: column; align-self: start; position: sticky; top: 76px; height: max(min(var(--v8n-fit), 780px), 440px); }
+.v8n-map-w { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.v8n-map { position: relative; margin: 0; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.v8n-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--v8n-land); width: 100%; container-type: size; }
+.v8n-inner { position: absolute; }
+.v8n-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+.v8n-place { position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-weight: 500; color: var(--v8-muted); white-space: nowrap; pointer-events: none; }
+.v8n-routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.v8n-r { fill: none; stroke: var(--v8-ink-2); stroke-opacity: .42; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.v8n-rc { fill: none; stroke: var(--v8-surface); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.v8n-rs { fill: none; stroke: var(--v8-teal-deep); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.v8n-sel.is-new .v8n-rs { stroke-dasharray: 1; stroke-dashoffset: 1; animation: v8n-draw 600ms var(--v8-ease) 80ms forwards; }
+.v8n-sel.is-new .v8n-rc { opacity: 0; animation: v8n-fade 200ms ease-out forwards; }
+@keyframes v8n-draw { to { stroke-dashoffset: 0; } }
+@keyframes v8n-fade { to { opacity: 1; } }
+
+/* a hospital: the pin on its real place, its label card beside it (one button) */
+.v8n-hosp { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; font: inherit; color: inherit; }
+.v8n-hosp:focus-visible { outline: none; }
+.v8n-dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--v8-teal); box-shadow: 0 0 0 3px var(--v8-surface), 0 1px 3px color-mix(in srgb, var(--v8-ink) 30%, transparent); }
+.v8n-hosp.is-tight .v8n-dot { background: var(--v8-amber); }
+.v8n-hosp.is-short .v8n-dot { background: var(--v8-red); }
+.v8n-hosp.is-self .v8n-dot { background: var(--v8-ink); left: -11px; top: -11px; width: 22px; height: 22px; }
+.v8n-chip { position: absolute; top: 0; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 5px 4px 12px; border: 1px solid var(--v8-line); border-radius: 10px; background: var(--v8-surface); color: var(--v8-ink); white-space: nowrap; box-shadow: 0 1px 2px color-mix(in srgb, var(--v8-ink) 12%, transparent); transition: border-color 200ms ease-out, box-shadow 200ms ease-out; }
+html[dir="rtl"] .v8n-chip { padding: 4px 12px 4px 5px; }
+.v8n-hosp.side-e .v8n-chip { left: 18px; }
+.v8n-hosp.side-w .v8n-chip { right: 18px; }
+.v8n-hosp.side-n .v8n-chip { left: 0; top: -14px; transform: translate(-50%, -100%); }
+.v8n-hosp.side-s .v8n-chip { left: 0; top: 14px; transform: translate(-50%, 0); }
+.v8n-chip-n { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.v8n-chip-m { font-size: 14px; color: var(--v8-muted); }
+.v8n-hosp:hover .v8n-chip { border-color: var(--v8-ink-2); }
+.v8n-hosp:hover, .v8n-hosp:focus-visible, .v8n-hosp.is-sel { z-index: 4; }
+.v8n-hosp.is-sel .v8n-chip { border-color: var(--v8-teal-deep); box-shadow: 0 0 0 1px var(--v8-teal-deep), 0 4px 12px color-mix(in srgb, var(--v8-ink) 14%, transparent); }
+.v8n-hosp:focus-visible .v8n-chip { outline: 3px solid var(--v8-teal); outline-offset: 2px; }
+.v8n-hosp.is-self .v8n-chip { background: var(--v8-ink); border-color: var(--v8-ink); color: var(--white); }
+.v8n-hosp.is-self .v8n-chip-n { color: var(--white); }
+.v8n-hosp.is-mini .v8n-chip-n, .v8n-hosp.is-mini .v8n-chip-m { display: none; }
+.v8n-hosp.is-mini .v8n-chip { gap: 4px; padding: 3px 3px 3px 8px; min-height: 0; }
+html[dir="rtl"] .v8n-hosp.is-mini .v8n-chip { padding: 3px 8px 3px 3px; }
+/* round 2: the letter of the simulated name (أ, ب … / A, B …) on a pin with room for its number only, so every pin
+   still says which hospital it is */
+.v8n-chip-s { display: none; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.v8n-hosp.is-mini .v8n-chip-s { display: inline; }
+.v8n-hosp.is-self .v8n-chip-s, .v8n-hosp.is-self .v8n-chip-m { color: var(--white); }
+
+/* the beds as a value: a soft fill and a dark ink of the same meaning */
+.v8n-v { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 28px; padding: 0 8px; border-radius: 999px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--v8-line-2); color: var(--v8-ink-2); }
+.v8n-v.is-room { background: var(--v8-teal-soft); color: var(--v8-teal-deep); }
+.v8n-v.is-tight { background: var(--v8-amber-soft); color: var(--v8n-amber-ink); }
+.v8n-v.is-short { background: var(--v8-red-soft); color: var(--v8n-red-ink); }
+
+/* the chosen route's drive time, on it */
+.v8n-badge { position: absolute; transform: translate(-50%, -50%); z-index: 3; padding: 3px 12px; border-radius: 999px; background: var(--v8-teal-deep); color: var(--white); font-size: 15px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity 200ms ease-out; pointer-events: none; box-shadow: 0 0 0 2px var(--v8-surface); }
+.v8n-badge.is-on { opacity: 1; }
+
+/* the sources, on the map, at its start corner (the demo tools float at the other one) */
+.v8n-attr { position: absolute; inset-inline-start: 10px; bottom: 8px; z-index: 5; margin: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; max-width: calc(100% - 20px); padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--v8-surface) 90%, transparent); color: var(--v8-ink-2); font-size: 14px; }
+
+/* above the map: the time, the colours, «كل الأرقام» */
+.v8n-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 16px; border-bottom: 1px solid var(--v8-line); }
+.v8n-time-w { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.v8n-time-l { font-size: 15px; font-weight: 700; color: var(--v8-ink); }
+.nb-radios.v8n-time { gap: 2px; padding: 3px; border: 1px solid var(--v8-line); border-radius: 12px; background: var(--v8-canvas); }
+.v8n-time .nb-radio { min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--v8-ink-2); font-size: 15px; transition: background-color 150ms ease-out, color 150ms ease-out; }
+.v8n-time .nb-radio:hover { color: var(--v8-ink); background: var(--v8-line-2); }
+.v8n-time .nb-radio[aria-checked="true"] { background: var(--v8-teal); color: var(--white); font-weight: 700; box-shadow: 0 1px 2px color-mix(in srgb, var(--v8-ink) 14%, transparent); }
+.v8n-time .nb-radio:focus-visible { outline: 3px solid var(--v8-teal); outline-offset: 2px; }
+.v8n-time .nb-dot { display: none; }
+.v8n-leg { flex: 1 1 200px; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; font-size: 14px; color: var(--v8-ink-2); }
+.v8n-li { display: inline-flex; align-items: center; gap: 6px; }
+.v8n-sw { width: 12px; height: 12px; border-radius: 50%; background: var(--v8-teal); }
+.v8n-sw.is-tight { background: var(--v8-amber); }
+/* round 2: the numbers are the server's simulation, said beside the colours */
+.v8n-leg-sim { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border: 1px dashed var(--v8-muted); border-radius: 999px; font-weight: 600; color: var(--v8-ink-2); }
+.v8n-sw.is-short { background: var(--v8-red); }
+.btn.v8n-allbtn { margin-inline-start: auto; min-height: 40px; font-size: 14px; }
+
+/* ---------- the proposal, short ---------- */
+.card.v8n-np { flex: none; gap: 6px; padding: 12px 18px; }
+.v8n-np .nb-np-h { gap: 8px; }
+.v8n-np .nb-hic { width: 22px; height: 22px; color: var(--v8-teal); }
+.v8n-np .nb-np-h .card-t { font-size: 18px; line-height: 1.4; }
+.card.v8n-np.is-proposal { box-shadow: inset 3px 0 0 var(--v8-teal-deep); }
+html[dir="rtl"] .card.v8n-np.is-proposal { box-shadow: inset -3px 0 0 var(--v8-teal-deep); }
+.v8n-np .nb-np-move { padding: 0; background: none; border-radius: 0; color: var(--v8-ink); font-size: 17px; font-weight: 700; line-height: 1.5; text-align: start; }
+.v8n-np .nb-np-when { padding: 0; background: none; border-radius: 0; color: var(--v8-teal-deep); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.v8n-np .nb-np-when .ic { width: 18px; height: 18px; flex: none; }
+.v8n-np .nb-np-k { margin: 0; color: var(--v8-ink); font-size: inherit; font-weight: 700; }
+.v8n-np .nb-np-why { margin: 0; color: var(--v8-ink-2); font-size: 15px; line-height: 1.6; }
+.v8n-np .nb-np-next { font-size: 14px; }
+.v8n-np .nb-acts { margin-top: 2px; gap: 10px; }
+.v8n-np .nb-acts .btn { min-height: 44px; font-size: 16px; }
+/* round 2: the answer (the nearest free bed) is the first strong mark; the proposal under it asks quietly. Approve is
+   an outlined teal button, filled on hover; its disabled and busy looks stay the shared ones. */
+.v8n-np .nb-acts .btn-go:not([aria-disabled="true"]):not([disabled]):not(.is-busy) { background: var(--v8-surface); border-color: var(--v8-teal-deep); color: var(--v8-teal-deep); box-shadow: inset 0 0 0 1px var(--v8-teal-deep); }
+.v8n-np .nb-acts .btn-go:not([aria-disabled="true"]):not([disabled]):not(.is-busy):hover { background: var(--v8-teal-deep); color: var(--white); }
+.v8n-np .nb-np-note { margin: 0; font-size: 14px; text-align: center; }
+.v8n-np.is-none .nb-np-h .card-t { font-size: 17px; }
+.v8n-np.is-none .nb-np-why { font-size: 14px; }
+.v8n-np-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.v8n-np-stage .nb-np-when { margin: 0; }
+.v8n-np .nb-all { min-height: 40px; margin: 0; padding: 0 12px; border: 1px solid var(--v8-line); border-radius: 10px; background: var(--v8-surface); color: var(--v8-ink); font-size: 14px; }
+.v8n-np .nb-all:hover { border-color: var(--v8-teal); }
+.v8n-np.is-decided .nb-np-h .card-t { font-size: 17px; }
+.v8n-np.is-decided .nb-np-move { font-size: 16px; }
+.v8n-np-last { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+
+/* ---------- the nearest list ---------- */
+.card.v8n-list { flex: none; padding: 10px 0 2px; }
+.v8n-list-h { padding: 0 18px 6px; }
+.v8n-list-h .card-t { margin: 0; font-size: 18px; }
+.v8n-sub { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--v8-muted); font-weight: 400; }
+.v8n-rows { list-style: none; margin: 0; padding: 0; }
+.v8n-grp-h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 6px 18px 4px; border-top: 1px solid var(--v8-line); font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--v8-ink-2); }
+.v8n-grp.is-free .v8n-grp-h { color: var(--v8-teal-deep); }
+.v8n-grp-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border: 1px dashed var(--v8-muted); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--v8-ink-2); }
+.v8n-best { display: inline-flex; align-items: center; min-height: 22px; margin-inline-start: 8px; padding: 0 8px; border-radius: 999px; background: var(--v8-teal-deep); color: var(--white); font-size: 14px; font-weight: 700; vertical-align: 2px; }
+.v8n-none { margin: 0; padding: 6px 18px 10px; font-size: 15px; color: var(--v8-ink-2); }
+.v8n-li-row.is-best .v8n-row-n { font-weight: 700; }
+/* at the limit or short, and this unit: one quiet line each */
+.v8n-li-row.is-rest .v8n-row, .v8n-li-row.is-self .v8n-row { min-height: 40px; }
+.v8n-li-row.is-rest .v8n-row-t, .v8n-li-row.is-self .v8n-row-t { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.v8n-li-row.is-rest .v8n-row-n, .v8n-li-row.is-self .v8n-row-n { font-size: 15px; font-weight: 500; color: var(--v8-ink-2); }
+.v8n-li-row.is-rest .v8n-row-v .v8n-v, .v8n-li-row.is-self .v8n-row-v .v8n-v { height: 26px; font-size: 15px; }
+.v8n-li-row { border-top: 1px solid var(--v8-line-2); }
+.v8n-grp.is-home { border-top: 1px solid var(--v8-line); }
+.v8n-grp.is-home .v8n-li-row { border-top: 0; }
+.v8n-grp-h + .v8n-rows > .v8n-li-row:first-child { border-top: 0; }
+.v8n-li-row.is-sel { background: var(--v8-canvas); box-shadow: inset 3px 0 0 var(--v8-teal-deep); }
+html[dir="rtl"] .v8n-li-row.is-sel { box-shadow: inset -3px 0 0 var(--v8-teal-deep); }
+.v8n-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 2px 18px; border: 0; background: transparent; color: var(--v8-ink); font: inherit; text-align: start; cursor: pointer; transition: background-color 150ms ease-out; }
+.v8n-row:hover { background: var(--v8-canvas); }
+.v8n-row:focus-visible { outline: 3px solid var(--v8-teal); outline-offset: -3px; }
+.v8n-row-t { display: flex; flex-direction: column; min-width: 0; }
+.v8n-row-n { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.v8n-row-m { font-size: 14px; line-height: 1.35; color: var(--v8-muted); }
+.v8n-li-row.is-self .v8n-row-m { color: var(--v8-muted); font-weight: 400; }
+.v8n-row-v { display: flex; align-items: center; gap: 8px; flex: none; }
+.v8n-row-v .v8n-v { min-width: 38px; height: 30px; font-size: 16px; }
+.v8n-row-b { font-size: 14px; color: var(--v8-ink-2); }
+.v8n-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 18px 8px; }
+.v8n-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 40px; padding: 2px 4px; border-radius: 8px; background: var(--v8-line-2); color: var(--v8-ink-2); text-align: center; }
+.v8n-cell.is-room { background: var(--v8-teal-soft); }
+.v8n-cell.is-room .v8n-cell-v { color: var(--v8-teal-deep); }
+.v8n-cell.is-tight { background: var(--v8-amber-soft); }
+.v8n-cell.is-tight .v8n-cell-v { color: var(--v8n-amber-ink); }
+.v8n-cell.is-short { background: var(--v8-red-soft); }
+.v8n-cell.is-short .v8n-cell-v { color: var(--v8n-red-ink); }
+.v8n-cell.is-hz { box-shadow: inset 0 0 0 2px var(--v8-ink-2); }
+.v8n-cell-v { font-size: 16px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.v8n-cell-k { font-size: 14px; line-height: 1.3; color: var(--v8-ink-2); }
+.v8n-pick { margin: 0; padding: 10px 18px 6px; font-size: 14px; color: var(--v8-muted); border-top: 1px solid var(--v8-line-2); }
+
+/* ---------- «كل الأرقام»: the full table and the charts, folded ---------- */
+.card.v8n-all { padding: 0; scroll-margin-top: 80px; }
+.v8n-all-s { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 20px; cursor: pointer; list-style: none; border-radius: 16px; }
+.v8n-all-s::-webkit-details-marker { display: none; }
+.v8n-all-s:hover { background: var(--v8-canvas); }
+.v8n-all-s:focus-visible { outline: 3px solid var(--v8-teal); outline-offset: -3px; }
+.v8n-all-st { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.v8n-all-s .card-t { margin: 0; font-size: 18px; }
+.v8n-all-s .v8n-sub { margin: 0; }
+.v8n-all-ic { width: 22px; height: 22px; flex: none; color: var(--v8-teal); }
+.v8n-chev { width: 22px; height: 22px; flex: none; color: var(--v8-ink-2); transition: transform 200ms ease-out; }
+.v8n-all[open] .v8n-chev { transform: rotate(180deg); }
+.v8n-all[open] .v8n-all-s { border-bottom: 1px solid var(--v8-line); border-radius: 16px 16px 0 0; }
+.v8n-all > :not(summary) { margin: 20px 24px 0; }
+.v8n-all > :last-child { margin-bottom: 24px; }
+.v8n-tablecard .card-h { margin-bottom: 8px; }
+.v8n-tablecard .nb-mx { border-spacing: 3px; }
+.v8n-tablecard .nb-mx th, .v8n-tablecard .nb-mx td { padding: 6px 4px; }
+.v8n-tablecard .nb-netmx tbody th { min-width: 120px; white-space: normal; font-size: 14px; line-height: 1.4; }
+.v8n-tablecard .nb-nc { min-width: 72px; }
+.v8n-tablecard .nb-nc-v { font-size: 20px; }
+.v8n-tablecard .nb-nc-p { white-space: normal; font-size: 14px; line-height: 1.3; }
+.v8n-tablecard .nb-sort { min-width: 44px; min-height: 44px; justify-content: center; }
+.nb-netkey .nb-alt > summary { min-height: 44px; font-size: 14px; }
+.v8n-tablecard .nb-key-l, .v8n-tablecard .card-h p { font-size: 14px; }
+.v8n-charts { padding-top: 20px; border-top: 1px solid var(--v8-line); }
+.v8n-charts .card-t { margin: 0; font-size: 18px; }
+.v8n-charts .legend, .v8n-charts .legend *, .v8n-all .small-note { font-size: 14px; }
+.v8n-charts .nb-c-x, .v8n-charts .nb-c-y, .v8n-charts .nb-c-v { font-size: 13px; }
+
+/* ---------- narrower screens: one column, the map at its own proportions ---------- */
+/* a mid-size screen: the bar stays on one line (the time choices say what they are; the group keeps its name) */
+@media (max-width: 1380px) {
+  .v8n-time-l { display: none; }
+  .v8n-time .nb-radio { padding: 0 12px; }
+  .v8n-bar { gap: 10px 14px; }
+}
+@media (max-width: 1180px) {
+  .v8n-top { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .v8n-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .card.v8n-mapcard { height: auto; position: static; align-self: stretch; }
+  .v8n-frame { flex: none; aspect-ratio: var(--v8n-ar, 940 / 620); }
+}
+/* r3: a small laptop or a tablet (1024×768): the map comes first, short enough that the list's heading and its
+   «الأقرب» row still show under it on the first screen; the picture stays centred on the hospitals (more or less of
+   the city shows at the sides, nothing is stretched) */
+@media (max-width: 1100px) {
+  .v8n-top > .v8n-mapcard { order: -1; }
+  .v8n-frame { aspect-ratio: auto; height: clamp(210px, calc(100vh - 540px), 440px); }
+  /* the sources line under the picture, so it never covers a pin at the bottom of the short map */
+  .v8n-attr { position: static; max-width: none; padding: 6px 12px; border-radius: 0; background: none; }
+}
+@media (max-width: 760px) {
+  .v8n-head > div { grid-template-columns: 1fr; }
+  .v8n-head h1 { font-size: 22px; }
+  .v8n-pills { grid-column: 1; grid-row: 3; justify-content: flex-start; margin-top: 6px; }
+  .v8n-chip-m, .v8n-place { display: none; }
+  .v8n-chip { gap: 6px; min-height: 34px; padding: 3px 3px 3px 10px; }
+  html[dir="rtl"] .v8n-chip { padding: 3px 10px 3px 3px; }
+  html[dir="rtl"] .v8n-hosp.is-mini .v8n-chip, .v8n-hosp.is-mini .v8n-chip { padding: 3px; }
+  .v8n-chip-n { font-size: 14px; }
+  .v8n-hosp.side-e .v8n-chip { left: 12px; }
+  .v8n-hosp.side-w .v8n-chip { right: 12px; }
+  .v8n-badge { font-size: 14px; }
+  .v8n-attr { position: static; max-width: none; padding: 8px 12px 0; background: none; }
+  .v8n-bar { padding: 10px 12px; }
+  .v8n-time .nb-radio { padding: 0 10px; }
+  .btn.v8n-allbtn { margin-inline-start: 0; }
+  .v8n-all > :not(summary) { margin-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v8n-sel.is-new .v8n-rs, .v8n-sel.is-new .v8n-rc { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .v8n-chip, .v8n-badge, .v8n-row, .v8n-time .nb-radio, .v8n-chev { transition: none; }
+}

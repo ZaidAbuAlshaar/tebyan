@@ -1,0 +1,389 @@
+/* decide: page styles; colours only through var(--…) tokens from style.css */
+/* Nursing and beds (stream B2, fix plan of Wed 2/12 §3, §5, §7, §8): tables that read as tables, request and transfer
+   steps, radio groups, the network's small charts with their axis, the capacity strip. Targets are at least 44px. */
+
+.nb-row { align-items: start; }
+.nb-sub { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; }
+.nb-h3 { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.nb-id { font-weight: 700; }
+
+/* ---------- tables ---------- */
+.nb-tw { width: 100%; overflow-x: auto; }
+.nb-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.nb-tbl th { padding: 8px 10px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 12px; font-weight: 600; text-align: start; vertical-align: bottom; white-space: nowrap; }
+.nb-tbl td { padding: 10px; border-top: 1px solid var(--rule); text-align: start; vertical-align: top; }
+.nb-tbl tbody tr:first-child td { border-top: 0; }
+.nb-tbl td .pill + .pill { margin-inline-start: 4px; }
+.nb-tbl td > .pill { margin-block: 2px; }
+.nb-tbl tr.is-tonight td { background: var(--canvas); }
+.nb-tbl tr.is-self td { background: var(--canvas); }
+.nb-tbl tr.is-closed td { color: var(--muted); background: var(--canvas); }
+.nb-tbl tr.is-closed td .strong, .nb-tbl tr.is-closed td .v { color: var(--muted); }
+.nb-p { min-width: 56px; justify-content: center; font-size: 14px; }
+.nb-planned { display: inline-block; margin-top: 4px; padding: 0 6px; border: 1px dashed var(--teal); border-radius: 4px; color: var(--petrol); }
+.nb-sort { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; text-align: start; white-space: normal; }
+.nb-sort:hover { color: var(--petrol); }
+th[aria-sort] .nb-sort { color: var(--petrol); }
+.nb-sort-i { font-size: 12px; }
+.nb-hist { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; color: var(--ink-2); }
+.nb-hist li { margin: 2px 0; }
+.nb-hist.nb-inline { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; }
+.nb-hist.nb-inline li { margin: 0; white-space: nowrap; }
+/* a shift in a cell: the day, then its hours on their own line; neither breaks inside */
+.nb-day { display: block; white-space: nowrap; }
+.nb-time { display: block; font-size: 12px; white-space: nowrap; }
+.nb-nowrap { white-space: nowrap; }
+.nb-reqpill { margin-inline-end: 4px; white-space: normal; line-height: 1.4; padding-block: 3px; }
+.nb-risk th { white-space: normal; }
+.nb-reqtbl td:nth-child(8) { min-width: 220px; }
+.nb-reqtbl td:nth-child(5) { min-width: 200px; }
+.nb-risk td, .nb-risk th { padding-inline: 8px; }
+
+/* ---------- request cards and steps ---------- */
+.nb-reqs { display: flex; flex-direction: column; }
+.nb-req { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.nb-req:first-child { padding-top: 0; border-top: 0; }
+.nb-req-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.nb-req-line { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.nb-req-meta { font-size: 12px; }
+.nb-req-why { font-size: 14px; color: var(--ink-2); }
+.nb-req.is-closed .nb-req-line { color: var(--muted); }
+.nb-eff { font-size: 14px; }
+.nb-eff b, .nb-eff strong { font-weight: 700; }
+.nb-nurse { font-size: 14px; }
+.nb-next { font-size: 12px; }
+.nb-all { align-self: flex-start; margin-top: 8px; min-height: 44px; }
+.nb-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 4px; margin: 4px 0; padding: 0; list-style: none; }
+.nb-steps.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nb-steps.n7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.nb-steps li { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 4px solid var(--rule); color: var(--muted); font-size: 12px; line-height: 1.35; }
+.nb-steps li.done { border-top-color: var(--petrol); color: var(--petrol); }
+.nb-steps li.current { border-top-color: var(--teal); font-weight: 600; }
+.nb-steps li.sim { border-top-style: dashed; }
+.nb-steps .nb-st { align-self: flex-start; color: var(--ink-2); font-weight: 400; }
+.nb-steps li { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }   /* long English labels in the side card */
+.nb-simtag { color: var(--ink-2); font-weight: 400; }
+.nb-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nb-acts .btn, .nb-tbl .btn, .nb-panel .btn { min-height: 44px; }
+.nb-pick { display: flex; flex-direction: column; gap: 6px; }
+.nb-pick-h { font-size: 12px; font-weight: 600; color: var(--muted); }
+.nb-panel { display: flex; flex-direction: column; gap: 12px; }
+.nb-panel .btn-go { align-self: flex-start; }
+
+/* ---------- radio groups (one choice): a dot, a label, 44px ---------- */
+.nb-radios { display: flex; flex-wrap: wrap; gap: 4px; }
+.nb-radios.nb-nurses { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.nb-radio { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--petrol); font: inherit; font-size: 14px; cursor: pointer; text-align: start; }
+.nb-radio:hover { border-color: var(--ink-2); }
+.nb-radio[aria-checked="true"] { border-color: var(--petrol); background: var(--teal-tint); font-weight: 600; }
+.nb-radio[aria-disabled="true"] { cursor: not-allowed; background: var(--canvas-2); color: var(--muted); }
+.nb-radio[data-why]:hover::after, .nb-radio[data-why]:focus-visible::after { content: attr(data-why); position: absolute; z-index: 20; inset-inline-start: 0; top: calc(100% + 6px); width: max-content; max-width: 280px; padding: 6px 10px; border-radius: 4px; background: var(--petrol); color: var(--white); font-size: 12px; font-weight: 400; line-height: 1.5; white-space: normal; }
+.nb-dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
+.nb-radio[aria-checked="true"] .nb-dot { border-color: var(--petrol); background: var(--petrol); box-shadow: inset 0 0 0 3px var(--surface); }
+.wi-radios { margin-bottom: 4px; }
+
+/* ---------- alerts ---------- */
+.nb-policy { margin-bottom: 12px; padding: 8px 12px; border-radius: 6px; background: var(--canvas); color: var(--ink-2); font-size: 14px; }
+.nb-alst { display: inline-block; margin-inline-start: 6px; font-size: 12px; font-weight: 600; color: var(--petrol); }
+.nb-alst.closed { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.nb-alerts .btn { min-height: 44px; }
+
+/* ---------- the risk page ---------- */
+.nb-risklist .nb-tbl td:first-child { min-width: 128px; }
+.nb-side { gap: var(--sp-4); }
+.nb-foot { margin-top: 12px; }
+.nb-foot .src-link { margin-inline-start: auto; color: var(--petrol); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- network: definitions, table, small charts with their axis ---------- */
+.nb-defs { margin: 12px 0 16px; padding-inline-start: 20px; color: var(--ink-2); font-size: 14px; display: flex; flex-direction: column; gap: 4px; max-width: 980px; }
+.nb-netcard, .nb-netcharts { display: flex; flex-direction: column; gap: 8px; }
+.nb-leg { margin: 4px 0 8px; }
+.nb-chartgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.nb-fig { margin: 0; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.nb-fig.is-self { border-color: var(--petrol); }
+.nb-fig figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+.nb-chart { display: block; width: 100%; height: auto; }
+.nb-chart .m-band { fill: var(--teal-tint); stroke: none; }
+.nb-chart .m-edge { fill: none; stroke: var(--teal); stroke-width: 1.5; }
+.nb-chart .m-p50 { fill: none; stroke: var(--petrol); stroke-width: 2.5; }
+.nb-chart .m-dot { fill: var(--surface); stroke: var(--petrol); stroke-width: 2; }
+.nb-c-grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+.nb-c-zero { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+.nb-c-y, .nb-c-x { fill: var(--ink-2); font-size: 12px; font-family: inherit; }
+.nb-c-v { fill: var(--petrol); font-size: 12px; font-weight: 700; font-family: inherit; }
+
+/* ---------- transfers ---------- */
+.nb-trsum { display: flex; flex-direction: column; gap: 4px; }
+.nb-trline { font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.nb-trlist { display: flex; flex-direction: column; gap: 16px; }
+.nb-tr { display: flex; flex-direction: column; gap: 12px; }
+.nb-tr-t { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.nb-tr.is-closed .nb-tr-t { color: var(--muted); }
+.nb-cond { align-self: flex-start; padding: 6px 10px; border: 1px dashed var(--teal); border-radius: 4px; font-size: 14px; }
+.nb-trh { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- capacity ---------- */
+.nb-cap { display: flex; flex-direction: column; gap: 16px; }
+.nb-kv { display: grid; grid-template-columns: minmax(180px, auto) 1fr; gap: 6px 24px; margin: 0; font-size: 14px; max-width: 640px; }
+.nb-kv dt { color: var(--ink-2); }
+.nb-kv dd { margin: 0; font-weight: 600; }
+.nb-kv dd.strong .v { font-size: 20px; }
+.nb-beds { margin: 0; display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.nb-bedrow { display: grid; gap: 3px; }
+.nb-bed { display: block; height: 28px; border-radius: 3px; }
+.nb-bed.occ, .lg.nb-lg.occ { background: var(--petrol); }
+.nb-bed.free, .lg.nb-lg.free { background: var(--stable); }
+.nb-bed.unstaffed, .lg.nb-lg.unstaffed { background: var(--canvas-2); border: 1px dashed var(--muted); }
+.nb-bed.planned, .lg.nb-lg.planned { background: var(--petrol); outline: 2px dashed var(--teal); outline-offset: 1px; }
+.lg.nb-lg { width: 12px; height: 12px; border-radius: 2px; }
+.nb-axis { position: relative; height: 18px; font-size: 12px; color: var(--ink-2); }
+.nb-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+[dir="rtl"] .nb-axis span { transform: translateX(50%); }
+.nb-cap-note { margin-top: 8px; }
+
+/* ---------- screen 3, the risk page: the bars with the threshold, the roster against need, what-if, alerts, requests ---------- */
+.nb-s3 > *, .nb-s4 > * { min-width: 0; }
+.nb-rc, .nb-mxc, .nb-wi, .nb-al, .nb-open { display: flex; flex-direction: column; gap: 12px; }
+.nb-rc .card-h, .nb-mxc .card-h, .nb-wi .card-h, .nb-al .card-h, .nb-open .card-h { flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px; text-align: start; }
+.nb-rc .card-h p:empty, .nb-mxc .card-h p:empty, .nb-wi .card-h p:empty, .nb-al .card-h p:empty, .nb-open .card-h p:empty { display: none; }
+.nb-hic { width: 26px; height: 26px; color: var(--teal); }
+.nb-rc-box { width: 100%; overflow-x: auto; }
+.nb-rchart { display: block; width: 100%; height: auto; overflow: visible; }
+.nb-c-tonight { fill: var(--teal-tint); opacity: .6; }
+.nb-c-axis { stroke: var(--muted); stroke-width: 1.25; fill: none; }
+/* the chart is drawn at 900 units wide and shown at about 700px: these sizes read as 11–14px */
+.nb-rchart .nb-c-y { font-size: 15px; }
+.nb-rchart .nb-c-x { font-size: 16px; }
+.nb-rchart .nb-c-x.strong { fill: var(--petrol); font-weight: 700; }
+.nb-b-before { fill: var(--track); }
+.nb-b.lv-stable { fill: var(--stable); }
+.nb-b.lv-warning { fill: var(--warning); }
+.nb-b.lv-critical { fill: var(--critical); }
+.nb-b.lv-none { fill: var(--canvas-2); }
+.nb-c-vb { fill: var(--muted); font-size: 14px; font-family: inherit; }
+.nb-c-vn { fill: var(--petrol); font-size: 18px; font-weight: 700; font-family: inherit; }
+.nb-c-thr { stroke: var(--critical); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.nb-c-thrl { fill: var(--critical); font-size: 15px; font-weight: 700; font-family: inherit; }
+.nb-rleg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 0; font-size: 14px; color: var(--ink-2); }
+.nb-li { display: inline-flex; align-items: center; gap: 8px; }
+.nb-sw { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 3px; }
+.nb-sw-before { background: var(--track); }
+.nb-sw-thr { width: 22px; height: 0; border-top: 2px dashed var(--critical); border-radius: 0; }
+.nb-alt > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--petrol); font-size: 14px; font-weight: 600; cursor: pointer; }
+.nb-alt[open] > summary { margin-bottom: 4px; }
+/* the roster against need: a real table, one column per shift in reading order; it scrolls inside its card */
+.nb-mx { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 16px; }
+.nb-mx th, .nb-mx td { padding: 8px 6px; text-align: center; vertical-align: middle; }
+.nb-mx thead th { color: var(--ink-2); font-size: 13px; font-weight: 600; vertical-align: bottom; }
+.nb-mx thead th.is-tonight { border-radius: 6px; background: var(--teal-tint); color: var(--petrol); }
+.nb-mx tbody th { color: var(--petrol); font-weight: 700; text-align: start; white-space: nowrap; }
+.nb-mx td .v { font-weight: 600; }
+.nb-mx-d, .nb-mx-t { display: block; white-space: nowrap; }
+.nb-mx-t { font-size: 13px; font-weight: 400; }
+.nb-mx-p { display: block; width: max-content; margin: 4px auto 0; font-size: 12px; }
+.nb-bal { border-radius: 6px; font-size: 17px; }
+.lvt-stable { background: color-mix(in srgb, var(--stable) 14%, var(--surface)); color: var(--stable); }
+.lvt-warning { background: color-mix(in srgb, var(--warning) 22%, var(--surface)); color: color-mix(in srgb, var(--warning) 55%, var(--petrol)); }
+.lvt-critical { background: color-mix(in srgb, var(--critical) 13%, var(--surface)); color: var(--critical); }
+.lvt-none { background: var(--canvas); color: var(--muted); }
+/* what-if: two trials, each a label, an arrow to the reading end, the server's number in a level tint */
+.nb-wi-only { align-self: flex-start; white-space: normal; }
+.nb-wi-rows { display: flex; flex-direction: column; gap: 8px; }
+.nb-wi-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 56px; padding-block: 6px; padding-inline: 14px 6px; border: 1px solid var(--rule); border-radius: 8px; }
+.nb-wi-l { font-size: 15px; font-weight: 600; color: var(--petrol); }
+.nb-arr { width: 20px; height: 20px; color: var(--muted); }
+.nb-wi-v { justify-content: center; min-width: 84px; min-height: 44px; border-radius: 6px; font-size: 22px; font-weight: 700; }
+.nb-wi-v.lv-stable { background: color-mix(in srgb, var(--stable) 14%, var(--surface)); color: var(--stable); }
+.nb-wi-v.lv-warning { background: color-mix(in srgb, var(--warning) 22%, var(--surface)); color: color-mix(in srgb, var(--warning) 55%, var(--petrol)); }
+.nb-wi-v.lv-critical { background: color-mix(in srgb, var(--critical) 13%, var(--surface)); color: var(--critical); }
+/* alerts: open first; each line the risk, the shift, what crossed; «تم الاطلاع» at the reading end */
+.nb-alist { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.nb-al-i { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.nb-al-i:first-child { padding-top: 0; border-top: 0; }
+.nb-al-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nb-al-l1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--petrol); font-size: 15px; font-weight: 600; }
+.nb-al-l2, .nb-al-l3 { font-size: 13px; }
+.nb-al-a { flex: none; }
+.nb-al-a .btn { min-height: 44px; }
+.nb-al-i.is-closed .nb-al-l1 { color: var(--muted); }
+/* the request card at the side: what is asked, its effect, the steps, the two answers */
+.nb-open .nb-req, .nb-open .nb-req:first-child { padding: 14px; border: 1px solid var(--rule); border-radius: 8px; }
+.nb-open .nb-req + .nb-req { margin-top: 8px; }
+.nb-req.decide { gap: 8px; }
+.nb-req-what { color: var(--petrol); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.nb-req-note { font-size: 12px; line-height: 1.5; }
+.nb-open .nb-acts .btn, .nb-np .nb-acts .btn { flex: 1 1 120px; justify-content: center; }
+
+/* ---------- screen 4, the network: hospitals × now/+24/+48/+72, the proposal with its arrow ---------- */
+/* the box the arrow is drawn in: as wide as the card, or as the table when the table cannot shrink (phones) */
+.nb-mxw { position: relative; display: inline-block; min-width: 100%; vertical-align: top; }
+.nb-netmx { font-size: 16px; }
+.nb-netmx thead th { font-size: 14px; color: var(--petrol); }
+.nb-netmx thead th.nb-mx-name { text-align: start; }
+.nb-mx-hc { display: inline-flex; flex-direction: column; align-items: center; }
+.nb-mx-hc .nb-sort { justify-content: center; font-size: 16px; color: var(--petrol); }
+.nb-netmx .nb-mx-t { max-width: 96px; font-size: 12px; white-space: normal; }
+.nb-netmx tbody th { min-width: 112px; font-size: 16px; }
+.nb-netmx tbody th .strong { display: block; }
+.nb-mx-self { display: block; color: var(--info); font-size: 13px; font-weight: 600; }
+.nb-netmx td.num { font-size: 16px; font-weight: 600; color: var(--petrol); white-space: nowrap; }
+.nb-nc { min-width: 88px; border-radius: 8px; }
+.nb-nc-v { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.nb-nc-p { display: block; color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.band-room { background: color-mix(in srgb, var(--stable) 14%, var(--surface)); }
+.band-tight { background: color-mix(in srgb, var(--warning) 24%, var(--surface)); }
+.band-short { background: color-mix(in srgb, var(--critical) 14%, var(--surface)); }
+.band-none { background: var(--canvas); }
+.band-room .nb-nc-v { color: var(--stable); }
+.band-tight .nb-nc-v { color: color-mix(in srgb, var(--warning) 55%, var(--petrol)); }
+.band-short .nb-nc-v { color: var(--critical); }
+.nb-nc.is-from { box-shadow: inset 0 0 0 2px var(--teal); }
+.nb-arrow { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.nb-arrow-l, .nb-arrow-h, .nb-arrow-row { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.nb-arrow-row { stroke-width: 2; }
+.nb-netkey { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.nb-netkey .nb-defs { margin: 4px 0 0; }
+.nb-sw.band-room { border: 1px solid color-mix(in srgb, var(--stable) 40%, var(--surface)); }
+.nb-sw.band-tight { border: 1px solid color-mix(in srgb, var(--warning) 50%, var(--surface)); }
+.nb-sw.band-short { border: 1px solid color-mix(in srgb, var(--critical) 40%, var(--surface)); }
+.nb-key-l { font-size: 13px; }
+.nb-np { display: flex; flex-direction: column; gap: 12px; }
+.nb-np-h { display: flex; align-items: center; gap: 10px; }
+.nb-np-h .card-t { margin: 0; }
+.nb-np-move { padding: 16px; border-radius: 10px; background: color-mix(in srgb, var(--stable) 14%, var(--surface)); color: var(--petrol); font-size: 18px; font-weight: 700; line-height: 1.6; text-align: center; }
+.nb-np-when { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: var(--canvas); color: var(--petrol); font-size: 16px; font-weight: 600; }
+.nb-np-k { margin-top: 4px; color: var(--petrol); font-size: 16px; font-weight: 700; }
+.nb-np-why { color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+.nb-np .nb-acts { margin-top: 4px; }
+.nb-np .nb-acts .btn { min-height: 52px; font-size: 18px; }
+.nb-np-note { font-size: 13px; text-align: center; }
+.nb-np-none { color: var(--petrol); font-size: 16px; font-weight: 600; }
+.nb-np-last { font-size: 14px; }
+.nb-np-next { color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.nb-np.is-decided .nb-np-h .card-t { font-size: 18px; line-height: 1.5; }
+
+/* ---------- narrower screens: the two columns stack; under 768px each table row is a card ---------- */
+@media (max-width: 1180px) {
+  .nb-row > .c7, .nb-row > .c5, .nb-s3 > .c8, .nb-s3 > .c4, .nb-s4 > .c8, .nb-s4 > .c4 { grid-column: 1 / -1; }
+  .nb-chartgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .nb-chartgrid { grid-template-columns: minmax(0, 1fr); }
+  .nb-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nb-tbl, .nb-tbl tbody, .nb-tbl tr, .nb-tbl td { display: block; width: 100%; }
+  .nb-tbl tr { padding: 10px 0; border-top: 1px solid var(--rule); }
+  .nb-tbl tbody tr:first-child { border-top: 0; }
+  .nb-tbl td { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; }
+  .nb-tbl td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 600; }
+  .nb-tbl td > * { grid-column: 2; }
+  .nb-tbl td > .pill { justify-self: start; }
+  .nb-tbl td.num { text-align: start; }
+  /* the first cell (the shift, the request, the hospital, the alert's state) heads its card */
+  .nb-tbl td:first-child { display: block; font-weight: 600; }
+  .nb-tbl td:first-child::before { display: none; }
+  .nb-steps.n7 { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; }
+  .nb-kv { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .nb-req-h { flex-direction: column; }
+  .nb-steps { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+  .nb-rchart { min-width: 640px; }   /* stays legible; it scrolls from the first shift */
+  .nb-nc { min-width: 76px; }
+  .nb-nc-v { font-size: 20px; }
+  .nb-netmx tbody th { min-width: 96px; }
+  .nb-al-i { flex-direction: column; }
+  .nb-wi-v { min-width: 72px; font-size: 20px; }
+}
+
+/* ---------- screen 3 as the target image draws it (2/12 evening) ----------
+   The bars after the signal are red at or over the alert threshold and teal under it, the before bars grey; the
+   threshold is named in a pill at the end of time; one row under the chart: the two keys, the table, the sources;
+   the alerts are the next 24 hours, two lines each and «تم الاطلاع». */
+.nb-rchart .nb-b.lv-stable { fill: var(--teal); }
+.nb-rchart .nb-c-vn.lv-critical { fill: var(--critical); }
+.nb-rchart .nb-c-vn.lv-stable { fill: var(--teal-deep); }
+.nb-c-thrp rect { fill: var(--surface); stroke: var(--critical); stroke-width: 1.5; }
+.nb-c-thrp .nb-c-thrl { font-size: 14px; }
+.nb-swb.lv-critical { background: var(--critical); }
+.nb-swb.lv-stable { background: var(--teal); }
+.nb-rc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.nb-rc-leg { flex: 1 1 auto; }
+.nb-rc-alt .nb-alt > summary { min-height: 32px; font-size: 13px; }
+.nb-rc-alt:has(> .nb-alt[open]) { flex-basis: 100%; order: 9; }
+.nb-rc-foot .nb-foot { margin: 0; }
+.nb-rc-foot .nb-foot > :not(a) { display: none; }
+.nb-al-l1 { gap: 4px; font-size: 16px; }
+.nb-al-k { color: var(--critical); font-weight: 700; }
+.nb-al-i.is-closed .nb-al-k { color: var(--muted); }
+.nb-al-w { color: var(--petrol); font-weight: 600; }
+.nb-al-l2 { font-size: 14px; }
+.nb-al-a .nb-ack { min-height: 40px; padding: 0 14px; border-radius: 8px; font-size: 13px; }
+.nb-al .nb-alt > summary { min-height: 36px; font-size: 13px; color: var(--ink-2); }
+/* the open request on screen 3, as the image: who, what, the effect, موافقة / رفض and the note; the five steps and
+   the request's own line stay on «الطلبات» */
+.nb-s3 .nb-open .nb-steps, .nb-s3 .nb-open .nb-req-meta, .nb-s3 .nb-open .nb-req-what .tm, .nb-s3 .nb-open .nb-all { display: none; }
+.nb-s3 .nb-open .nb-req.decide .nb-req-h .pill { display: none; }
+.nb-s3 .nb-open .nb-req { gap: 6px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; }
+.nb-s3 .nb-open .nb-req + .nb-req { margin-top: 8px; }
+.nb-s3 .nb-open .nb-req-line, .nb-s3 .nb-open .nb-req-what { font-size: 15px; }
+.nb-s3 .nb-open .nb-eff { color: var(--ink-2); }
+.nb-al-l1 { display: block; }
+.nb-al-w { margin-inline-start: 4px; }
+.nb-s3 .card { padding-block: 16px; }
+/* screen 3 in one view at 1440×900: tighter gaps, the alert line on one line */
+.nb-s3 { row-gap: 16px; column-gap: 20px; }
+.nb-s3 .stack, .nb-s3 .nb-side { gap: 16px; }
+.nb-s3 .nb-wi-row { min-height: 48px; padding-block: 4px; }
+.nb-s3 .nb-wi-v { min-height: 40px; }
+.nb-s3 .nb-al-i { padding: 10px 0; }
+.nb-al-l1 { font-size: 15px; }
+.nb-al-w { white-space: nowrap; }
+.nb-s3 .card { padding-block: 14px; gap: 10px; }
+.nb-s3 .nb-wi .card-h { flex-wrap: wrap; }
+.nb-s3 .nb-wi-only { margin-inline-start: auto; }
+.nb-s3 .nb-wi-row { min-height: 44px; }
+.nb-s3 .nb-al .nb-alt > summary { min-height: 28px; }
+
+/* ---------- screen 4 as the target image draws it (2/12 evening): larger type, the column dates as tooltips, the
+   reading notes folded beside the key, the issue time left to the top bar ---------- */
+.nb-netmx { font-size: 18px; }
+.nb-netmx thead th { font-size: 16px; }
+.nb-mx-hc .nb-sort { font-size: 18px; font-weight: 700; }
+.nb-netmx thead .nb-mx-t { display: none; }
+.nb-netmx tbody th { font-size: 20px; }
+.nb-mx-self { font-size: 14px; }
+.nb-netmx td.num { font-size: 18px; }
+.nb-nc { min-width: 96px; }
+.nb-nc-v { font-size: 28px; }
+.nb-netkey { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
+.nb-netkey > .nb-alt > summary { min-height: 32px; font-size: 13px; }
+.nb-netkey > .nb-alt[open] { flex-basis: 100%; }
+.nb-net-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.nb-net-row > :first-child { flex: 1 1 auto; }
+.nb-net-row .nb-foot { margin: 0; }
+.nb-net-row .nb-foot > :not(a) { display: none; }
+.nb-np-h .card-t { font-size: 22px; }
+.nb-np-move { font-size: 20px; }
+.nb-np-when { font-size: 18px; }
+.nb-np-k { font-size: 18px; }
+.nb-np-why { color: var(--petrol); font-size: 16px; }
+
+/* 2/12 take fixes: the request card header wraps (the state badge drops under the title, never wider than the card);
+   the network matrix fits the card at 1440 px in both languages */
+.nb-s3 .nb-open .nb-req-h { flex-wrap: wrap; }
+.nb-s3 .nb-open .nb-req-h > * { min-width: 0; }
+.nb-s3 .nb-open .nb-req-h > :first-child { flex: 1 1 100%; }
+.nb-s3 .nb-open .nb-req-h .pill { max-width: 100%; white-space: normal; line-height: 1.4; padding-block: 3px; }
+.nb-netmx { border-spacing: 3px; }
+.nb-netmx th, .nb-netmx td { padding-inline: 2px; }
+.nb-netmx td.num { font-size: 17px; }
+.nb-netmx tbody th { min-width: 0; font-size: 18px; }
+.nb-netmx .nb-mx-p { font-size: 11px; }
+
+/* ---------- the open nurse requests: the decision first, a hero in the main column ---------- */
+.nb-row > .c8 > .nb-open { border-inline-start: 4px solid var(--teal); }
+.nb-row > .c8 > .nb-open .empty { margin: 0; padding: 0; min-height: 0; }
+@media (min-width: 900px) {
+  .nb-row > .c8 > .nb-open .nb-req.decide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 220px); column-gap: var(--sp-4); row-gap: 6px; align-items: start; }
+  .nb-row > .c8 > .nb-open .nb-req.decide > * { grid-column: 1; min-width: 0; }
+  .nb-row > .c8 > .nb-open .nb-req.decide > .nb-acts { grid-column: 2; grid-row: 1 / span 5; align-self: center; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .nb-row > .c8 > .nb-open .nb-req.decide .nb-acts .btn { flex: none; width: 100%; }
+}

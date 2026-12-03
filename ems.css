@@ -1,0 +1,75 @@
+/* EMS and signals (stream D, fix plan §6 and §1.3): النداءات المرسلة and الإشارات الواردة, and the parts they share
+   with نداء جديد. The new-call screen itself (v8 calm redesign, 3/12) lives in v8-ems.css.
+   Colours only through var(--…) tokens; triage colours stay next to their word; --warning is a fill with petrol
+   text, never text on light. Touch targets are 44px. */
+
+/* ---------- shared with نداء جديد: the actions after sending and the cancel question ---------- */
+.em-small { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.em-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.em-acts .btn { min-height: 44px; }
+.em-ask { display: flex; flex-direction: column; gap: 12px; padding: 12px var(--sp-3); border: 1px solid var(--critical); border-radius: 8px; font-size: 14px; }
+.btn.em-danger { background: var(--critical); border-color: var(--critical); color: var(--white); font-weight: 600; }
+.btn.em-danger:hover { background: var(--critical); border-color: var(--petrol); }
+
+/* ---------- النداءات المرسلة and الإشارات الواردة: rows at a reading width ---------- */
+.sg-card { max-width: none; }
+.sg-card + .sg-card { margin-top: 0; }
+.sg-h { font-size: 20px; font-weight: 700; margin-bottom: var(--sp-2); }
+.sg-sub { font-size: 14px; color: var(--ink-2); margin-bottom: var(--sp-2); }
+.sg-list { display: flex; flex-direction: column; }
+.sg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px var(--sp-4); align-items: start; padding: var(--sp-3) 0; border-top: 1px solid var(--rule); }
+.sg-row:first-child { border-top: 0; }
+.sg-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sg-t { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px; font-weight: 600; color: var(--petrol); }
+.sg-t .mono { font-weight: 500; }
+.sg-s { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); }
+.sg-s .v { font-weight: 600; color: var(--petrol); }
+.sg-row.is-gone .sg-t { color: var(--ink-2); }
+.sg-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
+.sg-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; }
+.sg-acts .btn { min-height: 44px; }
+.sg-full { grid-column: 1 / -1; }
+.sg-empty { padding: var(--sp-3) 0; color: var(--ink-2); font-size: 14px; }
+.em-dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.em-dot-red { background: var(--tri-red); }
+.em-dot-yellow { background: var(--tri-yellow); }
+.em-dot-green { background: var(--tri-green); }
+.em-sv { min-width: 52px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; border-inline: 1px solid var(--rule); }
+.em-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-chip { position: relative; display: inline-flex; }
+.em-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.em-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.em-chip input:checked + span { background: var(--petrol); border-color: var(--petrol); color: var(--white); font-weight: 600; }
+.em-chip input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+.em-chip input:disabled { cursor: not-allowed; }
+.em-chip input:disabled + span { background: var(--canvas-2); color: var(--muted); }
+.em-chip input:disabled:checked + span { background: var(--canvas-2); border-color: var(--petrol); color: var(--petrol); }
+
+/* arrivals: − n + and record */
+.sg-step { display: inline-flex; align-items: stretch; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.sg-step .em-sb { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; font-size: 20px; font-weight: 600; }
+.sg-step .em-sb[aria-disabled="true"] { background: transparent; color: var(--muted); }
+.sg-step .em-sv { min-width: 52px; }
+.sg-rec { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.sg-rec-l { font-size: 14px; color: var(--ink-2); }
+
+/* the OR list (fix plan §1.3): an empty count, the sentence it will record, then corrections with a reason */
+.or-box { display: flex; flex-direction: column; gap: 12px; padding: var(--sp-3); border: 1px solid var(--rule); border-radius: 6px; background: var(--canvas); }
+.or-q { font-size: 14px; font-weight: 600; color: var(--petrol); }
+.or-q[tabindex="-1"]:focus { outline: none; }
+.or-confirm { font-size: 16px; font-weight: 600; color: var(--petrol); }
+.or-confirm.is-empty { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.or-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.or-acts .btn { min-height: 44px; }
+.or-ops { font-size: 14px; color: var(--ink-2); }
+.or-hist { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.or-hist li { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.or-hist li:first-child { border-top: 0; }
+.or-hist-t { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .sg-row { grid-template-columns: minmax(0, 1fr); }
+  .sg-side { align-items: flex-start; }
+  .sg-acts { justify-content: flex-start; }
+}
+
